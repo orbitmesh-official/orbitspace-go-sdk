@@ -1,0 +1,1987 @@
+{
+  "schema": "orbitspace.public-sdk-contract/v1",
+  "publicApi": "/api/v1",
+  "operations": [
+    {
+      "name": "a2aAdminServiceCreateA2aAgentPublication",
+      "method": "POST",
+      "path": "/api/v1/a2a/agents",
+      "operationId": "A2AAdminService_CreateA2AAgentPublication"
+    },
+    {
+      "name": "a2aAdminServiceDisableA2aAgentPublication",
+      "method": "POST",
+      "path": "/api/v1/a2a/agents/{id}:disable",
+      "operationId": "A2AAdminService_DisableA2AAgentPublication"
+    },
+    {
+      "name": "a2aAdminServiceDisableRemoteA2aAgent",
+      "method": "POST",
+      "path": "/api/v1/a2a/remote-agents/{id}:disable",
+      "operationId": "A2AAdminService_DisableRemoteA2AAgent"
+    },
+    {
+      "name": "a2aAdminServiceEnableA2aAgentPublication",
+      "method": "POST",
+      "path": "/api/v1/a2a/agents/{id}:enable",
+      "operationId": "A2AAdminService_EnableA2AAgentPublication"
+    },
+    {
+      "name": "a2aAdminServiceEnableRemoteA2aAgent",
+      "method": "POST",
+      "path": "/api/v1/a2a/remote-agents/{id}:enable",
+      "operationId": "A2AAdminService_EnableRemoteA2AAgent"
+    },
+    {
+      "name": "a2aAdminServiceGetA2aAgentPublication",
+      "method": "GET",
+      "path": "/api/v1/a2a/agents/{id}",
+      "operationId": "A2AAdminService_GetA2AAgentPublication"
+    },
+    {
+      "name": "a2aAdminServiceGetRemoteA2aAgent",
+      "method": "GET",
+      "path": "/api/v1/a2a/remote-agents/{id}",
+      "operationId": "A2AAdminService_GetRemoteA2AAgent"
+    },
+    {
+      "name": "a2aAdminServiceGetRemoteA2aInvocation",
+      "method": "GET",
+      "path": "/api/v1/a2a/remote-invocations/{id}",
+      "operationId": "A2AAdminService_GetRemoteA2AInvocation"
+    },
+    {
+      "name": "a2aAdminServiceListA2aAgentPublications",
+      "method": "GET",
+      "path": "/api/v1/a2a/agents",
+      "operationId": "A2AAdminService_ListA2AAgentPublications"
+    },
+    {
+      "name": "a2aAdminServiceListRemoteA2aAgents",
+      "method": "GET",
+      "path": "/api/v1/a2a/remote-agents",
+      "operationId": "A2AAdminService_ListRemoteA2AAgents"
+    },
+    {
+      "name": "a2aAdminServiceRefreshRemoteA2aAgent",
+      "method": "POST",
+      "path": "/api/v1/a2a/remote-agents/{id}:refresh",
+      "operationId": "A2AAdminService_RefreshRemoteA2AAgent"
+    },
+    {
+      "name": "a2aAdminServiceRegisterRemoteA2aAgent",
+      "method": "POST",
+      "path": "/api/v1/a2a/remote-agents",
+      "operationId": "A2AAdminService_RegisterRemoteA2AAgent"
+    },
+    {
+      "name": "accessPolicyServiceAddPolicyTeamMember",
+      "method": "PUT",
+      "path": "/api/v1/policy-scopes/{team_scope_id}/members/{identity_id}",
+      "operationId": "AccessPolicyService_AddPolicyTeamMember"
+    },
+    {
+      "name": "accessPolicyServiceCreateCustomRole",
+      "method": "POST",
+      "path": "/api/v1/custom-roles",
+      "operationId": "AccessPolicyService_CreateCustomRole"
+    },
+    {
+      "name": "accessPolicyServiceCreatePolicyBinding",
+      "method": "POST",
+      "path": "/api/v1/policy-bindings",
+      "operationId": "AccessPolicyService_CreatePolicyBinding"
+    },
+    {
+      "name": "accessPolicyServiceCreatePolicyScope",
+      "method": "POST",
+      "path": "/api/v1/policy-scopes",
+      "operationId": "AccessPolicyService_CreatePolicyScope"
+    },
+    {
+      "name": "accessPolicyServiceDeletePolicyBinding",
+      "method": "DELETE",
+      "path": "/api/v1/policy-bindings/{id}",
+      "operationId": "AccessPolicyService_DeletePolicyBinding"
+    },
+    {
+      "name": "accessPolicyServiceEvaluateEffectivePermissions",
+      "method": "POST",
+      "path": "/api/v1/access-policies:evaluate",
+      "operationId": "AccessPolicyService_EvaluateEffectivePermissions"
+    },
+    {
+      "name": "accessPolicyServiceGetCustomRole",
+      "method": "GET",
+      "path": "/api/v1/custom-roles/{id}",
+      "operationId": "AccessPolicyService_GetCustomRole"
+    },
+    {
+      "name": "accessPolicyServiceGetPolicyPermissionCatalog",
+      "method": "GET",
+      "path": "/api/v1/policy-permission-catalog",
+      "operationId": "AccessPolicyService_GetPolicyPermissionCatalog"
+    },
+    {
+      "name": "accessPolicyServiceGetPolicyScope",
+      "method": "GET",
+      "path": "/api/v1/policy-scopes/{id}",
+      "operationId": "AccessPolicyService_GetPolicyScope"
+    },
+    {
+      "name": "accessPolicyServiceListCustomRoles",
+      "method": "GET",
+      "path": "/api/v1/custom-roles",
+      "operationId": "AccessPolicyService_ListCustomRoles"
+    },
+    {
+      "name": "accessPolicyServiceListPolicyBindings",
+      "method": "GET",
+      "path": "/api/v1/policy-bindings",
+      "operationId": "AccessPolicyService_ListPolicyBindings"
+    },
+    {
+      "name": "accessPolicyServiceListPolicyScopes",
+      "method": "GET",
+      "path": "/api/v1/policy-scopes",
+      "operationId": "AccessPolicyService_ListPolicyScopes"
+    },
+    {
+      "name": "accessPolicyServiceListPolicyTeamMembers",
+      "method": "GET",
+      "path": "/api/v1/policy-scopes/{team_scope_id}/members",
+      "operationId": "AccessPolicyService_ListPolicyTeamMembers"
+    },
+    {
+      "name": "accessPolicyServiceRemovePolicyTeamMember",
+      "method": "DELETE",
+      "path": "/api/v1/policy-scopes/{team_scope_id}/members/{identity_id}",
+      "operationId": "AccessPolicyService_RemovePolicyTeamMember"
+    },
+    {
+      "name": "accessPolicyServiceUpdateCustomRole",
+      "method": "PUT",
+      "path": "/api/v1/custom-roles/{id}",
+      "operationId": "AccessPolicyService_UpdateCustomRole"
+    },
+    {
+      "name": "accessPolicyServiceUpdatePolicyScope",
+      "method": "PUT",
+      "path": "/api/v1/policy-scopes/{id}",
+      "operationId": "AccessPolicyService_UpdatePolicyScope"
+    },
+    {
+      "name": "agentServiceArchiveAgent",
+      "method": "POST",
+      "path": "/api/v1/agents/{id}:archive",
+      "operationId": "AgentService_ArchiveAgent"
+    },
+    {
+      "name": "agentServiceCreateAgent",
+      "method": "POST",
+      "path": "/api/v1/agents",
+      "operationId": "AgentService_CreateAgent"
+    },
+    {
+      "name": "agentServiceCreateAgentVersion",
+      "method": "POST",
+      "path": "/api/v1/agents/{agent_id}/versions",
+      "operationId": "AgentService_CreateAgentVersion"
+    },
+    {
+      "name": "agentServiceGetAgent",
+      "method": "GET",
+      "path": "/api/v1/agents/{id}",
+      "operationId": "AgentService_GetAgent"
+    },
+    {
+      "name": "agentServiceGetAgentVersion",
+      "method": "GET",
+      "path": "/api/v1/agent-versions/{id}",
+      "operationId": "AgentService_GetAgentVersion"
+    },
+    {
+      "name": "agentServiceGetExecutionEnginePolicy",
+      "method": "GET",
+      "path": "/api/v1/execution-engines",
+      "operationId": "AgentService_GetExecutionEnginePolicy"
+    },
+    {
+      "name": "agentServiceGetModelCatalog",
+      "method": "GET",
+      "path": "/api/v1/agent-versions/{agent_version_id}/model-catalog",
+      "operationId": "AgentService_GetModelCatalog"
+    },
+    {
+      "name": "agentServiceListAgents",
+      "method": "GET",
+      "path": "/api/v1/agents",
+      "operationId": "AgentService_ListAgents"
+    },
+    {
+      "name": "agentServiceListAgentVersions",
+      "method": "GET",
+      "path": "/api/v1/agents/{agent_id}/versions",
+      "operationId": "AgentService_ListAgentVersions"
+    },
+    {
+      "name": "agentServiceProbeModelCompatibility",
+      "method": "POST",
+      "path": "/api/v1/agent-versions/{agent_version_id}:probe-model-compatibility",
+      "operationId": "AgentService_ProbeModelCompatibility"
+    },
+    {
+      "name": "agentServiceRestoreAgent",
+      "method": "POST",
+      "path": "/api/v1/agents/{id}:restore",
+      "operationId": "AgentService_RestoreAgent"
+    },
+    {
+      "name": "applicationServiceCancelInvocation",
+      "method": "POST",
+      "path": "/api/v1/invocations/{id}:cancel",
+      "operationId": "ApplicationService_CancelInvocation"
+    },
+    {
+      "name": "applicationServiceCreateAgentDeployment",
+      "method": "POST",
+      "path": "/api/v1/agent-deployments",
+      "operationId": "ApplicationService_CreateAgentDeployment"
+    },
+    {
+      "name": "applicationServiceCreateInvocation",
+      "method": "POST",
+      "path": "/api/v1/agent-deployments/{deployment_id}/invocations",
+      "operationId": "ApplicationService_CreateInvocation"
+    },
+    {
+      "name": "applicationServiceDisableAgentDeployment",
+      "method": "POST",
+      "path": "/api/v1/agent-deployments/{id}:disable",
+      "operationId": "ApplicationService_DisableAgentDeployment"
+    },
+    {
+      "name": "applicationServiceEnableAgentDeployment",
+      "method": "POST",
+      "path": "/api/v1/agent-deployments/{id}:enable",
+      "operationId": "ApplicationService_EnableAgentDeployment"
+    },
+    {
+      "name": "applicationServiceGetAgentDeployment",
+      "method": "GET",
+      "path": "/api/v1/agent-deployments/{id}",
+      "operationId": "ApplicationService_GetAgentDeployment"
+    },
+    {
+      "name": "applicationServiceGetApplicationMetrics",
+      "method": "GET",
+      "path": "/api/v1/application-metrics",
+      "operationId": "ApplicationService_GetApplicationMetrics"
+    },
+    {
+      "name": "applicationServiceGetInvocation",
+      "method": "GET",
+      "path": "/api/v1/invocations/{id}",
+      "operationId": "ApplicationService_GetInvocation"
+    },
+    {
+      "name": "applicationServiceListAgentDeploymentRevisions",
+      "method": "GET",
+      "path": "/api/v1/agent-deployments/{deployment_id}/revisions",
+      "operationId": "ApplicationService_ListAgentDeploymentRevisions"
+    },
+    {
+      "name": "applicationServiceListAgentDeployments",
+      "method": "GET",
+      "path": "/api/v1/agent-deployments",
+      "operationId": "ApplicationService_ListAgentDeployments"
+    },
+    {
+      "name": "applicationServiceListInvocationEvents",
+      "method": "GET",
+      "path": "/api/v1/invocations/{invocation_id}/events",
+      "operationId": "ApplicationService_ListInvocationEvents"
+    },
+    {
+      "name": "applicationServiceListInvocations",
+      "method": "GET",
+      "path": "/api/v1/invocations",
+      "operationId": "ApplicationService_ListInvocations"
+    },
+    {
+      "name": "applicationServiceRetryInvocation",
+      "method": "POST",
+      "path": "/api/v1/invocations/{id}:retry",
+      "operationId": "ApplicationService_RetryInvocation"
+    },
+    {
+      "name": "applicationServiceReviseAgentDeployment",
+      "method": "POST",
+      "path": "/api/v1/agent-deployments/{id}:revise",
+      "operationId": "ApplicationService_ReviseAgentDeployment"
+    },
+    {
+      "name": "approvalServiceApproveApproval",
+      "method": "POST",
+      "path": "/api/v1/approvals/{id}/approve",
+      "operationId": "ApprovalService_ApproveApproval"
+    },
+    {
+      "name": "approvalServiceDenyApproval",
+      "method": "POST",
+      "path": "/api/v1/approvals/{id}/deny",
+      "operationId": "ApprovalService_DenyApproval"
+    },
+    {
+      "name": "approvalServiceGetApproval",
+      "method": "GET",
+      "path": "/api/v1/approvals/{id}",
+      "operationId": "ApprovalService_GetApproval"
+    },
+    {
+      "name": "approvalServiceListApprovals",
+      "method": "GET",
+      "path": "/api/v1/approvals",
+      "operationId": "ApprovalService_ListApprovals"
+    },
+    {
+      "name": "artifactServiceCreateArtifact",
+      "method": "POST",
+      "path": "/api/v1/artifacts",
+      "operationId": "ArtifactService_CreateArtifact"
+    },
+    {
+      "name": "artifactServiceGetArtifact",
+      "method": "GET",
+      "path": "/api/v1/artifacts/{id}",
+      "operationId": "ArtifactService_GetArtifact"
+    },
+    {
+      "name": "artifactServiceGetArtifactDownload",
+      "method": "GET",
+      "path": "/api/v1/artifacts/{id}/download",
+      "operationId": "ArtifactService_GetArtifactDownload"
+    },
+    {
+      "name": "artifactServiceListArtifacts",
+      "method": "GET",
+      "path": "/api/v1/artifacts",
+      "operationId": "ArtifactService_ListArtifacts"
+    },
+    {
+      "name": "auditServiceExportAuditEvents",
+      "method": "GET",
+      "path": "/api/v1/audit-events:export",
+      "operationId": "AuditService_ExportAuditEvents"
+    },
+    {
+      "name": "auditServiceListAuditEvents",
+      "method": "GET",
+      "path": "/api/v1/audit-events",
+      "operationId": "AuditService_ListAuditEvents"
+    },
+    {
+      "name": "authServiceChangePassword",
+      "method": "POST",
+      "path": "/api/v1/account:change-password",
+      "operationId": "AuthService_ChangePassword"
+    },
+    {
+      "name": "authServiceGetAccount",
+      "method": "GET",
+      "path": "/api/v1/account",
+      "operationId": "AuthService_GetAccount"
+    },
+    {
+      "name": "authServiceListSessions",
+      "method": "GET",
+      "path": "/api/v1/auth/sessions",
+      "operationId": "AuthService_ListSessions"
+    },
+    {
+      "name": "authServiceLogin",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "operationId": "AuthService_Login"
+    },
+    {
+      "name": "authServiceLogout",
+      "method": "POST",
+      "path": "/api/v1/auth/logout",
+      "operationId": "AuthService_Logout"
+    },
+    {
+      "name": "authServiceRefreshToken",
+      "method": "POST",
+      "path": "/api/v1/auth/refresh",
+      "operationId": "AuthService_RefreshToken"
+    },
+    {
+      "name": "authServiceRevokeOtherSessions",
+      "method": "POST",
+      "path": "/api/v1/auth/sessions:revoke-others",
+      "operationId": "AuthService_RevokeOtherSessions"
+    },
+    {
+      "name": "authServiceRevokeSession",
+      "method": "POST",
+      "path": "/api/v1/auth/sessions/{id}:revoke",
+      "operationId": "AuthService_RevokeSession"
+    },
+    {
+      "name": "authServiceUpdateAccount",
+      "method": "PUT",
+      "path": "/api/v1/account",
+      "operationId": "AuthService_UpdateAccount"
+    },
+    {
+      "name": "automationServiceAcceptAutomationEvent",
+      "method": "POST",
+      "path": "/api/v1/automation-sources/{source_id}/events",
+      "operationId": "AutomationService_AcceptAutomationEvent"
+    },
+    {
+      "name": "automationServiceCreateAutomationSource",
+      "method": "POST",
+      "path": "/api/v1/automation-sources",
+      "operationId": "AutomationService_CreateAutomationSource"
+    },
+    {
+      "name": "automationServiceDisconnectAutomationChannel",
+      "method": "POST",
+      "path": "/api/v1/automation-sources/{source_id}/channel:disconnect",
+      "operationId": "AutomationService_DisconnectAutomationChannel"
+    },
+    {
+      "name": "automationServiceGetAutomation",
+      "method": "GET",
+      "path": "/api/v1/automations/{id}",
+      "operationId": "AutomationService_GetAutomation"
+    },
+    {
+      "name": "automationServiceGetAutomationEvent",
+      "method": "GET",
+      "path": "/api/v1/automation-events/{id}",
+      "operationId": "AutomationService_GetAutomationEvent"
+    },
+    {
+      "name": "automationServiceGetAutomationSchedule",
+      "method": "GET",
+      "path": "/api/v1/automation-sources/{source_id}/schedule",
+      "operationId": "AutomationService_GetAutomationSchedule"
+    },
+    {
+      "name": "automationServiceGetAutomationSource",
+      "method": "GET",
+      "path": "/api/v1/automation-sources/{id}",
+      "operationId": "AutomationService_GetAutomationSource"
+    },
+    {
+      "name": "automationServiceGetAutomationWebhook",
+      "method": "GET",
+      "path": "/api/v1/automation-sources/{source_id}/webhook",
+      "operationId": "AutomationService_GetAutomationWebhook"
+    },
+    {
+      "name": "automationServiceInspectAutomationChannel",
+      "method": "POST",
+      "path": "/api/v1/automation-sources/{source_id}/channel:inspect",
+      "operationId": "AutomationService_InspectAutomationChannel"
+    },
+    {
+      "name": "automationServiceListAutomationAdapters",
+      "method": "GET",
+      "path": "/api/v1/automation-adapters",
+      "operationId": "AutomationService_ListAutomationAdapters"
+    },
+    {
+      "name": "automationServiceListAutomationEvents",
+      "method": "GET",
+      "path": "/api/v1/automation-sources/{source_id}/events",
+      "operationId": "AutomationService_ListAutomationEvents"
+    },
+    {
+      "name": "automationServiceListAutomationOccurrences",
+      "method": "GET",
+      "path": "/api/v1/automations/{automation_id}/occurrences",
+      "operationId": "AutomationService_ListAutomationOccurrences"
+    },
+    {
+      "name": "automationServiceListAutomations",
+      "method": "GET",
+      "path": "/api/v1/automation-sources/{source_id}/automations",
+      "operationId": "AutomationService_ListAutomations"
+    },
+    {
+      "name": "automationServiceListAutomationSources",
+      "method": "GET",
+      "path": "/api/v1/automation-sources",
+      "operationId": "AutomationService_ListAutomationSources"
+    },
+    {
+      "name": "automationServiceListChannelAccess",
+      "method": "GET",
+      "path": "/api/v1/automation-sources/{source_id}/channel-access",
+      "operationId": "AutomationService_ListChannelAccess"
+    },
+    {
+      "name": "automationServicePreviewAutomationRule",
+      "method": "POST",
+      "path": "/api/v1/automation-sources/{source_id}:preview",
+      "operationId": "AutomationService_PreviewAutomationRule"
+    },
+    {
+      "name": "automationServicePreviewAutomationSchedule",
+      "method": "POST",
+      "path": "/api/v1/automation-schedules:preview",
+      "operationId": "AutomationService_PreviewAutomationSchedule"
+    },
+    {
+      "name": "automationServicePublishAutomation",
+      "method": "POST",
+      "path": "/api/v1/automation-sources/{source_id}/automations:publish",
+      "operationId": "AutomationService_PublishAutomation"
+    },
+    {
+      "name": "automationServicePublishAutomationSchedule",
+      "method": "POST",
+      "path": "/api/v1/automation-sources/{source_id}/schedule:publish",
+      "operationId": "AutomationService_PublishAutomationSchedule"
+    },
+    {
+      "name": "automationServicePublishAutomationWebhook",
+      "method": "POST",
+      "path": "/api/v1/automation-sources/{source_id}/webhook:publish",
+      "operationId": "AutomationService_PublishAutomationWebhook"
+    },
+    {
+      "name": "automationServiceResetChannelConversation",
+      "method": "POST",
+      "path": "/api/v1/automation-sources/{source_id}/channel-access/{id}:resetConversation",
+      "operationId": "AutomationService_ResetChannelConversation"
+    },
+    {
+      "name": "automationServiceSetAutomationSourceStatus",
+      "method": "POST",
+      "path": "/api/v1/automation-sources/{id}:setStatus",
+      "operationId": "AutomationService_SetAutomationSourceStatus"
+    },
+    {
+      "name": "automationServiceSetAutomationStatus",
+      "method": "POST",
+      "path": "/api/v1/automations/{id}:setStatus",
+      "operationId": "AutomationService_SetAutomationStatus"
+    },
+    {
+      "name": "automationServiceSetChannelAccess",
+      "method": "POST",
+      "path": "/api/v1/automation-sources/{source_id}/channel-access:set",
+      "operationId": "AutomationService_SetChannelAccess"
+    },
+    {
+      "name": "autonomyServiceAddGoalExperienceRequirement",
+      "method": "POST",
+      "path": "/api/v1/goal-experiences/{id}:addRequirement",
+      "operationId": "AutonomyService_AddGoalExperienceRequirement"
+    },
+    {
+      "name": "autonomyServiceCancelGoal",
+      "method": "POST",
+      "path": "/api/v1/goals/{id}/cancel",
+      "operationId": "AutonomyService_CancelGoal"
+    },
+    {
+      "name": "autonomyServiceControlGoalExperience",
+      "method": "POST",
+      "path": "/api/v1/goal-experiences/{id}:control",
+      "operationId": "AutonomyService_ControlGoalExperience"
+    },
+    {
+      "name": "autonomyServiceCreateGoal",
+      "method": "POST",
+      "path": "/api/v1/goals",
+      "operationId": "AutonomyService_CreateGoal"
+    },
+    {
+      "name": "autonomyServiceCreateGoalExperience",
+      "method": "POST",
+      "path": "/api/v1/goal-experiences",
+      "operationId": "AutonomyService_CreateGoalExperience"
+    },
+    {
+      "name": "autonomyServiceDecideGoalExperienceApproval",
+      "method": "POST",
+      "path": "/api/v1/goal-experiences/{id}/approvals/{approval_id}:decide",
+      "operationId": "AutonomyService_DecideGoalExperienceApproval"
+    },
+    {
+      "name": "autonomyServiceDecidePromotion",
+      "method": "POST",
+      "path": "/api/v1/promotions/{id}/decide",
+      "operationId": "AutonomyService_DecidePromotion"
+    },
+    {
+      "name": "autonomyServiceGetGoal",
+      "method": "GET",
+      "path": "/api/v1/goals/{id}",
+      "operationId": "AutonomyService_GetGoal"
+    },
+    {
+      "name": "autonomyServiceGetGoalExperience",
+      "method": "GET",
+      "path": "/api/v1/goal-experiences/{id}",
+      "operationId": "AutonomyService_GetGoalExperience"
+    },
+    {
+      "name": "autonomyServiceGetPromotion",
+      "method": "GET",
+      "path": "/api/v1/promotions/{id}",
+      "operationId": "AutonomyService_GetPromotion"
+    },
+    {
+      "name": "autonomyServiceListGoalEvaluations",
+      "method": "GET",
+      "path": "/api/v1/goals/{goal_id}/evaluations",
+      "operationId": "AutonomyService_ListGoalEvaluations"
+    },
+    {
+      "name": "autonomyServiceListGoalEvents",
+      "method": "GET",
+      "path": "/api/v1/goals/{goal_id}/events",
+      "operationId": "AutonomyService_ListGoalEvents"
+    },
+    {
+      "name": "autonomyServiceListGoalIterations",
+      "method": "GET",
+      "path": "/api/v1/goals/{goal_id}/iterations",
+      "operationId": "AutonomyService_ListGoalIterations"
+    },
+    {
+      "name": "autonomyServiceListGoalReleases",
+      "method": "GET",
+      "path": "/api/v1/goals/{goal_id}/releases",
+      "operationId": "AutonomyService_ListGoalReleases"
+    },
+    {
+      "name": "autonomyServiceListGoals",
+      "method": "GET",
+      "path": "/api/v1/goals",
+      "operationId": "AutonomyService_ListGoals"
+    },
+    {
+      "name": "autonomyServiceListPromotions",
+      "method": "GET",
+      "path": "/api/v1/promotions",
+      "operationId": "AutonomyService_ListPromotions"
+    },
+    {
+      "name": "autonomyServiceListWorkspaceDeploymentTargets",
+      "method": "GET",
+      "path": "/api/v1/workspaces/{workspace_id}/deployment-targets",
+      "operationId": "AutonomyService_ListWorkspaceDeploymentTargets"
+    },
+    {
+      "name": "autonomyServicePauseGoal",
+      "method": "POST",
+      "path": "/api/v1/goals/{id}/pause",
+      "operationId": "AutonomyService_PauseGoal"
+    },
+    {
+      "name": "autonomyServiceProposePromotion",
+      "method": "POST",
+      "path": "/api/v1/promotions",
+      "operationId": "AutonomyService_ProposePromotion"
+    },
+    {
+      "name": "autonomyServiceResumeGoal",
+      "method": "POST",
+      "path": "/api/v1/goals/{id}/resume",
+      "operationId": "AutonomyService_ResumeGoal"
+    },
+    {
+      "name": "autonomyServiceRollbackPromotion",
+      "method": "POST",
+      "path": "/api/v1/promotions/{id}/rollback",
+      "operationId": "AutonomyService_RollbackPromotion"
+    },
+    {
+      "name": "autonomyServiceRollbackRelease",
+      "method": "POST",
+      "path": "/api/v1/releases/{id}/rollback",
+      "operationId": "AutonomyService_RollbackRelease"
+    },
+    {
+      "name": "autonomyServiceStartGoal",
+      "method": "POST",
+      "path": "/api/v1/goals/{id}/start",
+      "operationId": "AutonomyService_StartGoal"
+    },
+    {
+      "name": "edgeResourceServiceCreateEdgeResourceHandle",
+      "method": "POST",
+      "path": "/api/v1/edge-resource-handles",
+      "operationId": "EdgeResourceService_CreateEdgeResourceHandle"
+    },
+    {
+      "name": "edgeResourceServiceListEdgeResourceHandles",
+      "method": "GET",
+      "path": "/api/v1/edge-resource-handles",
+      "operationId": "EdgeResourceService_ListEdgeResourceHandles"
+    },
+    {
+      "name": "edgeResourceServiceRevokeEdgeResourceHandle",
+      "method": "POST",
+      "path": "/api/v1/edge-resource-handles/{id}:revoke",
+      "operationId": "EdgeResourceService_RevokeEdgeResourceHandle"
+    },
+    {
+      "name": "environmentServiceArchiveEnvironment",
+      "method": "POST",
+      "path": "/api/v1/environments/{id}:archive",
+      "operationId": "EnvironmentService_ArchiveEnvironment"
+    },
+    {
+      "name": "environmentServiceCreateEnvironment",
+      "method": "POST",
+      "path": "/api/v1/environments",
+      "operationId": "EnvironmentService_CreateEnvironment"
+    },
+    {
+      "name": "environmentServiceCreateEnvironmentVersion",
+      "method": "POST",
+      "path": "/api/v1/environments/{agent_environment_id}/versions",
+      "operationId": "EnvironmentService_CreateEnvironmentVersion"
+    },
+    {
+      "name": "environmentServiceGetEnvironment",
+      "method": "GET",
+      "path": "/api/v1/environments/{id}",
+      "operationId": "EnvironmentService_GetEnvironment"
+    },
+    {
+      "name": "environmentServiceGetEnvironmentVersion",
+      "method": "GET",
+      "path": "/api/v1/environment-versions/{id}",
+      "operationId": "EnvironmentService_GetEnvironmentVersion"
+    },
+    {
+      "name": "environmentServiceListEnvironments",
+      "method": "GET",
+      "path": "/api/v1/environments",
+      "operationId": "EnvironmentService_ListEnvironments"
+    },
+    {
+      "name": "environmentServiceListEnvironmentVersions",
+      "method": "GET",
+      "path": "/api/v1/environments/{agent_environment_id}/versions",
+      "operationId": "EnvironmentService_ListEnvironmentVersions"
+    },
+    {
+      "name": "environmentServiceRestoreEnvironment",
+      "method": "POST",
+      "path": "/api/v1/environments/{id}:restore",
+      "operationId": "EnvironmentService_RestoreEnvironment"
+    },
+    {
+      "name": "identityProviderServiceCreateIdentityProvider",
+      "method": "POST",
+      "path": "/api/v1/identity-providers",
+      "operationId": "IdentityProviderService_CreateIdentityProvider"
+    },
+    {
+      "name": "identityProviderServiceDeleteIdentityProviderGroupMapping",
+      "method": "DELETE",
+      "path": "/api/v1/identity-providers/{provider_id}/group-mappings/{mapping_id}",
+      "operationId": "IdentityProviderService_DeleteIdentityProviderGroupMapping"
+    },
+    {
+      "name": "identityProviderServiceGetIdentityProvider",
+      "method": "GET",
+      "path": "/api/v1/identity-providers/{id}",
+      "operationId": "IdentityProviderService_GetIdentityProvider"
+    },
+    {
+      "name": "identityProviderServiceListIdentityProviderGroupMappings",
+      "method": "GET",
+      "path": "/api/v1/identity-providers/{provider_id}/group-mappings",
+      "operationId": "IdentityProviderService_ListIdentityProviderGroupMappings"
+    },
+    {
+      "name": "identityProviderServiceListIdentityProviders",
+      "method": "GET",
+      "path": "/api/v1/identity-providers",
+      "operationId": "IdentityProviderService_ListIdentityProviders"
+    },
+    {
+      "name": "identityProviderServiceRotateIdentityProviderScimToken",
+      "method": "POST",
+      "path": "/api/v1/identity-providers/{id}:rotate-scim-token",
+      "operationId": "IdentityProviderService_RotateIdentityProviderSCIMToken"
+    },
+    {
+      "name": "identityProviderServiceUpdateIdentityProvider",
+      "method": "PUT",
+      "path": "/api/v1/identity-providers/{id}",
+      "operationId": "IdentityProviderService_UpdateIdentityProvider"
+    },
+    {
+      "name": "identityProviderServiceUpsertIdentityProviderGroupMapping",
+      "method": "POST",
+      "path": "/api/v1/identity-providers/{provider_id}/group-mappings",
+      "operationId": "IdentityProviderService_UpsertIdentityProviderGroupMapping"
+    },
+    {
+      "name": "identityServiceAcceptTeamInvitation",
+      "method": "POST",
+      "path": "/api/v1/account/team-invitations:accept",
+      "operationId": "IdentityService_AcceptTeamInvitation"
+    },
+    {
+      "name": "identityServiceArchiveTeam",
+      "method": "POST",
+      "path": "/api/v1/team:archive",
+      "operationId": "IdentityService_ArchiveTeam"
+    },
+    {
+      "name": "identityServiceCreateApiToken",
+      "method": "POST",
+      "path": "/api/v1/api-tokens",
+      "operationId": "IdentityService_CreateAPIToken"
+    },
+    {
+      "name": "identityServiceCreateServiceAccount",
+      "method": "POST",
+      "path": "/api/v1/service-accounts",
+      "operationId": "IdentityService_CreateServiceAccount"
+    },
+    {
+      "name": "identityServiceCreateServiceAccountApiToken",
+      "method": "POST",
+      "path": "/api/v1/service-accounts/{identity_id}/api-tokens",
+      "operationId": "IdentityService_CreateServiceAccountAPIToken"
+    },
+    {
+      "name": "identityServiceCreateTeam",
+      "method": "POST",
+      "path": "/api/v1/teams",
+      "operationId": "IdentityService_CreateTeam"
+    },
+    {
+      "name": "identityServiceCreateTeamInvitation",
+      "method": "POST",
+      "path": "/api/v1/team/invitations",
+      "operationId": "IdentityService_CreateTeamInvitation"
+    },
+    {
+      "name": "identityServiceGetApiTokenPolicy",
+      "method": "GET",
+      "path": "/api/v1/api-token-policy",
+      "operationId": "IdentityService_GetAPITokenPolicy"
+    },
+    {
+      "name": "identityServiceGetCurrentIdentity",
+      "method": "GET",
+      "path": "/api/v1/identity",
+      "operationId": "IdentityService_GetCurrentIdentity"
+    },
+    {
+      "name": "identityServiceGetTeam",
+      "method": "GET",
+      "path": "/api/v1/team",
+      "operationId": "IdentityService_GetTeam"
+    },
+    {
+      "name": "identityServiceLeaveTeam",
+      "method": "POST",
+      "path": "/api/v1/team:leave",
+      "operationId": "IdentityService_LeaveTeam"
+    },
+    {
+      "name": "identityServiceListApiTokens",
+      "method": "GET",
+      "path": "/api/v1/api-tokens",
+      "operationId": "IdentityService_ListAPITokens"
+    },
+    {
+      "name": "identityServiceListMyTenants",
+      "method": "GET",
+      "path": "/api/v1/identity/tenants",
+      "operationId": "IdentityService_ListMyTenants"
+    },
+    {
+      "name": "identityServiceListServiceAccountApiTokens",
+      "method": "GET",
+      "path": "/api/v1/service-accounts/{identity_id}/api-tokens",
+      "operationId": "IdentityService_ListServiceAccountAPITokens"
+    },
+    {
+      "name": "identityServiceListTeamInvitations",
+      "method": "GET",
+      "path": "/api/v1/team/invitations",
+      "operationId": "IdentityService_ListTeamInvitations"
+    },
+    {
+      "name": "identityServiceListTenantMembers",
+      "method": "GET",
+      "path": "/api/v1/identity/members",
+      "operationId": "IdentityService_ListTenantMembers"
+    },
+    {
+      "name": "identityServiceProvisionIdentity",
+      "method": "POST",
+      "path": "/api/v1/identities",
+      "operationId": "IdentityService_ProvisionIdentity"
+    },
+    {
+      "name": "identityServiceReissueTeamInvitation",
+      "method": "POST",
+      "path": "/api/v1/team/invitations/{id}:reissue",
+      "operationId": "IdentityService_ReissueTeamInvitation"
+    },
+    {
+      "name": "identityServiceRemoveTenantMember",
+      "method": "DELETE",
+      "path": "/api/v1/identity/members/{membership_id}",
+      "operationId": "IdentityService_RemoveTenantMember"
+    },
+    {
+      "name": "identityServiceRevokeApiToken",
+      "method": "POST",
+      "path": "/api/v1/api-tokens/{id}:revoke",
+      "operationId": "IdentityService_RevokeAPIToken"
+    },
+    {
+      "name": "identityServiceRevokeServiceAccountApiToken",
+      "method": "POST",
+      "path": "/api/v1/service-accounts/{identity_id}/api-tokens/{token_id}:revoke",
+      "operationId": "IdentityService_RevokeServiceAccountAPIToken"
+    },
+    {
+      "name": "identityServiceRevokeTeamInvitation",
+      "method": "POST",
+      "path": "/api/v1/team/invitations/{id}:revoke",
+      "operationId": "IdentityService_RevokeTeamInvitation"
+    },
+    {
+      "name": "identityServiceTransferTeamOwnership",
+      "method": "POST",
+      "path": "/api/v1/team:transfer-ownership",
+      "operationId": "IdentityService_TransferTeamOwnership"
+    },
+    {
+      "name": "identityServiceUpdateMyPreferences",
+      "method": "PATCH",
+      "path": "/api/v1/identity/preferences",
+      "operationId": "IdentityService_UpdateMyPreferences"
+    },
+    {
+      "name": "identityServiceUpdateTeam",
+      "method": "PUT",
+      "path": "/api/v1/team",
+      "operationId": "IdentityService_UpdateTeam"
+    },
+    {
+      "name": "identityServiceUpdateTenantMembership",
+      "method": "PATCH",
+      "path": "/api/v1/identity/members/{membership_id}",
+      "operationId": "IdentityService_UpdateTenantMembership"
+    },
+    {
+      "name": "identityServiceUpdateTenantPreferences",
+      "method": "PATCH",
+      "path": "/api/v1/identity/tenant-preferences",
+      "operationId": "IdentityService_UpdateTenantPreferences"
+    },
+    {
+      "name": "integrationServiceCreateIntegrationClient",
+      "method": "POST",
+      "path": "/api/v1/integration-clients",
+      "operationId": "IntegrationService_CreateIntegrationClient"
+    },
+    {
+      "name": "integrationServiceDisableIntegrationClient",
+      "method": "POST",
+      "path": "/api/v1/integration-clients/{id}:disable",
+      "operationId": "IntegrationService_DisableIntegrationClient"
+    },
+    {
+      "name": "integrationServiceGetIntegrationClient",
+      "method": "GET",
+      "path": "/api/v1/integration-clients/{id}",
+      "operationId": "IntegrationService_GetIntegrationClient"
+    },
+    {
+      "name": "integrationServiceGetIntegrationClientQuotaStatus",
+      "method": "GET",
+      "path": "/api/v1/integration-clients/{id}/quota/status",
+      "operationId": "IntegrationService_GetIntegrationClientQuotaStatus"
+    },
+    {
+      "name": "integrationServiceListIntegrationClientCredentials",
+      "method": "GET",
+      "path": "/api/v1/integration-clients/{id}/credentials",
+      "operationId": "IntegrationService_ListIntegrationClientCredentials"
+    },
+    {
+      "name": "integrationServiceListIntegrationClients",
+      "method": "GET",
+      "path": "/api/v1/integration-clients",
+      "operationId": "IntegrationService_ListIntegrationClients"
+    },
+    {
+      "name": "integrationServiceListOAuthConsentGrants",
+      "method": "GET",
+      "path": "/api/v1/oauth-consent-grants",
+      "operationId": "IntegrationService_ListOAuthConsentGrants"
+    },
+    {
+      "name": "integrationServiceRevokeIntegrationClientCredential",
+      "method": "POST",
+      "path": "/api/v1/integration-clients/{id}/credentials/{credential_id}:revoke",
+      "operationId": "IntegrationService_RevokeIntegrationClientCredential"
+    },
+    {
+      "name": "integrationServiceRevokeOAuthConsentGrant",
+      "method": "POST",
+      "path": "/api/v1/oauth-consent-grants/{id}:revoke",
+      "operationId": "IntegrationService_RevokeOAuthConsentGrant"
+    },
+    {
+      "name": "integrationServiceRotateIntegrationClientSecret",
+      "method": "POST",
+      "path": "/api/v1/integration-clients/{id}/credentials:rotate",
+      "operationId": "IntegrationService_RotateIntegrationClientSecret"
+    },
+    {
+      "name": "integrationServiceUpdateIntegrationClient",
+      "method": "PATCH",
+      "path": "/api/v1/integration-clients/{id}",
+      "operationId": "IntegrationService_UpdateIntegrationClient"
+    },
+    {
+      "name": "mcpServiceBeginMcpoAuth",
+      "method": "POST",
+      "path": "/api/v1/mcp-servers/{registry_resource_id}/oauth:authorize",
+      "operationId": "MCPService_BeginMCPOAuth"
+    },
+    {
+      "name": "mcpServiceCancelMcpDiscovery",
+      "method": "POST",
+      "path": "/api/v1/mcp-discoveries/{id}:cancel",
+      "operationId": "MCPService_CancelMCPDiscovery"
+    },
+    {
+      "name": "mcpServiceCompleteMcpoAuth",
+      "method": "POST",
+      "path": "/api/v1/mcp-oauth/callback",
+      "operationId": "MCPService_CompleteMCPOAuth"
+    },
+    {
+      "name": "mcpServiceGetMcpDiscovery",
+      "method": "GET",
+      "path": "/api/v1/mcp-discoveries/{id}",
+      "operationId": "MCPService_GetMCPDiscovery"
+    },
+    {
+      "name": "mcpServiceGetMcpHealth",
+      "method": "GET",
+      "path": "/api/v1/mcp-servers/{registry_resource_id}/health",
+      "operationId": "MCPService_GetMCPHealth"
+    },
+    {
+      "name": "mcpServiceGetMcpoAuthStatus",
+      "method": "GET",
+      "path": "/api/v1/mcp-servers/{registry_resource_id}/oauth",
+      "operationId": "MCPService_GetMCPOAuthStatus"
+    },
+    {
+      "name": "mcpServiceInspectMcpoAuth",
+      "method": "POST",
+      "path": "/api/v1/mcp-servers/{registry_resource_id}/oauth:discover",
+      "operationId": "MCPService_InspectMCPOAuth"
+    },
+    {
+      "name": "mcpServiceListMcpDiscoveries",
+      "method": "GET",
+      "path": "/api/v1/mcp-servers/{registry_resource_id}/discoveries",
+      "operationId": "MCPService_ListMCPDiscoveries"
+    },
+    {
+      "name": "mcpServiceRequestMcpDiscovery",
+      "method": "POST",
+      "path": "/api/v1/mcp-servers/{registry_resource_id}/discoveries",
+      "operationId": "MCPService_RequestMCPDiscovery"
+    },
+    {
+      "name": "mcpServiceRevokeMcpoAuth",
+      "method": "POST",
+      "path": "/api/v1/mcp-servers/{registry_resource_id}/oauth:revoke",
+      "operationId": "MCPService_RevokeMCPOAuth"
+    },
+    {
+      "name": "mcpServiceUpdateMcpHealth",
+      "method": "PUT",
+      "path": "/api/v1/mcp-servers/{registry_resource_id}/health",
+      "operationId": "MCPService_UpdateMCPHealth"
+    },
+    {
+      "name": "memoryServiceActivateMemoryIndex",
+      "method": "POST",
+      "path": "/api/v1/memory-index-head:activate",
+      "operationId": "MemoryService_ActivateMemoryIndex"
+    },
+    {
+      "name": "memoryServiceAssignMemoryAgentReview",
+      "method": "POST",
+      "path": "/api/v1/memory-candidates/{id}:assign-review",
+      "operationId": "MemoryService_AssignMemoryAgentReview"
+    },
+    {
+      "name": "memoryServiceCancelMemoryAgentReview",
+      "method": "POST",
+      "path": "/api/v1/memory-candidates/{id}:cancel-review",
+      "operationId": "MemoryService_CancelMemoryAgentReview"
+    },
+    {
+      "name": "memoryServiceCancelMemoryIndexMigration",
+      "method": "POST",
+      "path": "/api/v1/memory-indexes/{id}:cancel",
+      "operationId": "MemoryService_CancelMemoryIndexMigration"
+    },
+    {
+      "name": "memoryServiceCreateMemory",
+      "method": "POST",
+      "path": "/api/v1/memories",
+      "operationId": "MemoryService_CreateMemory"
+    },
+    {
+      "name": "memoryServiceCreateMemoryIndexMigration",
+      "method": "POST",
+      "path": "/api/v1/memory-indexes",
+      "operationId": "MemoryService_CreateMemoryIndexMigration"
+    },
+    {
+      "name": "memoryServiceDeleteMemory",
+      "method": "DELETE",
+      "path": "/api/v1/memories/{id}",
+      "operationId": "MemoryService_DeleteMemory"
+    },
+    {
+      "name": "memoryServiceGetEffectiveMemoryRuntimePolicy",
+      "method": "GET",
+      "path": "/api/v1/memory-runtime-policy/effective",
+      "operationId": "MemoryService_GetEffectiveMemoryRuntimePolicy"
+    },
+    {
+      "name": "memoryServiceGetMemory",
+      "method": "GET",
+      "path": "/api/v1/memories/{id}",
+      "operationId": "MemoryService_GetMemory"
+    },
+    {
+      "name": "memoryServiceGetMemoryAgentReview",
+      "method": "GET",
+      "path": "/api/v1/memory-candidates/{id}/agent-review",
+      "operationId": "MemoryService_GetMemoryAgentReview"
+    },
+    {
+      "name": "memoryServiceGetMemoryCandidate",
+      "method": "GET",
+      "path": "/api/v1/memory-candidates/{id}",
+      "operationId": "MemoryService_GetMemoryCandidate"
+    },
+    {
+      "name": "memoryServiceGetMemoryContent",
+      "method": "GET",
+      "path": "/api/v1/memories/{id}/content",
+      "operationId": "MemoryService_GetMemoryContent"
+    },
+    {
+      "name": "memoryServiceGetMemoryIndexHead",
+      "method": "GET",
+      "path": "/api/v1/memory-index-head",
+      "operationId": "MemoryService_GetMemoryIndexHead"
+    },
+    {
+      "name": "memoryServiceGetMemoryIndexMigration",
+      "method": "GET",
+      "path": "/api/v1/memory-indexes/{id}",
+      "operationId": "MemoryService_GetMemoryIndexMigration"
+    },
+    {
+      "name": "memoryServiceGetMemoryRevisionHead",
+      "method": "GET",
+      "path": "/api/v1/memories/{id}/head",
+      "operationId": "MemoryService_GetMemoryRevisionHead"
+    },
+    {
+      "name": "memoryServiceGetMemoryRuntimePolicy",
+      "method": "GET",
+      "path": "/api/v1/memory-runtime-policy",
+      "operationId": "MemoryService_GetMemoryRuntimePolicy"
+    },
+    {
+      "name": "memoryServiceListMemories",
+      "method": "GET",
+      "path": "/api/v1/memories",
+      "operationId": "MemoryService_ListMemories"
+    },
+    {
+      "name": "memoryServiceListMemoryCandidates",
+      "method": "GET",
+      "path": "/api/v1/memory-candidates",
+      "operationId": "MemoryService_ListMemoryCandidates"
+    },
+    {
+      "name": "memoryServiceListMemoryIndexMigrations",
+      "method": "GET",
+      "path": "/api/v1/memory-indexes",
+      "operationId": "MemoryService_ListMemoryIndexMigrations"
+    },
+    {
+      "name": "memoryServiceListMemoryRevisions",
+      "method": "GET",
+      "path": "/api/v1/memories/{id}/revisions",
+      "operationId": "MemoryService_ListMemoryRevisions"
+    },
+    {
+      "name": "memoryServiceProposeMemoryCandidate",
+      "method": "POST",
+      "path": "/api/v1/memory-candidates",
+      "operationId": "MemoryService_ProposeMemoryCandidate"
+    },
+    {
+      "name": "memoryServiceRetryMemoryIndexMigration",
+      "method": "POST",
+      "path": "/api/v1/memory-indexes/{id}:retry",
+      "operationId": "MemoryService_RetryMemoryIndexMigration"
+    },
+    {
+      "name": "memoryServiceReviewMemoryCandidate",
+      "method": "POST",
+      "path": "/api/v1/memory-candidates/{id}:review",
+      "operationId": "MemoryService_ReviewMemoryCandidate"
+    },
+    {
+      "name": "memoryServiceReviseMemory",
+      "method": "POST",
+      "path": "/api/v1/memories/{id}:revise",
+      "operationId": "MemoryService_ReviseMemory"
+    },
+    {
+      "name": "memoryServiceSearchMemories",
+      "method": "POST",
+      "path": "/api/v1/memories:search",
+      "operationId": "MemoryService_SearchMemories"
+    },
+    {
+      "name": "memoryServiceSearchMemoryIndex",
+      "method": "POST",
+      "path": "/api/v1/memories:search-index",
+      "operationId": "MemoryService_SearchMemoryIndex"
+    },
+    {
+      "name": "memoryServiceSetMemoryRuntimePolicy",
+      "method": "PUT",
+      "path": "/api/v1/memory-runtime-policy",
+      "operationId": "MemoryService_SetMemoryRuntimePolicy"
+    },
+    {
+      "name": "modelAllocationServiceGetModelAllocation",
+      "method": "GET",
+      "path": "/api/v1/model-allocations/{id}",
+      "operationId": "ModelAllocationService_GetModelAllocation"
+    },
+    {
+      "name": "modelAllocationServiceListModelAllocations",
+      "method": "GET",
+      "path": "/api/v1/model-allocations",
+      "operationId": "ModelAllocationService_ListModelAllocations"
+    },
+    {
+      "name": "modelAllocationServiceMutateModelAllocation",
+      "method": "POST",
+      "path": "/api/v1/model-allocations/{id}:mutate",
+      "operationId": "ModelAllocationService_MutateModelAllocation"
+    },
+    {
+      "name": "modelAllocationServicePublishModelAllocation",
+      "method": "POST",
+      "path": "/api/v1/model-allocations:publish",
+      "operationId": "ModelAllocationService_PublishModelAllocation"
+    },
+    {
+      "name": "registryServiceArchiveRegistryResource",
+      "method": "POST",
+      "path": "/api/v1/registry/resources/{id}:archive",
+      "operationId": "RegistryService_ArchiveRegistryResource"
+    },
+    {
+      "name": "registryServiceCreateRegistryResource",
+      "method": "POST",
+      "path": "/api/v1/registry/resources",
+      "operationId": "RegistryService_CreateRegistryResource"
+    },
+    {
+      "name": "registryServiceGetModelProviderHealth",
+      "method": "GET",
+      "path": "/api/v1/registry/model-providers/{registry_version_id}/health",
+      "operationId": "RegistryService_GetModelProviderHealth"
+    },
+    {
+      "name": "registryServiceGetRegistryResource",
+      "method": "GET",
+      "path": "/api/v1/registry/resources/{id}",
+      "operationId": "RegistryService_GetRegistryResource"
+    },
+    {
+      "name": "registryServiceGetRegistryVersion",
+      "method": "GET",
+      "path": "/api/v1/registry/versions/{id}",
+      "operationId": "RegistryService_GetRegistryVersion"
+    },
+    {
+      "name": "registryServiceImportRegistryBundle",
+      "method": "POST",
+      "path": "/api/v1/registry/bundles:import",
+      "operationId": "RegistryService_ImportRegistryBundle"
+    },
+    {
+      "name": "registryServiceListRegistryResources",
+      "method": "GET",
+      "path": "/api/v1/registry/resources",
+      "operationId": "RegistryService_ListRegistryResources"
+    },
+    {
+      "name": "registryServiceListRegistryVersions",
+      "method": "GET",
+      "path": "/api/v1/registry/resources/{registry_resource_id}/versions",
+      "operationId": "RegistryService_ListRegistryVersions"
+    },
+    {
+      "name": "registryServicePackageSkillBundle",
+      "method": "POST",
+      "path": "/api/v1/skills:package",
+      "operationId": "RegistryService_PackageSkillBundle"
+    },
+    {
+      "name": "registryServicePublishRegistryVersion",
+      "method": "POST",
+      "path": "/api/v1/registry/resources/{registry_resource_id}/versions",
+      "operationId": "RegistryService_PublishRegistryVersion"
+    },
+    {
+      "name": "registryServiceResolveModelPolicy",
+      "method": "POST",
+      "path": "/api/v1/registry/model-policies:resolve",
+      "operationId": "RegistryService_ResolveModelPolicy"
+    },
+    {
+      "name": "registryServiceResolveRegistryReference",
+      "method": "POST",
+      "path": "/api/v1/registry:resolve",
+      "operationId": "RegistryService_ResolveRegistryReference"
+    },
+    {
+      "name": "registryServiceRestoreRegistryResource",
+      "method": "POST",
+      "path": "/api/v1/registry/resources/{id}:restore",
+      "operationId": "RegistryService_RestoreRegistryResource"
+    },
+    {
+      "name": "registryServiceValidateRegistryBundle",
+      "method": "POST",
+      "path": "/api/v1/registry/bundles:validate",
+      "operationId": "RegistryService_ValidateRegistryBundle"
+    },
+    {
+      "name": "sourceControlServiceArchiveSourceRepository",
+      "method": "POST",
+      "path": "/api/v1/source-control/repositories/{id}:archive",
+      "operationId": "SourceControlService_ArchiveSourceRepository"
+    },
+    {
+      "name": "sourceControlServiceBindWorkspaceRepository",
+      "method": "POST",
+      "path": "/api/v1/workspaces/{workspace_id}/repositories",
+      "operationId": "SourceControlService_BindWorkspaceRepository"
+    },
+    {
+      "name": "sourceControlServiceCreateSourceControlConnection",
+      "method": "POST",
+      "path": "/api/v1/source-control/connections",
+      "operationId": "SourceControlService_CreateSourceControlConnection"
+    },
+    {
+      "name": "sourceControlServiceCreateSourceRepository",
+      "method": "POST",
+      "path": "/api/v1/source-control/connections/{connection_id}/repositories",
+      "operationId": "SourceControlService_CreateSourceRepository"
+    },
+    {
+      "name": "sourceControlServiceCreateSourceRepositoryGrant",
+      "method": "POST",
+      "path": "/api/v1/source-control/repositories/{repository_id}/grants",
+      "operationId": "SourceControlService_CreateSourceRepositoryGrant"
+    },
+    {
+      "name": "sourceControlServiceGetRepositoryPublication",
+      "method": "GET",
+      "path": "/api/v1/repository-publications/{id}",
+      "operationId": "SourceControlService_GetRepositoryPublication"
+    },
+    {
+      "name": "sourceControlServiceGetSourceControlConnection",
+      "method": "GET",
+      "path": "/api/v1/source-control/connections/{id}",
+      "operationId": "SourceControlService_GetSourceControlConnection"
+    },
+    {
+      "name": "sourceControlServiceGetSourceRepository",
+      "method": "GET",
+      "path": "/api/v1/source-control/repositories/{id}",
+      "operationId": "SourceControlService_GetSourceRepository"
+    },
+    {
+      "name": "sourceControlServiceGetSourceRepositoryGrant",
+      "method": "GET",
+      "path": "/api/v1/source-control/repository-grants/{id}",
+      "operationId": "SourceControlService_GetSourceRepositoryGrant"
+    },
+    {
+      "name": "sourceControlServiceListRepositoryPublications",
+      "method": "GET",
+      "path": "/api/v1/workspaces/{workspace_id}/repository-publications",
+      "operationId": "SourceControlService_ListRepositoryPublications"
+    },
+    {
+      "name": "sourceControlServiceListSourceActions",
+      "method": "GET",
+      "path": "/api/v1/source-control/actions",
+      "operationId": "SourceControlService_ListSourceActions"
+    },
+    {
+      "name": "sourceControlServiceListSourceControlConnectionRepositories",
+      "method": "GET",
+      "path": "/api/v1/source-control/connections/{id}/available-repositories",
+      "operationId": "SourceControlService_ListSourceControlConnectionRepositories"
+    },
+    {
+      "name": "sourceControlServiceListSourceControlConnections",
+      "method": "GET",
+      "path": "/api/v1/source-control/connections",
+      "operationId": "SourceControlService_ListSourceControlConnections"
+    },
+    {
+      "name": "sourceControlServiceListSourceRepositories",
+      "method": "GET",
+      "path": "/api/v1/source-control/repositories",
+      "operationId": "SourceControlService_ListSourceRepositories"
+    },
+    {
+      "name": "sourceControlServiceListSourceRepositoryGrants",
+      "method": "GET",
+      "path": "/api/v1/source-control/repository-grants",
+      "operationId": "SourceControlService_ListSourceRepositoryGrants"
+    },
+    {
+      "name": "sourceControlServiceListWorkspaceRepositories",
+      "method": "GET",
+      "path": "/api/v1/workspaces/{workspace_id}/repositories",
+      "operationId": "SourceControlService_ListWorkspaceRepositories"
+    },
+    {
+      "name": "sourceControlServiceRefreshWorkspaceRepository",
+      "method": "POST",
+      "path": "/api/v1/workspaces/{workspace_id}/repositories/{id}:refresh",
+      "operationId": "SourceControlService_RefreshWorkspaceRepository"
+    },
+    {
+      "name": "sourceControlServiceRemoveWorkspaceRepository",
+      "method": "POST",
+      "path": "/api/v1/workspaces/{workspace_id}/repositories/{id}:remove",
+      "operationId": "SourceControlService_RemoveWorkspaceRepository"
+    },
+    {
+      "name": "sourceControlServiceResolveRepositoryReference",
+      "method": "POST",
+      "path": "/api/v1/source-control/repositories/{repository_id}:resolve",
+      "operationId": "SourceControlService_ResolveRepositoryReference"
+    },
+    {
+      "name": "sourceControlServiceRestoreSourceRepository",
+      "method": "POST",
+      "path": "/api/v1/source-control/repositories/{id}:restore",
+      "operationId": "SourceControlService_RestoreSourceRepository"
+    },
+    {
+      "name": "sourceControlServiceRetryRepositoryPublicationMaintenance",
+      "method": "POST",
+      "path": "/api/v1/repository-publications/{id}:retry-maintenance",
+      "operationId": "SourceControlService_RetryRepositoryPublicationMaintenance"
+    },
+    {
+      "name": "sourceControlServiceRevokeSourceControlConnection",
+      "method": "POST",
+      "path": "/api/v1/source-control/connections/{id}:revoke",
+      "operationId": "SourceControlService_RevokeSourceControlConnection"
+    },
+    {
+      "name": "sourceControlServiceRevokeSourceRepositoryGrant",
+      "method": "POST",
+      "path": "/api/v1/source-control/repository-grants/{id}:revoke",
+      "operationId": "SourceControlService_RevokeSourceRepositoryGrant"
+    },
+    {
+      "name": "sourceControlServiceUpdateSourceControlProviderCredential",
+      "method": "POST",
+      "path": "/api/v1/source-control/connections/{id}:updateProviderCredential",
+      "operationId": "SourceControlService_UpdateSourceControlProviderCredential"
+    },
+    {
+      "name": "sourceControlServiceUpdateSourceRepositoryGrant",
+      "method": "POST",
+      "path": "/api/v1/source-control/repository-grants/{id}",
+      "operationId": "SourceControlService_UpdateSourceRepositoryGrant"
+    },
+    {
+      "name": "sourceControlServiceVerifySourceControlProviderAccess",
+      "method": "POST",
+      "path": "/api/v1/source-control/connections/{id}:verifyProviderAccess",
+      "operationId": "SourceControlService_VerifySourceControlProviderAccess"
+    },
+    {
+      "name": "sourceControlServiceVerifySourceRepository",
+      "method": "POST",
+      "path": "/api/v1/source-control/repositories/{id}:verify",
+      "operationId": "SourceControlService_VerifySourceRepository"
+    },
+    {
+      "name": "taskServiceCancelDelegation",
+      "method": "POST",
+      "path": "/api/v1/delegations/{id}/cancel",
+      "operationId": "TaskService_CancelDelegation"
+    },
+    {
+      "name": "taskServiceCancelTask",
+      "method": "POST",
+      "path": "/api/v1/tasks/{id}/cancel",
+      "operationId": "TaskService_CancelTask"
+    },
+    {
+      "name": "taskServiceCreateTask",
+      "method": "POST",
+      "path": "/api/v1/tasks",
+      "operationId": "TaskService_CreateTask"
+    },
+    {
+      "name": "taskServiceGetConversationSettings",
+      "method": "GET",
+      "path": "/api/v1/conversations/{conversation_id}/settings",
+      "operationId": "TaskService_GetConversationSettings"
+    },
+    {
+      "name": "taskServiceGetDelegation",
+      "method": "GET",
+      "path": "/api/v1/delegations/{id}",
+      "operationId": "TaskService_GetDelegation"
+    },
+    {
+      "name": "taskServiceGetDelegationJoin",
+      "method": "GET",
+      "path": "/api/v1/delegation-joins/{id}",
+      "operationId": "TaskService_GetDelegationJoin"
+    },
+    {
+      "name": "taskServiceGetTask",
+      "method": "GET",
+      "path": "/api/v1/tasks/{id}",
+      "operationId": "TaskService_GetTask"
+    },
+    {
+      "name": "taskServiceGetTaskInputRequest",
+      "method": "GET",
+      "path": "/api/v1/input-requests/{id}",
+      "operationId": "TaskService_GetTaskInputRequest"
+    },
+    {
+      "name": "taskServiceListTaskDelegations",
+      "method": "GET",
+      "path": "/api/v1/tasks/{parent_task_id}/delegations",
+      "operationId": "TaskService_ListTaskDelegations"
+    },
+    {
+      "name": "taskServiceListTaskEvents",
+      "method": "GET",
+      "path": "/api/v1/tasks/{task_id}/events",
+      "operationId": "TaskService_ListTaskEvents"
+    },
+    {
+      "name": "taskServiceListTaskInputRequests",
+      "method": "GET",
+      "path": "/api/v1/tasks/{task_id}/input-requests",
+      "operationId": "TaskService_ListTaskInputRequests"
+    },
+    {
+      "name": "taskServiceListTasks",
+      "method": "GET",
+      "path": "/api/v1/tasks",
+      "operationId": "TaskService_ListTasks"
+    },
+    {
+      "name": "taskServicePauseTask",
+      "method": "POST",
+      "path": "/api/v1/tasks/{id}/pause",
+      "operationId": "TaskService_PauseTask"
+    },
+    {
+      "name": "taskServiceReplyTaskInputRequest",
+      "method": "POST",
+      "path": "/api/v1/input-requests/{id}:reply",
+      "operationId": "TaskService_ReplyTaskInputRequest"
+    },
+    {
+      "name": "taskServiceRequestSkillRepositoryPackage",
+      "method": "POST",
+      "path": "/api/v1/skills:package-repository",
+      "operationId": "TaskService_RequestSkillRepositoryPackage"
+    },
+    {
+      "name": "taskServiceResumeTask",
+      "method": "POST",
+      "path": "/api/v1/tasks/{id}/resume",
+      "operationId": "TaskService_ResumeTask"
+    },
+    {
+      "name": "taskServiceRetryTask",
+      "method": "POST",
+      "path": "/api/v1/tasks/{id}/retry",
+      "operationId": "TaskService_RetryTask"
+    },
+    {
+      "name": "taskServiceUpdateConversationSettings",
+      "method": "PUT",
+      "path": "/api/v1/conversations/{conversation_id}/settings",
+      "operationId": "TaskService_UpdateConversationSettings"
+    },
+    {
+      "name": "usageServiceCreateInvoiceExport",
+      "method": "POST",
+      "path": "/api/v1/usage/invoice-exports",
+      "operationId": "UsageService_CreateInvoiceExport"
+    },
+    {
+      "name": "usageServiceDeliverInvoiceExport",
+      "method": "POST",
+      "path": "/api/v1/usage/invoice-exports/{invoice_export_id}:deliver",
+      "operationId": "UsageService_DeliverInvoiceExport"
+    },
+    {
+      "name": "usageServiceGetGoalModelFinancials",
+      "method": "GET",
+      "path": "/api/v1/usage/goals/{id}/model-financials",
+      "operationId": "UsageService_GetGoalModelFinancials"
+    },
+    {
+      "name": "usageServiceGetInvoiceExport",
+      "method": "GET",
+      "path": "/api/v1/usage/invoice-exports/{invoice_export_id}",
+      "operationId": "UsageService_GetInvoiceExport"
+    },
+    {
+      "name": "usageServiceGetModelAllocationSpending",
+      "method": "GET",
+      "path": "/api/v1/usage/model-allocations/{id}/spending",
+      "operationId": "UsageService_GetModelAllocationSpending"
+    },
+    {
+      "name": "usageServiceGetModelFinancialSummary",
+      "method": "GET",
+      "path": "/api/v1/usage/model-financials/summary",
+      "operationId": "UsageService_GetModelFinancialSummary"
+    },
+    {
+      "name": "usageServiceGetUsageQuota",
+      "method": "GET",
+      "path": "/api/v1/usage/quota",
+      "operationId": "UsageService_GetUsageQuota"
+    },
+    {
+      "name": "usageServiceGetUsageQuotaStatus",
+      "method": "GET",
+      "path": "/api/v1/usage/quota/status",
+      "operationId": "UsageService_GetUsageQuotaStatus"
+    },
+    {
+      "name": "usageServiceGetUsageSummary",
+      "method": "GET",
+      "path": "/api/v1/usage/summary",
+      "operationId": "UsageService_GetUsageSummary"
+    },
+    {
+      "name": "usageServiceListInvoiceExportEntries",
+      "method": "GET",
+      "path": "/api/v1/usage/invoice-exports/{invoice_export_id}/entries",
+      "operationId": "UsageService_ListInvoiceExportEntries"
+    },
+    {
+      "name": "usageServiceListInvoiceExports",
+      "method": "GET",
+      "path": "/api/v1/usage/invoice-exports",
+      "operationId": "UsageService_ListInvoiceExports"
+    },
+    {
+      "name": "usageServiceListInvoiceFinancialEntries",
+      "method": "GET",
+      "path": "/api/v1/usage/invoice-exports/{invoice_export_id}/model-financial-entries",
+      "operationId": "UsageService_ListInvoiceFinancialEntries"
+    },
+    {
+      "name": "usageServiceListModelFinancialEntries",
+      "method": "GET",
+      "path": "/api/v1/usage/model-financials/entries",
+      "operationId": "UsageService_ListModelFinancialEntries"
+    },
+    {
+      "name": "usageServiceListTaskModelFinancials",
+      "method": "POST",
+      "path": "/api/v1/usage/task-model-financials:query",
+      "operationId": "UsageService_ListTaskModelFinancials"
+    },
+    {
+      "name": "usageServiceListUsageLedgerEntries",
+      "method": "GET",
+      "path": "/api/v1/usage/ledger",
+      "operationId": "UsageService_ListUsageLedgerEntries"
+    },
+    {
+      "name": "usageServiceListUsageQuotaAlerts",
+      "method": "GET",
+      "path": "/api/v1/usage/quota/alerts",
+      "operationId": "UsageService_ListUsageQuotaAlerts"
+    },
+    {
+      "name": "usageServiceReportExternalArtifactDeliveries",
+      "method": "POST",
+      "path": "/api/v1/artifact-deliveries:report",
+      "operationId": "UsageService_ReportExternalArtifactDeliveries"
+    },
+    {
+      "name": "usageServiceRetryInvoiceExportDelivery",
+      "method": "POST",
+      "path": "/api/v1/usage/invoice-exports/{invoice_export_id}:retry",
+      "operationId": "UsageService_RetryInvoiceExportDelivery"
+    },
+    {
+      "name": "usageServiceUpdateUsageQuota",
+      "method": "PUT",
+      "path": "/api/v1/usage/quota",
+      "operationId": "UsageService_UpdateUsageQuota"
+    },
+    {
+      "name": "webhookServiceCreateWebhookSubscription",
+      "method": "POST",
+      "path": "/api/v1/webhook-subscriptions",
+      "operationId": "WebhookService_CreateWebhookSubscription"
+    },
+    {
+      "name": "webhookServiceEndWebhookKeyOverlap",
+      "method": "POST",
+      "path": "/api/v1/webhook-subscriptions/{id}:endKeyOverlap",
+      "operationId": "WebhookService_EndWebhookKeyOverlap"
+    },
+    {
+      "name": "webhookServiceGetWebhookDelivery",
+      "method": "GET",
+      "path": "/api/v1/webhook-deliveries/{id}",
+      "operationId": "WebhookService_GetWebhookDelivery"
+    },
+    {
+      "name": "webhookServiceListWebhookDeliveries",
+      "method": "GET",
+      "path": "/api/v1/webhook-deliveries",
+      "operationId": "WebhookService_ListWebhookDeliveries"
+    },
+    {
+      "name": "webhookServiceListWebhookEventTypes",
+      "method": "GET",
+      "path": "/api/v1/webhook-event-types",
+      "operationId": "WebhookService_ListWebhookEventTypes"
+    },
+    {
+      "name": "webhookServiceListWebhookResources",
+      "method": "GET",
+      "path": "/api/v1/webhook-resources",
+      "operationId": "WebhookService_ListWebhookResources"
+    },
+    {
+      "name": "webhookServiceListWebhookSubscriptions",
+      "method": "GET",
+      "path": "/api/v1/webhook-subscriptions",
+      "operationId": "WebhookService_ListWebhookSubscriptions"
+    },
+    {
+      "name": "webhookServiceProvisionWebhookSubscription",
+      "method": "POST",
+      "path": "/api/v1/webhook-subscriptions:provision",
+      "operationId": "WebhookService_ProvisionWebhookSubscription"
+    },
+    {
+      "name": "webhookServiceRetryWebhookDelivery",
+      "method": "POST",
+      "path": "/api/v1/webhook-deliveries/{id}:retry",
+      "operationId": "WebhookService_RetryWebhookDelivery"
+    },
+    {
+      "name": "webhookServiceRotateWebhookSigningKey",
+      "method": "POST",
+      "path": "/api/v1/webhook-subscriptions/{id}:rotateSigningKey",
+      "operationId": "WebhookService_RotateWebhookSigningKey"
+    },
+    {
+      "name": "webhookServiceSetWebhookSubscriptionStatus",
+      "method": "POST",
+      "path": "/api/v1/webhook-subscriptions/{id}:setStatus",
+      "operationId": "WebhookService_SetWebhookSubscriptionStatus"
+    },
+    {
+      "name": "webhookServiceTestWebhookSubscription",
+      "method": "POST",
+      "path": "/api/v1/webhook-subscriptions/{id}:test",
+      "operationId": "WebhookService_TestWebhookSubscription"
+    },
+    {
+      "name": "workflowServiceCancelWorkflowExecution",
+      "method": "POST",
+      "path": "/api/v1/workflow-executions/{id}/cancel",
+      "operationId": "WorkflowService_CancelWorkflowExecution"
+    },
+    {
+      "name": "workflowServiceCreateWorkflowExecution",
+      "method": "POST",
+      "path": "/api/v1/workflow-executions",
+      "operationId": "WorkflowService_CreateWorkflowExecution"
+    },
+    {
+      "name": "workflowServiceGetWorkflowExecution",
+      "method": "GET",
+      "path": "/api/v1/workflow-executions/{id}",
+      "operationId": "WorkflowService_GetWorkflowExecution"
+    },
+    {
+      "name": "workflowServiceListWorkflowEvents",
+      "method": "GET",
+      "path": "/api/v1/workflow-executions/{id}/events",
+      "operationId": "WorkflowService_ListWorkflowEvents"
+    },
+    {
+      "name": "workflowServiceListWorkflowExecutions",
+      "method": "GET",
+      "path": "/api/v1/workflow-executions",
+      "operationId": "WorkflowService_ListWorkflowExecutions"
+    },
+    {
+      "name": "workspaceServiceAddWorkspaceAgent",
+      "method": "POST",
+      "path": "/api/v1/workspaces/{workspace_id}/agents",
+      "operationId": "WorkspaceService_AddWorkspaceAgent"
+    },
+    {
+      "name": "workspaceServiceArchiveWorkspace",
+      "method": "POST",
+      "path": "/api/v1/workspaces/{id}:archive",
+      "operationId": "WorkspaceService_ArchiveWorkspace"
+    },
+    {
+      "name": "workspaceServiceCreateWorkspace",
+      "method": "POST",
+      "path": "/api/v1/workspaces",
+      "operationId": "WorkspaceService_CreateWorkspace"
+    },
+    {
+      "name": "workspaceServiceCreateWorkspaceDelegationGrant",
+      "method": "POST",
+      "path": "/api/v1/workspaces/{target_workspace_id}/delegation-grants",
+      "operationId": "WorkspaceService_CreateWorkspaceDelegationGrant"
+    },
+    {
+      "name": "workspaceServiceCreateWorktree",
+      "method": "POST",
+      "path": "/api/v1/workspaces/{workspace_id}/worktrees",
+      "operationId": "WorkspaceService_CreateWorktree"
+    },
+    {
+      "name": "workspaceServiceGetWorkspace",
+      "method": "GET",
+      "path": "/api/v1/workspaces/{id}",
+      "operationId": "WorkspaceService_GetWorkspace"
+    },
+    {
+      "name": "workspaceServiceGetWorktree",
+      "method": "GET",
+      "path": "/api/v1/workspaces/{workspace_id}/worktrees/{id}",
+      "operationId": "WorkspaceService_GetWorktree"
+    },
+    {
+      "name": "workspaceServiceListWorkspaceAgents",
+      "method": "GET",
+      "path": "/api/v1/workspaces/{workspace_id}/agents",
+      "operationId": "WorkspaceService_ListWorkspaceAgents"
+    },
+    {
+      "name": "workspaceServiceListWorkspaceDelegationGrants",
+      "method": "GET",
+      "path": "/api/v1/workspaces/{target_workspace_id}/delegation-grants",
+      "operationId": "WorkspaceService_ListWorkspaceDelegationGrants"
+    },
+    {
+      "name": "workspaceServiceListWorkspaceDelegationParticipants",
+      "method": "GET",
+      "path": "/api/v1/workspaces/{source_workspace_id}/delegation-participants",
+      "operationId": "WorkspaceService_ListWorkspaceDelegationParticipants"
+    },
+    {
+      "name": "workspaceServiceListWorkspaces",
+      "method": "GET",
+      "path": "/api/v1/workspaces",
+      "operationId": "WorkspaceService_ListWorkspaces"
+    },
+    {
+      "name": "workspaceServiceListWorktrees",
+      "method": "GET",
+      "path": "/api/v1/workspaces/{workspace_id}/worktrees",
+      "operationId": "WorkspaceService_ListWorktrees"
+    },
+    {
+      "name": "workspaceServiceMergeWorktree",
+      "method": "POST",
+      "path": "/api/v1/workspaces/{workspace_id}/worktrees/{source_worktree_id}:merge",
+      "operationId": "WorkspaceService_MergeWorktree"
+    },
+    {
+      "name": "workspaceServiceRemoveWorkspaceAgent",
+      "method": "POST",
+      "path": "/api/v1/workspaces/{workspace_id}/agents/{id}:remove",
+      "operationId": "WorkspaceService_RemoveWorkspaceAgent"
+    },
+    {
+      "name": "workspaceServiceRestoreWorkspace",
+      "method": "POST",
+      "path": "/api/v1/workspaces/{id}:restore",
+      "operationId": "WorkspaceService_RestoreWorkspace"
+    },
+    {
+      "name": "workspaceServiceRevokeWorkspaceDelegationGrant",
+      "method": "POST",
+      "path": "/api/v1/workspaces/{target_workspace_id}/delegation-grants/{id}:revoke",
+      "operationId": "WorkspaceService_RevokeWorkspaceDelegationGrant"
+    },
+    {
+      "name": "workspaceServiceUpdateWorkspace",
+      "method": "PATCH",
+      "path": "/api/v1/workspaces/{id}",
+      "operationId": "WorkspaceService_UpdateWorkspace"
+    }
+  ],
+  "sourceSha256": "16dce270a6e9e3299bdfc0d03c5350e5d3497b535e312c8f9bbddc439e46246b"
+}

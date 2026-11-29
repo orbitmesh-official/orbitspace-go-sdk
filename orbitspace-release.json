@@ -1,0 +1,28 @@
+{
+  "schema": "orbitspace.go-sdk-source/v1",
+  "sourceCommit": "510ac4a45ea873dda64a95a9a074d18c44af455e",
+  "module": "github.com/orbitmesh-official/orbitspace-go-sdk",
+  "operations": 330,
+  "openapiSourceSha256": "16dce270a6e9e3299bdfc0d03c5350e5d3497b535e312c8f9bbddc439e46246b",
+  "files": {
+    "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "README.md": "5d90b5f9e225d14a82df8e1fedb4503ffa862f150e2eb3180b489a6f25bc0c2e",
+    "api/client.gen.go": "cfcbb6b0e2d3b6c7bcb33d11eb130b9dadd57e5efcb47ce48e00a7f2ef4c9840",
+    "api/openapi.yaml": "ce145d37b9a69dfaaa8b8570a6c216a33830b5c1c3aba4e9bcd137cec784b2f8",
+    "api/public-contract.json": "d335b6c5211bb1bd51d7838b937bc8f80fec379febcefbe19444a068b9c30870",
+    "artifacts.go": "18d1481ce776ade237456c07c3019e4cc16afd9a458bbd3251e0b70afe3865aa",
+    "artifacts_test.go": "b78e812962e3859968ec35b694172952aa3401d5434ddaaaa64a13551b68cc53",
+    "auth.go": "a3408e056e39893680f1ce040ff0261a36f36ae00314c0eb49600793f9615638",
+    "client.go": "97da5b8ed4da255644b2e22d4d8777d43637f12e8159bdd0cd8825b0bca7f12e",
+    "client_test.go": "7c524c757299f1b35de7bf8c6c378af7bf0f39bde20560b8f565da91d3b09067",
+    "doc.go": "5fd67fff65565e3ea25a51bb93ef9e363ca6aa035e29a19ff86cbb4d14a74afb",
+    "examples/task/main.go": "18cdb9f27130213580de1dcb628b5535fdf07767a896e2306918fb6b61224e2c",
+    "execution.go": "bcd362756dd5e683c619cd9b46b11e284b0517166aedcc5b0ede9ac9519753b7",
+    "go.mod": "bd1e4c5aac6396dfabb5a60eca7668b14e40cde3a0c138f775386a22cf394413",
+    "go.sum": "bedf51e44006ab6fae9de7b275ac3755710a526810fe8edcd003b44ac877a58d",
+    "lifecycle_test.go": "36b3c6b7e2298f391b2d56a9c8fef3d251b155551e0678ecd1d6977fa916496d",
+    "resources.go": "434b3afa23a8fab1dc530f1e3ee0b10da2a28d7f628e9cefd7c47734af72ce3e",
+    "sse.go": "98a4fb18634235c43a58214a2fec20d13650e577d7d6df86616520a1e093efd8",
+    "sse_test.go": "7ac0e0a678e0127022b0c45b964b6e6b8760b82b8ade7ae5bba0a3a203653300"
+  }
+}
