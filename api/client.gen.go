@@ -5302,6 +5302,7 @@ type CreateTeamRequest struct {
 	Description *string `json:"description,omitempty"`
 	Locale      *string `json:"locale,omitempty"`
 	Name        *string `json:"name,omitempty"`
+	Slug        *string `json:"slug,omitempty"`
 }
 
 // CreateWebhookSubscriptionRequest defines model for CreateWebhookSubscriptionRequest.
@@ -9091,6 +9092,7 @@ type Team struct {
 	Locale      *string    `json:"locale,omitempty"`
 	Name        *string    `json:"name,omitempty"`
 	Role        *TeamRole  `json:"role,omitempty"`
+	Slug        *string    `json:"slug,omitempty"`
 }
 
 // TeamRole defines model for Team.Role.
@@ -9131,6 +9133,9 @@ type TenantAccess struct {
 	Name         *string           `json:"name,omitempty"`
 	Permissions  *[]string         `json:"permissions,omitempty"`
 	Role         *TenantAccessRole `json:"role,omitempty"`
+
+	// Slug Globally unique short identifier; name is a non-unique display name. API resource references continue to use id (UUID).
+	Slug *string `json:"slug,omitempty"`
 }
 
 // TenantAccessRole defines model for TenantAccess.Role.
@@ -9290,6 +9295,7 @@ type UpdateTeamRequest struct {
 	Description *string `json:"description,omitempty"`
 	Locale      *string `json:"locale,omitempty"`
 	Name        *string `json:"name,omitempty"`
+	Slug        *string `json:"slug,omitempty"`
 }
 
 // UpdateTenantMembershipRequest defines model for UpdateTenantMembershipRequest.

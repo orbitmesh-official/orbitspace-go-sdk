@@ -11580,6 +11580,8 @@ components:
                     type: string
                 locale:
                     type: string
+                slug:
+                    type: string
         CreateWebhookSubscriptionRequest:
             type: object
             properties:
@@ -17878,6 +17880,8 @@ components:
                         - TENANT_ROLE_WORKER
                     type: string
                     format: enum
+                slug:
+                    type: string
         TeamInvitation:
             type: object
             properties:
@@ -17947,6 +17951,9 @@ components:
                     type: array
                     items:
                         type: string
+                slug:
+                    type: string
+                    description: Globally unique short identifier; name is a non-unique display name. API resource references continue to use id (UUID).
         TenantMember:
             type: object
             properties:
@@ -18189,6 +18196,8 @@ components:
                 description:
                     type: string
                 locale:
+                    type: string
+                slug:
                     type: string
         UpdateTenantMembershipRequest:
             type: object
