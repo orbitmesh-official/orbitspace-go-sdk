@@ -19,7 +19,7 @@ import (
 	"github.com/orbitmesh-official/orbitspace-go-sdk/api"
 )
 
-const Version = "0.2.0"
+const Version = "0.3.0"
 
 // Ptr returns a pointer for optional fields in the generated wire models.
 func Ptr[T any](v T) *T { return &v }

@@ -7794,6 +7794,52 @@ paths:
                         application/problem+json:
                             schema:
                                 $ref: '#/components/schemas/ProblemDetails'
+    /api/v1/usage/commercial:
+        get:
+            tags:
+                - UsageService
+            operationId: UsageService_GetCommercialStatus
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/CommercialStatus'
+                default:
+                    description: RFC 9457 Problem Details
+                    content:
+                        application/problem+json:
+                            schema:
+                                $ref: '#/components/schemas/ProblemDetails'
+    /api/v1/usage/executions:
+        get:
+            tags:
+                - UsageService
+            operationId: UsageService_ListCommercialExecutions
+            parameters:
+                - name: page_size
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: page_token
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ListCommercialExecutionsResponse'
+                default:
+                    description: RFC 9457 Problem Details
+                    content:
+                        application/problem+json:
+                            schema:
+                                $ref: '#/components/schemas/ProblemDetails'
     /api/v1/usage/goals/{id}/model-financials:
         get:
             tags:
@@ -10710,6 +10756,114 @@ components:
                     type: string
                 usage:
                     $ref: '#/components/schemas/InvocationUsage'
+        CommercialConsumptionRecord:
+            type: object
+            properties:
+                sequence:
+                    type: string
+                delta:
+                    type: string
+                reason:
+                    type: string
+                created_at:
+                    type: string
+                    format: date-time
+        CommercialDimension:
+            type: object
+            properties:
+                key:
+                    type: string
+                kind:
+                    type: string
+                unit:
+                    type: string
+        CommercialExecutionRecord:
+            type: object
+            properties:
+                id:
+                    type: string
+                root_kind:
+                    type: string
+                root_id:
+                    type: string
+                status:
+                    type: string
+                consumed_units:
+                    type: string
+                period_start:
+                    type: string
+                    format: date-time
+                period_end:
+                    type: string
+                    format: date-time
+                first_started_at:
+                    type: string
+                    format: date-time
+                entries:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/CommercialConsumptionRecord'
+        CommercialLimit:
+            type: object
+            properties:
+                mode:
+                    type: string
+                value:
+                    type: string
+            description: Explicit platform limit. limited + zero denies admission; unlimited has no numeric ceiling.
+        CommercialStatus:
+            type: object
+            properties:
+                tenant_id:
+                    type: string
+                enforced:
+                    type: boolean
+                state:
+                    type: string
+                version:
+                    type: string
+                plan_id:
+                    type: string
+                plan_key:
+                    type: string
+                plan_name:
+                    type: string
+                expires_at:
+                    type: string
+                    format: date-time
+                period_start:
+                    type: string
+                    format: date-time
+                period_end:
+                    type: string
+                    format: date-time
+                limits:
+                    type: object
+                    additionalProperties:
+                        $ref: '#/components/schemas/CommercialLimit'
+                current:
+                    type: object
+                    additionalProperties:
+                        type: string
+                reserved:
+                    type: object
+                    additionalProperties:
+                        type: string
+                sources:
+                    type: object
+                    additionalProperties:
+                        type: string
+                over_limit:
+                    type: array
+                    items:
+                        type: string
+                dimensions:
+                    type: object
+                    additionalProperties:
+                        $ref: '#/components/schemas/CommercialDimension'
+                next_change_at:
+                    type: string
+                    format: date-time
         CompleteMCPOAuthRequest:
             type: object
             properties:
@@ -13483,6 +13637,15 @@ components:
                     type: array
                     items:
                         $ref: '#/components/schemas/ChannelAccess'
+                next_page_token:
+                    type: string
+        ListCommercialExecutionsResponse:
+            type: object
+            properties:
+                executions:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/CommercialExecutionRecord'
                 next_page_token:
                     type: string
         ListCustomRolesResponse:

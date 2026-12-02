@@ -10,7 +10,7 @@ tag there; do not install a private control-plane protobuf package or infer
 availability from this source version.
 
 ```sh
-go get github.com/orbitmesh-official/orbitspace-go-sdk@v0.2.0
+go get github.com/orbitmesh-official/orbitspace-go-sdk@v0.3.0
 ```
 
 Use the install command after the public tag is available. The SDK does not

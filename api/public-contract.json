@@ -1677,6 +1677,12 @@
       "operationId": "UsageService_DeliverInvoiceExport"
     },
     {
+      "name": "usageServiceGetCommercialStatus",
+      "method": "GET",
+      "path": "/api/v1/usage/commercial",
+      "operationId": "UsageService_GetCommercialStatus"
+    },
+    {
       "name": "usageServiceGetGoalModelFinancials",
       "method": "GET",
       "path": "/api/v1/usage/goals/{id}/model-financials",
@@ -1717,6 +1723,12 @@
       "method": "GET",
       "path": "/api/v1/usage/summary",
       "operationId": "UsageService_GetUsageSummary"
+    },
+    {
+      "name": "usageServiceListCommercialExecutions",
+      "method": "GET",
+      "path": "/api/v1/usage/executions",
+      "operationId": "UsageService_ListCommercialExecutions"
     },
     {
       "name": "usageServiceListInvoiceExportEntries",
@@ -1983,5 +1995,5 @@
       "operationId": "WorkspaceService_UpdateWorkspace"
     }
   ],
-  "sourceSha256": "518931d6427bc98c54ecdc03dfbb0c8bdeb2a494af471c133e1e70cba0303e26"
+  "sourceSha256": "d0ef056d880abb6b2a3e91988f5165936f4e925385c6272ba7f99a9508a1cb0e"
 }

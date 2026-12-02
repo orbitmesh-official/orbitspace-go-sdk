@@ -4749,6 +4749,61 @@ type ClientApplicationMetrics struct {
 	Usage               *InvocationUsage `json:"usage,omitempty"`
 }
 
+// CommercialConsumptionRecord defines model for CommercialConsumptionRecord.
+type CommercialConsumptionRecord struct {
+	CreatedAt *time.Time `json:"created_at,omitempty"`
+	Delta     *string    `json:"delta,omitempty"`
+	Reason    *string    `json:"reason,omitempty"`
+	Sequence  *string    `json:"sequence,omitempty"`
+}
+
+// CommercialDimension defines model for CommercialDimension.
+type CommercialDimension struct {
+	Key  *string `json:"key,omitempty"`
+	Kind *string `json:"kind,omitempty"`
+	Unit *string `json:"unit,omitempty"`
+}
+
+// CommercialExecutionRecord defines model for CommercialExecutionRecord.
+type CommercialExecutionRecord struct {
+	ConsumedUnits  *string                        `json:"consumed_units,omitempty"`
+	Entries        *[]CommercialConsumptionRecord `json:"entries,omitempty"`
+	FirstStartedAt *time.Time                     `json:"first_started_at,omitempty"`
+	ID             *string                        `json:"id,omitempty"`
+	PeriodEnd      *time.Time                     `json:"period_end,omitempty"`
+	PeriodStart    *time.Time                     `json:"period_start,omitempty"`
+	RootID         *string                        `json:"root_id,omitempty"`
+	RootKind       *string                        `json:"root_kind,omitempty"`
+	Status         *string                        `json:"status,omitempty"`
+}
+
+// CommercialLimit Explicit platform limit. limited + zero denies admission; unlimited has no numeric ceiling.
+type CommercialLimit struct {
+	Mode  *string `json:"mode,omitempty"`
+	Value *string `json:"value,omitempty"`
+}
+
+// CommercialStatus defines model for CommercialStatus.
+type CommercialStatus struct {
+	Current      *map[string]string              `json:"current,omitempty"`
+	Dimensions   *map[string]CommercialDimension `json:"dimensions,omitempty"`
+	Enforced     *bool                           `json:"enforced,omitempty"`
+	ExpiresAt    *time.Time                      `json:"expires_at,omitempty"`
+	Limits       *map[string]CommercialLimit     `json:"limits,omitempty"`
+	NextChangeAt *time.Time                      `json:"next_change_at,omitempty"`
+	OverLimit    *[]string                       `json:"over_limit,omitempty"`
+	PeriodEnd    *time.Time                      `json:"period_end,omitempty"`
+	PeriodStart  *time.Time                      `json:"period_start,omitempty"`
+	PlanID       *string                         `json:"plan_id,omitempty"`
+	PlanKey      *string                         `json:"plan_key,omitempty"`
+	PlanName     *string                         `json:"plan_name,omitempty"`
+	Reserved     *map[string]string              `json:"reserved,omitempty"`
+	Sources      *map[string]string              `json:"sources,omitempty"`
+	State        *string                         `json:"state,omitempty"`
+	TenantID     *string                         `json:"tenant_id,omitempty"`
+	Version      *string                         `json:"version,omitempty"`
+}
+
 // CompleteMCPOAuthRequest defines model for CompleteMCPOAuthRequest.
 type CompleteMCPOAuthRequest struct {
 	Code   *string `json:"code,omitempty"`
@@ -6376,6 +6431,12 @@ type ListAutomationsResponse struct {
 type ListChannelAccessResponse struct {
 	Access        *[]ChannelAccess `json:"access,omitempty"`
 	NextPageToken *string          `json:"next_page_token,omitempty"`
+}
+
+// ListCommercialExecutionsResponse defines model for ListCommercialExecutionsResponse.
+type ListCommercialExecutionsResponse struct {
+	Executions    *[]CommercialExecutionRecord `json:"executions,omitempty"`
+	NextPageToken *string                      `json:"next_page_token,omitempty"`
 }
 
 // ListCustomRolesResponse defines model for ListCustomRolesResponse.
@@ -10481,6 +10542,12 @@ type TaskServiceListTaskEventsParams struct {
 	Tail *bool `form:"tail,omitempty" json:"tail,omitempty"`
 }
 
+// UsageServiceListCommercialExecutionsParams defines parameters for UsageServiceListCommercialExecutions.
+type UsageServiceListCommercialExecutionsParams struct {
+	PageSize  *int32  `form:"page_size,omitempty" json:"page_size,omitempty"`
+	PageToken *string `form:"page_token,omitempty" json:"page_token,omitempty"`
+}
+
 // UsageServiceListInvoiceExportsParams defines parameters for UsageServiceListInvoiceExports.
 type UsageServiceListInvoiceExportsParams struct {
 	PageSize  *int32  `form:"page_size,omitempty" json:"page_size,omitempty"`
@@ -12851,6 +12918,12 @@ type ClientInterface interface {
 	// IdentityServiceCreateTeam performs a POST /api/v1/teams (the `IdentityServiceCreateTeam` operationId) request.
 	// Takes a body of the `application/json` content type.
 	IdentityServiceCreateTeam(ctx context.Context, body IdentityServiceCreateTeamJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UsageServiceGetCommercialStatus performs a GET /api/v1/usage/commercial (the `UsageServiceGetCommercialStatus` operationId) request.
+	UsageServiceGetCommercialStatus(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UsageServiceListCommercialExecutions performs a GET /api/v1/usage/executions (the `UsageServiceListCommercialExecutions` operationId) request.
+	UsageServiceListCommercialExecutions(ctx context.Context, params *UsageServiceListCommercialExecutionsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UsageServiceGetGoalModelFinancials performs a GET /api/v1/usage/goals/{id}/model-financials (the `UsageServiceGetGoalModelFinancials` operationId) request.
 	UsageServiceGetGoalModelFinancials(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -18976,6 +19049,32 @@ func (c *Client) IdentityServiceCreateTeamWithBody(ctx context.Context, contentT
 // Takes a body of the `application/json` content type.
 func (c *Client) IdentityServiceCreateTeam(ctx context.Context, body IdentityServiceCreateTeamJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewIdentityServiceCreateTeamRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UsageServiceGetCommercialStatus performs a GET /api/v1/usage/commercial (the `UsageServiceGetCommercialStatus` operationId) request.
+func (c *Client) UsageServiceGetCommercialStatus(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUsageServiceGetCommercialStatusRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UsageServiceListCommercialExecutions performs a GET /api/v1/usage/executions (the `UsageServiceListCommercialExecutions` operationId) request.
+func (c *Client) UsageServiceListCommercialExecutions(ctx context.Context, params *UsageServiceListCommercialExecutionsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUsageServiceListCommercialExecutionsRequest(c.Server, params)
 	if err != nil {
 		return nil, err
 	}
@@ -33874,6 +33973,99 @@ func NewIdentityServiceCreateTeamRequestWithBody(server string, contentType stri
 	return req, nil
 }
 
+// NewUsageServiceGetCommercialStatusRequest constructs an http.Request for the UsageServiceGetCommercialStatus method
+func NewUsageServiceGetCommercialStatusRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/usage/commercial")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewUsageServiceListCommercialExecutionsRequest constructs an http.Request for the UsageServiceListCommercialExecutions method
+func NewUsageServiceListCommercialExecutionsRequest(server string, params *UsageServiceListCommercialExecutionsParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/usage/executions")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PageToken != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_token", *params.PageToken, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewUsageServiceGetGoalModelFinancialsRequest constructs an http.Request for the UsageServiceGetGoalModelFinancials method
 func NewUsageServiceGetGoalModelFinancialsRequest(server string, id string) (*http.Request, error) {
 	var err error
@@ -39484,6 +39676,16 @@ type ClientWithResponsesInterface interface {
 	// IdentityServiceCreateTeamWithResponse performs a POST /api/v1/teams (the `IdentityServiceCreateTeam` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	IdentityServiceCreateTeamWithResponse(ctx context.Context, body IdentityServiceCreateTeamJSONRequestBody, reqEditors ...RequestEditorFn) (*IdentityServiceCreateTeamResponse, error)
+
+	// UsageServiceGetCommercialStatusWithResponse performs a GET /api/v1/usage/commercial (the `UsageServiceGetCommercialStatus` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	UsageServiceGetCommercialStatusWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*UsageServiceGetCommercialStatusResponse, error)
+
+	// UsageServiceListCommercialExecutionsWithResponse performs a GET /api/v1/usage/executions (the `UsageServiceListCommercialExecutions` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	UsageServiceListCommercialExecutionsWithResponse(ctx context.Context, params *UsageServiceListCommercialExecutionsParams, reqEditors ...RequestEditorFn) (*UsageServiceListCommercialExecutionsResponse, error)
 
 	// UsageServiceGetGoalModelFinancialsWithResponse performs a GET /api/v1/usage/goals/{id}/model-financials (the `UsageServiceGetGoalModelFinancials` operationId) request.
 	//
@@ -52946,6 +53148,102 @@ func (r IdentityServiceCreateTeamResponse) ContentType() string {
 	return ""
 }
 
+type UsageServiceGetCommercialStatusResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *CommercialStatus
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDetails
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UsageServiceGetCommercialStatusResponse) GetJSON200() *CommercialStatus {
+	return r.JSON200
+}
+
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r UsageServiceGetCommercialStatusResponse) GetApplicationProblemJSONDefault() *ProblemDetails {
+	return r.ApplicationProblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r UsageServiceGetCommercialStatusResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UsageServiceGetCommercialStatusResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UsageServiceGetCommercialStatusResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UsageServiceGetCommercialStatusResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UsageServiceListCommercialExecutionsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ListCommercialExecutionsResponse
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDetails
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UsageServiceListCommercialExecutionsResponse) GetJSON200() *ListCommercialExecutionsResponse {
+	return r.JSON200
+}
+
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r UsageServiceListCommercialExecutionsResponse) GetApplicationProblemJSONDefault() *ProblemDetails {
+	return r.ApplicationProblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r UsageServiceListCommercialExecutionsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UsageServiceListCommercialExecutionsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UsageServiceListCommercialExecutionsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UsageServiceListCommercialExecutionsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type UsageServiceGetGoalModelFinancialsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -60408,6 +60706,28 @@ func (c *ClientWithResponses) IdentityServiceCreateTeamWithResponse(ctx context.
 		return nil, err
 	}
 	return ParseIdentityServiceCreateTeamResponse(rsp)
+}
+
+// UsageServiceGetCommercialStatusWithResponse performs a GET /api/v1/usage/commercial (the `UsageServiceGetCommercialStatus` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) UsageServiceGetCommercialStatusWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*UsageServiceGetCommercialStatusResponse, error) {
+	rsp, err := c.UsageServiceGetCommercialStatus(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUsageServiceGetCommercialStatusResponse(rsp)
+}
+
+// UsageServiceListCommercialExecutionsWithResponse performs a GET /api/v1/usage/executions (the `UsageServiceListCommercialExecutions` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) UsageServiceListCommercialExecutionsWithResponse(ctx context.Context, params *UsageServiceListCommercialExecutionsParams, reqEditors ...RequestEditorFn) (*UsageServiceListCommercialExecutionsResponse, error) {
+	rsp, err := c.UsageServiceListCommercialExecutions(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUsageServiceListCommercialExecutionsResponse(rsp)
 }
 
 // UsageServiceGetGoalModelFinancialsWithResponse performs a GET /api/v1/usage/goals/{id}/model-financials (the `UsageServiceGetGoalModelFinancials` operationId) request.
@@ -70292,6 +70612,72 @@ func ParseIdentityServiceCreateTeamResponse(rsp *http.Response) (*IdentityServic
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest TenantAccess
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ProblemDetails
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUsageServiceGetCommercialStatusResponse parses an HTTP response from a UsageServiceGetCommercialStatusWithResponse call
+func ParseUsageServiceGetCommercialStatusResponse(rsp *http.Response) (*UsageServiceGetCommercialStatusResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UsageServiceGetCommercialStatusResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CommercialStatus
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ProblemDetails
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUsageServiceListCommercialExecutionsResponse parses an HTTP response from a UsageServiceListCommercialExecutionsWithResponse call
+func ParseUsageServiceListCommercialExecutionsResponse(rsp *http.Response) (*UsageServiceListCommercialExecutionsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UsageServiceListCommercialExecutionsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ListCommercialExecutionsResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
