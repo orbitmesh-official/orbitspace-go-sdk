@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.0
+
+- Minor release from `0.3.0`.
+- Public API source: `8bb72a2feff1ea403dc35a6f3f94cb70b2346d62`.
+
 ## 0.3.0
 
 - Minor release from `0.2.0`.

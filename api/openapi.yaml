@@ -437,6 +437,109 @@ paths:
                         application/problem+json:
                             schema:
                                 $ref: '#/components/schemas/ProblemDetails'
+    /api/v1/account/team-orders:
+        get:
+            tags:
+                - IdentityService
+            operationId: IdentityService_ListTeamOrders
+            parameters:
+                - name: status
+                  in: query
+                  schema:
+                    type: string
+                - name: page_size
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: page_token
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ListTeamOrdersResponse'
+                default:
+                    description: RFC 9457 Problem Details
+                    content:
+                        application/problem+json:
+                            schema:
+                                $ref: '#/components/schemas/ProblemDetails'
+        post:
+            tags:
+                - IdentityService
+            operationId: IdentityService_CreateTeamOrder
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/CreateTeamOrderRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/TeamOrder'
+                default:
+                    description: RFC 9457 Problem Details
+                    content:
+                        application/problem+json:
+                            schema:
+                                $ref: '#/components/schemas/ProblemDetails'
+    /api/v1/account/team-orders/{id}:cancel:
+        post:
+            tags:
+                - IdentityService
+            operationId: IdentityService_CancelTeamOrder
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/CancelTeamOrderRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/TeamOrder'
+                default:
+                    description: RFC 9457 Problem Details
+                    content:
+                        application/problem+json:
+                            schema:
+                                $ref: '#/components/schemas/ProblemDetails'
+    /api/v1/account/team-plans:
+        get:
+            tags:
+                - IdentityService
+            operationId: IdentityService_ListTeamCreationPlans
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ListTeamCreationPlansResponse'
+                default:
+                    description: RFC 9457 Problem Details
+                    content:
+                        application/problem+json:
+                            schema:
+                                $ref: '#/components/schemas/ProblemDetails'
     /api/v1/account:change-password:
         post:
             tags:
@@ -5528,6 +5631,39 @@ paths:
                         application/problem+json:
                             schema:
                                 $ref: '#/components/schemas/ProblemDetails'
+    /api/v1/model-allocations/{id}:test:
+        post:
+            tags:
+                - ModelAllocationService
+            description: |-
+                One explicit, bounded inference request using the saved tenant credential.
+                 Tests API connectivity, not Worker/Host readiness or engine compatibility.
+            operationId: ModelAllocationService_TestModelAllocation
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/TestModelAllocationRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ModelConnectionTestResult'
+                default:
+                    description: RFC 9457 Problem Details
+                    content:
+                        application/problem+json:
+                            schema:
+                                $ref: '#/components/schemas/ProblemDetails'
     /api/v1/model-allocations:publish:
         post:
             tags:
@@ -7864,6 +8000,30 @@ paths:
                         application/problem+json:
                             schema:
                                 $ref: '#/components/schemas/ProblemDetails'
+    /api/v1/usage/goals/{id}/runtime-financials:
+        get:
+            tags:
+                - UsageService
+            operationId: UsageService_GetGoalRuntimeFinancials
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/RuntimeFinancials'
+                default:
+                    description: RFC 9457 Problem Details
+                    content:
+                        application/problem+json:
+                            schema:
+                                $ref: '#/components/schemas/ProblemDetails'
     /api/v1/usage/invoice-exports:
         get:
             tags:
@@ -8349,6 +8509,155 @@ paths:
                         application/problem+json:
                             schema:
                                 $ref: '#/components/schemas/ProblemDetails'
+    /api/v1/usage/runtime-billing/policies:
+        get:
+            tags:
+                - UsageService
+            operationId: UsageService_ListRuntimeBillingPolicies
+            parameters:
+                - name: page_size
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: page_token
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ListRuntimeBillingPoliciesResponse'
+                default:
+                    description: RFC 9457 Problem Details
+                    content:
+                        application/problem+json:
+                            schema:
+                                $ref: '#/components/schemas/ProblemDetails'
+    /api/v1/usage/runtime-billing/policies/{id}:acceptance:
+        post:
+            tags:
+                - UsageService
+            operationId: UsageService_AcceptRuntimeBillingPolicy
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/AcceptRuntimeBillingPolicyRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/RuntimeBillingPolicy'
+                default:
+                    description: RFC 9457 Problem Details
+                    content:
+                        application/problem+json:
+                            schema:
+                                $ref: '#/components/schemas/ProblemDetails'
+    /api/v1/usage/runtime-financials/entries:
+        get:
+            tags:
+                - UsageService
+            operationId: UsageService_ListRuntimeFinancialEntries
+            parameters:
+                - name: filter.start_time
+                  in: query
+                  schema:
+                    type: string
+                    format: date-time
+                - name: filter.end_time
+                  in: query
+                  schema:
+                    type: string
+                    format: date-time
+                - name: filter.run_id
+                  in: query
+                  schema:
+                    type: string
+                - name: filter.task_id
+                  in: query
+                  schema:
+                    type: string
+                - name: filter.currency
+                  in: query
+                  schema:
+                    type: string
+                - name: page_size
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: page_token
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ListRuntimeFinancialEntriesResponse'
+                default:
+                    description: RFC 9457 Problem Details
+                    content:
+                        application/problem+json:
+                            schema:
+                                $ref: '#/components/schemas/ProblemDetails'
+    /api/v1/usage/runtime-financials/summary:
+        get:
+            tags:
+                - UsageService
+            operationId: UsageService_GetRuntimeFinancialSummary
+            parameters:
+                - name: filter.start_time
+                  in: query
+                  schema:
+                    type: string
+                    format: date-time
+                - name: filter.end_time
+                  in: query
+                  schema:
+                    type: string
+                    format: date-time
+                - name: filter.run_id
+                  in: query
+                  schema:
+                    type: string
+                - name: filter.task_id
+                  in: query
+                  schema:
+                    type: string
+                - name: filter.currency
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/RuntimeFinancials'
+                default:
+                    description: RFC 9457 Problem Details
+                    content:
+                        application/problem+json:
+                            schema:
+                                $ref: '#/components/schemas/ProblemDetails'
     /api/v1/usage/summary:
         get:
             tags:
@@ -8432,6 +8741,54 @@ paths:
                         application/json:
                             schema:
                                 $ref: '#/components/schemas/ListTaskModelFinancialsResponse'
+                default:
+                    description: RFC 9457 Problem Details
+                    content:
+                        application/problem+json:
+                            schema:
+                                $ref: '#/components/schemas/ProblemDetails'
+    /api/v1/usage/task-runtime-financials:query:
+        post:
+            tags:
+                - UsageService
+            operationId: UsageService_ListTaskRuntimeFinancials
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/ListTaskRuntimeFinancialsRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ListTaskRuntimeFinancialsResponse'
+                default:
+                    description: RFC 9457 Problem Details
+                    content:
+                        application/problem+json:
+                            schema:
+                                $ref: '#/components/schemas/ProblemDetails'
+    /api/v1/usage/tasks/{id}/runtime-financials:
+        get:
+            tags:
+                - UsageService
+            operationId: UsageService_GetTaskRuntimeFinancials
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/RuntimeFinancials'
                 default:
                     description: RFC 9457 Problem Details
                     content:
@@ -9799,6 +10156,18 @@ components:
                     $ref: '#/components/schemas/AutomationEventReceipt'
                 duplicate:
                     type: boolean
+        AcceptRuntimeBillingPolicyRequest:
+            type: object
+            properties:
+                id:
+                    type: string
+                accepted:
+                    type: boolean
+                expected_version:
+                    type: string
+            description: |-
+                A tenant Owner session accepts one immutable quote for future Runs. Existing
+                 Runs retain their price and consent evidence when approval is later revoked.
         AcceptTeamInvitationRequest:
             type: object
             properties:
@@ -10672,6 +11041,13 @@ components:
                 id:
                     type: string
                 expected_state_version:
+                    type: string
+        CancelTeamOrderRequest:
+            type: object
+            properties:
+                id:
+                    type: string
+                expected_version:
                     type: string
         CancelWorkflowExecutionRequest:
             type: object
@@ -11558,6 +11934,7 @@ components:
                         - TENANT_ROLE_MEMBER
                         - TENANT_ROLE_VIEWER
                         - TENANT_ROLE_WORKER
+                        - TENANT_ROLE_SCOPED_SERVICE
                     type: string
                     format: enum
         CreateSourceControlConnectionRequest:
@@ -11723,8 +12100,21 @@ components:
                         - TENANT_ROLE_MEMBER
                         - TENANT_ROLE_VIEWER
                         - TENANT_ROLE_WORKER
+                        - TENANT_ROLE_SCOPED_SERVICE
                     type: string
                     format: enum
+        CreateTeamOrderRequest:
+            type: object
+            properties:
+                plan_id:
+                    type: string
+                listing_version:
+                    type: string
+                profile:
+                    $ref: '#/components/schemas/TeamOrderProfile'
+                idempotency_key:
+                    type: string
+                    description: Reuse for transport retries; a changed request requires a new key.
         CreateTeamRequest:
             type: object
             properties:
@@ -11826,6 +12216,12 @@ components:
                     type: string
                 description:
                     type: string
+                idempotency_key:
+                    type: string
+                    description: |-
+                        Optional caller key, scoped to the authenticated tenant and creator.
+                         Replaying the same content returns the original Workspace and Worktree.
+                         Changing content under a used key returns a conflict.
         CreateWorktreeRequest:
             type: object
             properties:
@@ -12865,6 +13261,7 @@ components:
                         - TENANT_ROLE_MEMBER
                         - TENANT_ROLE_VIEWER
                         - TENANT_ROLE_WORKER
+                        - TENANT_ROLE_SCOPED_SERVICE
                     type: string
                     format: enum
                 scopes:
@@ -12924,6 +13321,7 @@ components:
                         - TENANT_ROLE_MEMBER
                         - TENANT_ROLE_VIEWER
                         - TENANT_ROLE_WORKER
+                        - TENANT_ROLE_SCOPED_SERVICE
                     type: string
                     format: enum
                 saml_entity_id:
@@ -12967,6 +13365,7 @@ components:
                         - TENANT_ROLE_MEMBER
                         - TENANT_ROLE_VIEWER
                         - TENANT_ROLE_WORKER
+                        - TENANT_ROLE_SCOPED_SERVICE
                     type: string
                     format: enum
                 saml_entity_id:
@@ -12996,6 +13395,7 @@ components:
                         - TENANT_ROLE_MEMBER
                         - TENANT_ROLE_VIEWER
                         - TENANT_ROLE_WORKER
+                        - TENANT_ROLE_SCOPED_SERVICE
                     type: string
                     format: enum
                 created_at:
@@ -13449,6 +13849,8 @@ components:
                         Frozen tenant charges, with signed adjustments and exact currency totals.
                          Absent on historical v1 exports. Legacy model-cost line items in new
                          exports are informational; they are not added to these tenant charges.
+                runtime_financials:
+                    $ref: '#/components/schemas/InvoiceRuntimeFinancials'
         InvoiceExportEntry:
             type: object
             properties:
@@ -13489,6 +13891,27 @@ components:
                     type: string
                 complete:
                     type: boolean
+                external_usage_entry_count:
+                    type: string
+        InvoiceRuntimeFinancials:
+            type: object
+            properties:
+                schema_version:
+                    type: string
+                totals:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/RuntimeFinancialTotal'
+                entry_ids:
+                    type: array
+                    items:
+                        type: string
+                ledger_manifest_digest:
+                    type: string
+                complete:
+                    type: boolean
+                unsettled_segments:
+                    type: string
         LeaveTeamRequest:
             type: object
             properties: {}
@@ -13935,6 +14358,30 @@ components:
                         $ref: '#/components/schemas/RepositoryPublication'
                 next_page_token:
                     type: string
+        ListRuntimeBillingPoliciesResponse:
+            type: object
+            properties:
+                policies:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/RuntimeBillingPolicy'
+                next_page_token:
+                    type: string
+        ListRuntimeFinancialEntriesResponse:
+            type: object
+            properties:
+                entries:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/RuntimeFinancialEntry'
+                next_page_token:
+                    type: string
+                start_time:
+                    type: string
+                    format: date-time
+                end_time:
+                    type: string
+                    format: date-time
         ListSessionsResponse:
             type: object
             properties:
@@ -14024,6 +14471,20 @@ components:
                     type: array
                     items:
                         $ref: '#/components/schemas/TaskModelFinancials'
+        ListTaskRuntimeFinancialsRequest:
+            type: object
+            properties:
+                task_ids:
+                    type: array
+                    items:
+                        type: string
+        ListTaskRuntimeFinancialsResponse:
+            type: object
+            properties:
+                tasks:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/RuntimeFinancials'
         ListTasksResponse:
             type: object
             properties:
@@ -14035,6 +14496,17 @@ components:
                     type: string
                 total_count:
                     type: string
+        ListTeamCreationPlansResponse:
+            type: object
+            properties:
+                plans:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/TeamCreationPlan'
+                dimensions:
+                    type: object
+                    additionalProperties:
+                        $ref: '#/components/schemas/CommercialDimension'
         ListTeamInvitationsResponse:
             type: object
             properties:
@@ -14042,6 +14514,15 @@ components:
                     type: array
                     items:
                         $ref: '#/components/schemas/TeamInvitation'
+        ListTeamOrdersResponse:
+            type: object
+            properties:
+                orders:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/TeamOrder'
+                next_page_token:
+                    type: string
         ListTenantMembersResponse:
             type: object
             properties:
@@ -15078,6 +15559,26 @@ components:
                 checked_at:
                     type: string
                     format: date-time
+        ModelConnectionTestResult:
+            type: object
+            properties:
+                allocation_id:
+                    type: string
+                version_id:
+                    type: string
+                model:
+                    type: string
+                successful:
+                    type: boolean
+                error_code:
+                    type: string
+                latency_ms:
+                    type: string
+                checked_at:
+                    type: string
+                    format: date-time
+                credential_generation:
+                    type: string
         ModelContextCompactionAttempt:
             type: object
             properties:
@@ -15879,6 +16380,7 @@ components:
                         - TENANT_ROLE_MEMBER
                         - TENANT_ROLE_VIEWER
                         - TENANT_ROLE_WORKER
+                        - TENANT_ROLE_SCOPED_SERVICE
                     type: string
                     format: enum
         ProvisionWebhookSubscriptionRequest:
@@ -17113,6 +17615,171 @@ components:
                 responded_at:
                     type: string
                     format: date-time
+        RuntimeBillingConfiguration:
+            type: object
+            properties:
+                mode:
+                    type: string
+                    description: external, included, free, metered. Workers permit external/included only.
+                rates:
+                    $ref: '#/components/schemas/RuntimeHourlyRates'
+                rounding:
+                    type: string
+                    description: Frozen settlement rule; metered/free prices use ceil_interval_microunits.
+        RuntimeBillingPolicy:
+            type: object
+            properties:
+                id:
+                    type: string
+                tenant_id:
+                    type: string
+                resource_id:
+                    type: string
+                resource_kind:
+                    type: string
+                resource_name:
+                    type: string
+                version:
+                    type: string
+                configuration:
+                    $ref: '#/components/schemas/RuntimeBillingConfiguration'
+                content_digest:
+                    type: string
+                reason:
+                    type: string
+                created_at:
+                    type: string
+                    format: date-time
+                accepted:
+                    type: boolean
+                acceptance_version:
+                    type: string
+                accepted_by:
+                    type: string
+        RuntimeChargeSegment:
+            type: object
+            properties:
+                id:
+                    type: string
+                run_id:
+                    type: string
+                task_id:
+                    type: string
+                resource_id:
+                    type: string
+                resource_kind:
+                    type: string
+                resource_name:
+                    type: string
+                quote:
+                    $ref: '#/components/schemas/RuntimeBillingPolicy'
+                cpu_millis:
+                    type: string
+                memory_bytes:
+                    type: string
+                gpu_milliunits:
+                    type: string
+                started_at:
+                    type: string
+                    format: date-time
+                lease_expires_at:
+                    type: string
+                    format: date-time
+                ended_at:
+                    type: string
+                    format: date-time
+                duration_ms:
+                    type: string
+                status:
+                    type: string
+                currency:
+                    type: string
+                amount_microunits:
+                    type: string
+                posted:
+                    type: boolean
+                    description: Closed intervals are posted once. Open intervals are capped lease estimates.
+        RuntimeFinancialEntry:
+            type: object
+            properties:
+                id:
+                    type: string
+                run_id:
+                    type: string
+                task_id:
+                    type: string
+                segment_id:
+                    type: string
+                currency:
+                    type: string
+                status:
+                    type: string
+                amount_microunits:
+                    type: string
+                duration_ms:
+                    type: string
+                quote_digest:
+                    type: string
+                observed_at:
+                    type: string
+                    format: date-time
+                created_at:
+                    type: string
+                    format: date-time
+        RuntimeFinancialTotal:
+            type: object
+            properties:
+                currency:
+                    type: string
+                posted_microunits:
+                    type: string
+                estimated_microunits:
+                    type: string
+                segment_count:
+                    type: string
+                priced_segments:
+                    type: string
+                free_segments:
+                    type: string
+                included_segments:
+                    type: string
+                active_segments:
+                    type: string
+                unknown_segments:
+                    type: string
+        RuntimeFinancials:
+            type: object
+            properties:
+                tenant_id:
+                    type: string
+                run_id:
+                    type: string
+                task_id:
+                    type: string
+                goal_id:
+                    type: string
+                totals:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/RuntimeFinancialTotal'
+                segments:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/RuntimeChargeSegment'
+        RuntimeHourlyRates:
+            type: object
+            properties:
+                currency:
+                    type: string
+                cpu_microunits_per_vcpu_hour:
+                    type: string
+                memory_microunits_per_gib_hour:
+                    type: string
+                gpu_microunits_per_gpu_hour:
+                    type: string
+            description: |-
+                Exact integer microunits per reserved resource-hour. Explicit zero is a free
+                 component; omission is rejected when publishing a free or metered schedule.
         SearchMemoriesRequest:
             type: object
             properties:
@@ -18041,10 +18708,49 @@ components:
                         - TENANT_ROLE_MEMBER
                         - TENANT_ROLE_VIEWER
                         - TENANT_ROLE_WORKER
+                        - TENANT_ROLE_SCOPED_SERVICE
                     type: string
                     format: enum
                 slug:
                     type: string
+        TeamCreationPlan:
+            type: object
+            properties:
+                plan_id:
+                    type: string
+                plan_key:
+                    type: string
+                plan_name:
+                    type: string
+                plan_version:
+                    type: string
+                listing_version:
+                    type: string
+                display_order:
+                    type: integer
+                    format: int32
+                is_default:
+                    type: boolean
+                orderable:
+                    type: boolean
+                eligible:
+                    type: boolean
+                unavailable_reason:
+                    type: string
+                    description: ordering_disabled or owner_limit_reached; empty when eligible.
+                limits:
+                    type: object
+                    additionalProperties:
+                        $ref: '#/components/schemas/CommercialLimit'
+                ownership:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/TeamOwnershipAllowance'
+                activation_mode:
+                    type: string
+            description: |-
+                An active user can inspect this projection before creating their first team.
+                 Audit reasons, platform actors and hidden listings are never included.
         TeamInvitation:
             type: object
             properties:
@@ -18062,6 +18768,7 @@ components:
                         - TENANT_ROLE_MEMBER
                         - TENANT_ROLE_VIEWER
                         - TENANT_ROLE_WORKER
+                        - TENANT_ROLE_SCOPED_SERVICE
                     type: string
                     format: enum
                 status:
@@ -18088,6 +18795,66 @@ components:
         TeamOperationResponse:
             type: object
             properties: {}
+        TeamOrder:
+            type: object
+            properties:
+                id:
+                    type: string
+                identity_id:
+                    type: string
+                applicant_name:
+                    type: string
+                plan_id:
+                    type: string
+                plan_key:
+                    type: string
+                plan_name:
+                    type: string
+                plan_version:
+                    type: string
+                listing_version:
+                    type: string
+                activation_mode:
+                    type: string
+                profile:
+                    $ref: '#/components/schemas/TeamOrderProfile'
+                status:
+                    type: string
+                    description: pending, fulfilled, rejected or cancelled.
+                tenant_id:
+                    type: string
+                version:
+                    type: string
+                decision_reason:
+                    type: string
+                created_at:
+                    type: string
+                    format: date-time
+                updated_at:
+                    type: string
+                    format: date-time
+            description: Pending requests grant no tenant access. Fulfilled requests include tenant_id.
+        TeamOrderProfile:
+            type: object
+            properties:
+                name:
+                    type: string
+                slug:
+                    type: string
+                description:
+                    type: string
+                locale:
+                    type: string
+            description: Immutable requested profile; identifiers are allocated only at fulfillment.
+        TeamOwnershipAllowance:
+            type: object
+            properties:
+                policy_key:
+                    type: string
+                limit:
+                    $ref: '#/components/schemas/CommercialLimit'
+                owned:
+                    type: string
         TenantAccess:
             type: object
             properties:
@@ -18106,6 +18873,7 @@ components:
                         - TENANT_ROLE_MEMBER
                         - TENANT_ROLE_VIEWER
                         - TENANT_ROLE_WORKER
+                        - TENANT_ROLE_SCOPED_SERVICE
                     type: string
                     format: enum
                 membership_id:
@@ -18117,6 +18885,12 @@ components:
                 slug:
                     type: string
                     description: Globally unique short identifier; name is a non-unique display name. API resource references continue to use id (UUID).
+                plan:
+                    allOf:
+                        - $ref: '#/components/schemas/TenantPlanSummary'
+                    description: |-
+                        Current effective subscription summary, visible to active team members.
+                         Omitted by older servers. Detailed limits and usage require usage:read.
         TenantMember:
             type: object
             properties:
@@ -18141,6 +18915,7 @@ components:
                         - TENANT_ROLE_MEMBER
                         - TENANT_ROLE_VIEWER
                         - TENANT_ROLE_WORKER
+                        - TENANT_ROLE_SCOPED_SERVICE
                     type: string
                     format: enum
                 status:
@@ -18173,6 +18948,31 @@ components:
                 provider_id:
                     type: string
                 external_username:
+                    type: string
+        TenantPlanSummary:
+            type: object
+            properties:
+                plan_id:
+                    type: string
+                plan_key:
+                    type: string
+                plan_name:
+                    type: string
+                plan_version:
+                    type: string
+                state:
+                    type: string
+                    description: active, expired, or unassigned. Future-effective subscriptions are excluded.
+                expires_at:
+                    type: string
+                    format: date-time
+            description: Read-only team navigation metadata. This does not grant billing authority.
+        TestModelAllocationRequest:
+            type: object
+            properties:
+                id:
+                    type: string
+                expected_state_version:
                     type: string
         TestWebhookSubscriptionRequest:
             type: object
@@ -18375,6 +19175,7 @@ components:
                         - TENANT_ROLE_MEMBER
                         - TENANT_ROLE_VIEWER
                         - TENANT_ROLE_WORKER
+                        - TENANT_ROLE_SCOPED_SERVICE
                     type: string
                     format: enum
                 status:
@@ -18428,6 +19229,7 @@ components:
                         - TENANT_ROLE_MEMBER
                         - TENANT_ROLE_VIEWER
                         - TENANT_ROLE_WORKER
+                        - TENANT_ROLE_SCOPED_SERVICE
                     type: string
                     format: enum
         UsageCostTotal:

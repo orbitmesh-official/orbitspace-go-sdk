@@ -662,12 +662,13 @@ func (e CreateRegistryResourceRequestScope) Valid() bool {
 
 // Defines values for CreateServiceAccountRequestRole.
 const (
-	CreateServiceAccountRequestRoleTENANTROLEADMIN       CreateServiceAccountRequestRole = "TENANT_ROLE_ADMIN"
-	CreateServiceAccountRequestRoleTENANTROLEMEMBER      CreateServiceAccountRequestRole = "TENANT_ROLE_MEMBER"
-	CreateServiceAccountRequestRoleTENANTROLEOWNER       CreateServiceAccountRequestRole = "TENANT_ROLE_OWNER"
-	CreateServiceAccountRequestRoleTENANTROLEUNSPECIFIED CreateServiceAccountRequestRole = "TENANT_ROLE_UNSPECIFIED"
-	CreateServiceAccountRequestRoleTENANTROLEVIEWER      CreateServiceAccountRequestRole = "TENANT_ROLE_VIEWER"
-	CreateServiceAccountRequestRoleTENANTROLEWORKER      CreateServiceAccountRequestRole = "TENANT_ROLE_WORKER"
+	CreateServiceAccountRequestRoleTENANTROLEADMIN         CreateServiceAccountRequestRole = "TENANT_ROLE_ADMIN"
+	CreateServiceAccountRequestRoleTENANTROLEMEMBER        CreateServiceAccountRequestRole = "TENANT_ROLE_MEMBER"
+	CreateServiceAccountRequestRoleTENANTROLEOWNER         CreateServiceAccountRequestRole = "TENANT_ROLE_OWNER"
+	CreateServiceAccountRequestRoleTENANTROLESCOPEDSERVICE CreateServiceAccountRequestRole = "TENANT_ROLE_SCOPED_SERVICE"
+	CreateServiceAccountRequestRoleTENANTROLEUNSPECIFIED   CreateServiceAccountRequestRole = "TENANT_ROLE_UNSPECIFIED"
+	CreateServiceAccountRequestRoleTENANTROLEVIEWER        CreateServiceAccountRequestRole = "TENANT_ROLE_VIEWER"
+	CreateServiceAccountRequestRoleTENANTROLEWORKER        CreateServiceAccountRequestRole = "TENANT_ROLE_WORKER"
 )
 
 // Valid indicates whether the value is a known member of the CreateServiceAccountRequestRole enum.
@@ -678,6 +679,8 @@ func (e CreateServiceAccountRequestRole) Valid() bool {
 	case CreateServiceAccountRequestRoleTENANTROLEMEMBER:
 		return true
 	case CreateServiceAccountRequestRoleTENANTROLEOWNER:
+		return true
+	case CreateServiceAccountRequestRoleTENANTROLESCOPEDSERVICE:
 		return true
 	case CreateServiceAccountRequestRoleTENANTROLEUNSPECIFIED:
 		return true
@@ -794,12 +797,13 @@ func (e CreateTaskRequestApprovalMode) Valid() bool {
 
 // Defines values for CreateTeamInvitationRequestRole.
 const (
-	CreateTeamInvitationRequestRoleTENANTROLEADMIN       CreateTeamInvitationRequestRole = "TENANT_ROLE_ADMIN"
-	CreateTeamInvitationRequestRoleTENANTROLEMEMBER      CreateTeamInvitationRequestRole = "TENANT_ROLE_MEMBER"
-	CreateTeamInvitationRequestRoleTENANTROLEOWNER       CreateTeamInvitationRequestRole = "TENANT_ROLE_OWNER"
-	CreateTeamInvitationRequestRoleTENANTROLEUNSPECIFIED CreateTeamInvitationRequestRole = "TENANT_ROLE_UNSPECIFIED"
-	CreateTeamInvitationRequestRoleTENANTROLEVIEWER      CreateTeamInvitationRequestRole = "TENANT_ROLE_VIEWER"
-	CreateTeamInvitationRequestRoleTENANTROLEWORKER      CreateTeamInvitationRequestRole = "TENANT_ROLE_WORKER"
+	CreateTeamInvitationRequestRoleTENANTROLEADMIN         CreateTeamInvitationRequestRole = "TENANT_ROLE_ADMIN"
+	CreateTeamInvitationRequestRoleTENANTROLEMEMBER        CreateTeamInvitationRequestRole = "TENANT_ROLE_MEMBER"
+	CreateTeamInvitationRequestRoleTENANTROLEOWNER         CreateTeamInvitationRequestRole = "TENANT_ROLE_OWNER"
+	CreateTeamInvitationRequestRoleTENANTROLESCOPEDSERVICE CreateTeamInvitationRequestRole = "TENANT_ROLE_SCOPED_SERVICE"
+	CreateTeamInvitationRequestRoleTENANTROLEUNSPECIFIED   CreateTeamInvitationRequestRole = "TENANT_ROLE_UNSPECIFIED"
+	CreateTeamInvitationRequestRoleTENANTROLEVIEWER        CreateTeamInvitationRequestRole = "TENANT_ROLE_VIEWER"
+	CreateTeamInvitationRequestRoleTENANTROLEWORKER        CreateTeamInvitationRequestRole = "TENANT_ROLE_WORKER"
 )
 
 // Valid indicates whether the value is a known member of the CreateTeamInvitationRequestRole enum.
@@ -810,6 +814,8 @@ func (e CreateTeamInvitationRequestRole) Valid() bool {
 	case CreateTeamInvitationRequestRoleTENANTROLEMEMBER:
 		return true
 	case CreateTeamInvitationRequestRoleTENANTROLEOWNER:
+		return true
+	case CreateTeamInvitationRequestRoleTENANTROLESCOPEDSERVICE:
 		return true
 	case CreateTeamInvitationRequestRoleTENANTROLEUNSPECIFIED:
 		return true
@@ -1301,12 +1307,13 @@ func (e IdentityKind) Valid() bool {
 
 // Defines values for IdentityAccessRole.
 const (
-	IdentityAccessRoleTENANTROLEADMIN       IdentityAccessRole = "TENANT_ROLE_ADMIN"
-	IdentityAccessRoleTENANTROLEMEMBER      IdentityAccessRole = "TENANT_ROLE_MEMBER"
-	IdentityAccessRoleTENANTROLEOWNER       IdentityAccessRole = "TENANT_ROLE_OWNER"
-	IdentityAccessRoleTENANTROLEUNSPECIFIED IdentityAccessRole = "TENANT_ROLE_UNSPECIFIED"
-	IdentityAccessRoleTENANTROLEVIEWER      IdentityAccessRole = "TENANT_ROLE_VIEWER"
-	IdentityAccessRoleTENANTROLEWORKER      IdentityAccessRole = "TENANT_ROLE_WORKER"
+	IdentityAccessRoleTENANTROLEADMIN         IdentityAccessRole = "TENANT_ROLE_ADMIN"
+	IdentityAccessRoleTENANTROLEMEMBER        IdentityAccessRole = "TENANT_ROLE_MEMBER"
+	IdentityAccessRoleTENANTROLEOWNER         IdentityAccessRole = "TENANT_ROLE_OWNER"
+	IdentityAccessRoleTENANTROLESCOPEDSERVICE IdentityAccessRole = "TENANT_ROLE_SCOPED_SERVICE"
+	IdentityAccessRoleTENANTROLEUNSPECIFIED   IdentityAccessRole = "TENANT_ROLE_UNSPECIFIED"
+	IdentityAccessRoleTENANTROLEVIEWER        IdentityAccessRole = "TENANT_ROLE_VIEWER"
+	IdentityAccessRoleTENANTROLEWORKER        IdentityAccessRole = "TENANT_ROLE_WORKER"
 )
 
 // Valid indicates whether the value is a known member of the IdentityAccessRole enum.
@@ -1317,6 +1324,8 @@ func (e IdentityAccessRole) Valid() bool {
 	case IdentityAccessRoleTENANTROLEMEMBER:
 		return true
 	case IdentityAccessRoleTENANTROLEOWNER:
+		return true
+	case IdentityAccessRoleTENANTROLESCOPEDSERVICE:
 		return true
 	case IdentityAccessRoleTENANTROLEUNSPECIFIED:
 		return true
@@ -1331,12 +1340,13 @@ func (e IdentityAccessRole) Valid() bool {
 
 // Defines values for IdentityProviderDefaultRole.
 const (
-	IdentityProviderDefaultRoleTENANTROLEADMIN       IdentityProviderDefaultRole = "TENANT_ROLE_ADMIN"
-	IdentityProviderDefaultRoleTENANTROLEMEMBER      IdentityProviderDefaultRole = "TENANT_ROLE_MEMBER"
-	IdentityProviderDefaultRoleTENANTROLEOWNER       IdentityProviderDefaultRole = "TENANT_ROLE_OWNER"
-	IdentityProviderDefaultRoleTENANTROLEUNSPECIFIED IdentityProviderDefaultRole = "TENANT_ROLE_UNSPECIFIED"
-	IdentityProviderDefaultRoleTENANTROLEVIEWER      IdentityProviderDefaultRole = "TENANT_ROLE_VIEWER"
-	IdentityProviderDefaultRoleTENANTROLEWORKER      IdentityProviderDefaultRole = "TENANT_ROLE_WORKER"
+	IdentityProviderDefaultRoleTENANTROLEADMIN         IdentityProviderDefaultRole = "TENANT_ROLE_ADMIN"
+	IdentityProviderDefaultRoleTENANTROLEMEMBER        IdentityProviderDefaultRole = "TENANT_ROLE_MEMBER"
+	IdentityProviderDefaultRoleTENANTROLEOWNER         IdentityProviderDefaultRole = "TENANT_ROLE_OWNER"
+	IdentityProviderDefaultRoleTENANTROLESCOPEDSERVICE IdentityProviderDefaultRole = "TENANT_ROLE_SCOPED_SERVICE"
+	IdentityProviderDefaultRoleTENANTROLEUNSPECIFIED   IdentityProviderDefaultRole = "TENANT_ROLE_UNSPECIFIED"
+	IdentityProviderDefaultRoleTENANTROLEVIEWER        IdentityProviderDefaultRole = "TENANT_ROLE_VIEWER"
+	IdentityProviderDefaultRoleTENANTROLEWORKER        IdentityProviderDefaultRole = "TENANT_ROLE_WORKER"
 )
 
 // Valid indicates whether the value is a known member of the IdentityProviderDefaultRole enum.
@@ -1347,6 +1357,8 @@ func (e IdentityProviderDefaultRole) Valid() bool {
 	case IdentityProviderDefaultRoleTENANTROLEMEMBER:
 		return true
 	case IdentityProviderDefaultRoleTENANTROLEOWNER:
+		return true
+	case IdentityProviderDefaultRoleTENANTROLESCOPEDSERVICE:
 		return true
 	case IdentityProviderDefaultRoleTENANTROLEUNSPECIFIED:
 		return true
@@ -1403,12 +1415,13 @@ func (e IdentityProviderStatus) Valid() bool {
 
 // Defines values for IdentityProviderConfigDefaultRole.
 const (
-	IdentityProviderConfigDefaultRoleTENANTROLEADMIN       IdentityProviderConfigDefaultRole = "TENANT_ROLE_ADMIN"
-	IdentityProviderConfigDefaultRoleTENANTROLEMEMBER      IdentityProviderConfigDefaultRole = "TENANT_ROLE_MEMBER"
-	IdentityProviderConfigDefaultRoleTENANTROLEOWNER       IdentityProviderConfigDefaultRole = "TENANT_ROLE_OWNER"
-	IdentityProviderConfigDefaultRoleTENANTROLEUNSPECIFIED IdentityProviderConfigDefaultRole = "TENANT_ROLE_UNSPECIFIED"
-	IdentityProviderConfigDefaultRoleTENANTROLEVIEWER      IdentityProviderConfigDefaultRole = "TENANT_ROLE_VIEWER"
-	IdentityProviderConfigDefaultRoleTENANTROLEWORKER      IdentityProviderConfigDefaultRole = "TENANT_ROLE_WORKER"
+	IdentityProviderConfigDefaultRoleTENANTROLEADMIN         IdentityProviderConfigDefaultRole = "TENANT_ROLE_ADMIN"
+	IdentityProviderConfigDefaultRoleTENANTROLEMEMBER        IdentityProviderConfigDefaultRole = "TENANT_ROLE_MEMBER"
+	IdentityProviderConfigDefaultRoleTENANTROLEOWNER         IdentityProviderConfigDefaultRole = "TENANT_ROLE_OWNER"
+	IdentityProviderConfigDefaultRoleTENANTROLESCOPEDSERVICE IdentityProviderConfigDefaultRole = "TENANT_ROLE_SCOPED_SERVICE"
+	IdentityProviderConfigDefaultRoleTENANTROLEUNSPECIFIED   IdentityProviderConfigDefaultRole = "TENANT_ROLE_UNSPECIFIED"
+	IdentityProviderConfigDefaultRoleTENANTROLEVIEWER        IdentityProviderConfigDefaultRole = "TENANT_ROLE_VIEWER"
+	IdentityProviderConfigDefaultRoleTENANTROLEWORKER        IdentityProviderConfigDefaultRole = "TENANT_ROLE_WORKER"
 )
 
 // Valid indicates whether the value is a known member of the IdentityProviderConfigDefaultRole enum.
@@ -1419,6 +1432,8 @@ func (e IdentityProviderConfigDefaultRole) Valid() bool {
 	case IdentityProviderConfigDefaultRoleTENANTROLEMEMBER:
 		return true
 	case IdentityProviderConfigDefaultRoleTENANTROLEOWNER:
+		return true
+	case IdentityProviderConfigDefaultRoleTENANTROLESCOPEDSERVICE:
 		return true
 	case IdentityProviderConfigDefaultRoleTENANTROLEUNSPECIFIED:
 		return true
@@ -1433,12 +1448,13 @@ func (e IdentityProviderConfigDefaultRole) Valid() bool {
 
 // Defines values for IdentityProviderGroupMappingRole.
 const (
-	IdentityProviderGroupMappingRoleTENANTROLEADMIN       IdentityProviderGroupMappingRole = "TENANT_ROLE_ADMIN"
-	IdentityProviderGroupMappingRoleTENANTROLEMEMBER      IdentityProviderGroupMappingRole = "TENANT_ROLE_MEMBER"
-	IdentityProviderGroupMappingRoleTENANTROLEOWNER       IdentityProviderGroupMappingRole = "TENANT_ROLE_OWNER"
-	IdentityProviderGroupMappingRoleTENANTROLEUNSPECIFIED IdentityProviderGroupMappingRole = "TENANT_ROLE_UNSPECIFIED"
-	IdentityProviderGroupMappingRoleTENANTROLEVIEWER      IdentityProviderGroupMappingRole = "TENANT_ROLE_VIEWER"
-	IdentityProviderGroupMappingRoleTENANTROLEWORKER      IdentityProviderGroupMappingRole = "TENANT_ROLE_WORKER"
+	IdentityProviderGroupMappingRoleTENANTROLEADMIN         IdentityProviderGroupMappingRole = "TENANT_ROLE_ADMIN"
+	IdentityProviderGroupMappingRoleTENANTROLEMEMBER        IdentityProviderGroupMappingRole = "TENANT_ROLE_MEMBER"
+	IdentityProviderGroupMappingRoleTENANTROLEOWNER         IdentityProviderGroupMappingRole = "TENANT_ROLE_OWNER"
+	IdentityProviderGroupMappingRoleTENANTROLESCOPEDSERVICE IdentityProviderGroupMappingRole = "TENANT_ROLE_SCOPED_SERVICE"
+	IdentityProviderGroupMappingRoleTENANTROLEUNSPECIFIED   IdentityProviderGroupMappingRole = "TENANT_ROLE_UNSPECIFIED"
+	IdentityProviderGroupMappingRoleTENANTROLEVIEWER        IdentityProviderGroupMappingRole = "TENANT_ROLE_VIEWER"
+	IdentityProviderGroupMappingRoleTENANTROLEWORKER        IdentityProviderGroupMappingRole = "TENANT_ROLE_WORKER"
 )
 
 // Valid indicates whether the value is a known member of the IdentityProviderGroupMappingRole enum.
@@ -1449,6 +1465,8 @@ func (e IdentityProviderGroupMappingRole) Valid() bool {
 	case IdentityProviderGroupMappingRoleTENANTROLEMEMBER:
 		return true
 	case IdentityProviderGroupMappingRoleTENANTROLEOWNER:
+		return true
+	case IdentityProviderGroupMappingRoleTENANTROLESCOPEDSERVICE:
 		return true
 	case IdentityProviderGroupMappingRoleTENANTROLEUNSPECIFIED:
 		return true
@@ -2072,12 +2090,13 @@ func (e ProvisionIdentityRequestKind) Valid() bool {
 
 // Defines values for ProvisionIdentityRequestRole.
 const (
-	ProvisionIdentityRequestRoleTENANTROLEADMIN       ProvisionIdentityRequestRole = "TENANT_ROLE_ADMIN"
-	ProvisionIdentityRequestRoleTENANTROLEMEMBER      ProvisionIdentityRequestRole = "TENANT_ROLE_MEMBER"
-	ProvisionIdentityRequestRoleTENANTROLEOWNER       ProvisionIdentityRequestRole = "TENANT_ROLE_OWNER"
-	ProvisionIdentityRequestRoleTENANTROLEUNSPECIFIED ProvisionIdentityRequestRole = "TENANT_ROLE_UNSPECIFIED"
-	ProvisionIdentityRequestRoleTENANTROLEVIEWER      ProvisionIdentityRequestRole = "TENANT_ROLE_VIEWER"
-	ProvisionIdentityRequestRoleTENANTROLEWORKER      ProvisionIdentityRequestRole = "TENANT_ROLE_WORKER"
+	ProvisionIdentityRequestRoleTENANTROLEADMIN         ProvisionIdentityRequestRole = "TENANT_ROLE_ADMIN"
+	ProvisionIdentityRequestRoleTENANTROLEMEMBER        ProvisionIdentityRequestRole = "TENANT_ROLE_MEMBER"
+	ProvisionIdentityRequestRoleTENANTROLEOWNER         ProvisionIdentityRequestRole = "TENANT_ROLE_OWNER"
+	ProvisionIdentityRequestRoleTENANTROLESCOPEDSERVICE ProvisionIdentityRequestRole = "TENANT_ROLE_SCOPED_SERVICE"
+	ProvisionIdentityRequestRoleTENANTROLEUNSPECIFIED   ProvisionIdentityRequestRole = "TENANT_ROLE_UNSPECIFIED"
+	ProvisionIdentityRequestRoleTENANTROLEVIEWER        ProvisionIdentityRequestRole = "TENANT_ROLE_VIEWER"
+	ProvisionIdentityRequestRoleTENANTROLEWORKER        ProvisionIdentityRequestRole = "TENANT_ROLE_WORKER"
 )
 
 // Valid indicates whether the value is a known member of the ProvisionIdentityRequestRole enum.
@@ -2088,6 +2107,8 @@ func (e ProvisionIdentityRequestRole) Valid() bool {
 	case ProvisionIdentityRequestRoleTENANTROLEMEMBER:
 		return true
 	case ProvisionIdentityRequestRoleTENANTROLEOWNER:
+		return true
+	case ProvisionIdentityRequestRoleTENANTROLESCOPEDSERVICE:
 		return true
 	case ProvisionIdentityRequestRoleTENANTROLEUNSPECIFIED:
 		return true
@@ -2897,12 +2918,13 @@ func (e TaskRepositoryCheckoutAccessMode) Valid() bool {
 
 // Defines values for TeamRole.
 const (
-	TeamRoleTENANTROLEADMIN       TeamRole = "TENANT_ROLE_ADMIN"
-	TeamRoleTENANTROLEMEMBER      TeamRole = "TENANT_ROLE_MEMBER"
-	TeamRoleTENANTROLEOWNER       TeamRole = "TENANT_ROLE_OWNER"
-	TeamRoleTENANTROLEUNSPECIFIED TeamRole = "TENANT_ROLE_UNSPECIFIED"
-	TeamRoleTENANTROLEVIEWER      TeamRole = "TENANT_ROLE_VIEWER"
-	TeamRoleTENANTROLEWORKER      TeamRole = "TENANT_ROLE_WORKER"
+	TeamRoleTENANTROLEADMIN         TeamRole = "TENANT_ROLE_ADMIN"
+	TeamRoleTENANTROLEMEMBER        TeamRole = "TENANT_ROLE_MEMBER"
+	TeamRoleTENANTROLEOWNER         TeamRole = "TENANT_ROLE_OWNER"
+	TeamRoleTENANTROLESCOPEDSERVICE TeamRole = "TENANT_ROLE_SCOPED_SERVICE"
+	TeamRoleTENANTROLEUNSPECIFIED   TeamRole = "TENANT_ROLE_UNSPECIFIED"
+	TeamRoleTENANTROLEVIEWER        TeamRole = "TENANT_ROLE_VIEWER"
+	TeamRoleTENANTROLEWORKER        TeamRole = "TENANT_ROLE_WORKER"
 )
 
 // Valid indicates whether the value is a known member of the TeamRole enum.
@@ -2913,6 +2935,8 @@ func (e TeamRole) Valid() bool {
 	case TeamRoleTENANTROLEMEMBER:
 		return true
 	case TeamRoleTENANTROLEOWNER:
+		return true
+	case TeamRoleTENANTROLESCOPEDSERVICE:
 		return true
 	case TeamRoleTENANTROLEUNSPECIFIED:
 		return true
@@ -2927,12 +2951,13 @@ func (e TeamRole) Valid() bool {
 
 // Defines values for TeamInvitationRole.
 const (
-	TeamInvitationRoleTENANTROLEADMIN       TeamInvitationRole = "TENANT_ROLE_ADMIN"
-	TeamInvitationRoleTENANTROLEMEMBER      TeamInvitationRole = "TENANT_ROLE_MEMBER"
-	TeamInvitationRoleTENANTROLEOWNER       TeamInvitationRole = "TENANT_ROLE_OWNER"
-	TeamInvitationRoleTENANTROLEUNSPECIFIED TeamInvitationRole = "TENANT_ROLE_UNSPECIFIED"
-	TeamInvitationRoleTENANTROLEVIEWER      TeamInvitationRole = "TENANT_ROLE_VIEWER"
-	TeamInvitationRoleTENANTROLEWORKER      TeamInvitationRole = "TENANT_ROLE_WORKER"
+	TeamInvitationRoleTENANTROLEADMIN         TeamInvitationRole = "TENANT_ROLE_ADMIN"
+	TeamInvitationRoleTENANTROLEMEMBER        TeamInvitationRole = "TENANT_ROLE_MEMBER"
+	TeamInvitationRoleTENANTROLEOWNER         TeamInvitationRole = "TENANT_ROLE_OWNER"
+	TeamInvitationRoleTENANTROLESCOPEDSERVICE TeamInvitationRole = "TENANT_ROLE_SCOPED_SERVICE"
+	TeamInvitationRoleTENANTROLEUNSPECIFIED   TeamInvitationRole = "TENANT_ROLE_UNSPECIFIED"
+	TeamInvitationRoleTENANTROLEVIEWER        TeamInvitationRole = "TENANT_ROLE_VIEWER"
+	TeamInvitationRoleTENANTROLEWORKER        TeamInvitationRole = "TENANT_ROLE_WORKER"
 )
 
 // Valid indicates whether the value is a known member of the TeamInvitationRole enum.
@@ -2943,6 +2968,8 @@ func (e TeamInvitationRole) Valid() bool {
 	case TeamInvitationRoleTENANTROLEMEMBER:
 		return true
 	case TeamInvitationRoleTENANTROLEOWNER:
+		return true
+	case TeamInvitationRoleTENANTROLESCOPEDSERVICE:
 		return true
 	case TeamInvitationRoleTENANTROLEUNSPECIFIED:
 		return true
@@ -2957,12 +2984,13 @@ func (e TeamInvitationRole) Valid() bool {
 
 // Defines values for TenantAccessRole.
 const (
-	TenantAccessRoleTENANTROLEADMIN       TenantAccessRole = "TENANT_ROLE_ADMIN"
-	TenantAccessRoleTENANTROLEMEMBER      TenantAccessRole = "TENANT_ROLE_MEMBER"
-	TenantAccessRoleTENANTROLEOWNER       TenantAccessRole = "TENANT_ROLE_OWNER"
-	TenantAccessRoleTENANTROLEUNSPECIFIED TenantAccessRole = "TENANT_ROLE_UNSPECIFIED"
-	TenantAccessRoleTENANTROLEVIEWER      TenantAccessRole = "TENANT_ROLE_VIEWER"
-	TenantAccessRoleTENANTROLEWORKER      TenantAccessRole = "TENANT_ROLE_WORKER"
+	TenantAccessRoleTENANTROLEADMIN         TenantAccessRole = "TENANT_ROLE_ADMIN"
+	TenantAccessRoleTENANTROLEMEMBER        TenantAccessRole = "TENANT_ROLE_MEMBER"
+	TenantAccessRoleTENANTROLEOWNER         TenantAccessRole = "TENANT_ROLE_OWNER"
+	TenantAccessRoleTENANTROLESCOPEDSERVICE TenantAccessRole = "TENANT_ROLE_SCOPED_SERVICE"
+	TenantAccessRoleTENANTROLEUNSPECIFIED   TenantAccessRole = "TENANT_ROLE_UNSPECIFIED"
+	TenantAccessRoleTENANTROLEVIEWER        TenantAccessRole = "TENANT_ROLE_VIEWER"
+	TenantAccessRoleTENANTROLEWORKER        TenantAccessRole = "TENANT_ROLE_WORKER"
 )
 
 // Valid indicates whether the value is a known member of the TenantAccessRole enum.
@@ -2973,6 +3001,8 @@ func (e TenantAccessRole) Valid() bool {
 	case TenantAccessRoleTENANTROLEMEMBER:
 		return true
 	case TenantAccessRoleTENANTROLEOWNER:
+		return true
+	case TenantAccessRoleTENANTROLESCOPEDSERVICE:
 		return true
 	case TenantAccessRoleTENANTROLEUNSPECIFIED:
 		return true
@@ -2987,12 +3017,13 @@ func (e TenantAccessRole) Valid() bool {
 
 // Defines values for TenantMembershipRole.
 const (
-	TenantMembershipRoleTENANTROLEADMIN       TenantMembershipRole = "TENANT_ROLE_ADMIN"
-	TenantMembershipRoleTENANTROLEMEMBER      TenantMembershipRole = "TENANT_ROLE_MEMBER"
-	TenantMembershipRoleTENANTROLEOWNER       TenantMembershipRole = "TENANT_ROLE_OWNER"
-	TenantMembershipRoleTENANTROLEUNSPECIFIED TenantMembershipRole = "TENANT_ROLE_UNSPECIFIED"
-	TenantMembershipRoleTENANTROLEVIEWER      TenantMembershipRole = "TENANT_ROLE_VIEWER"
-	TenantMembershipRoleTENANTROLEWORKER      TenantMembershipRole = "TENANT_ROLE_WORKER"
+	TenantMembershipRoleTENANTROLEADMIN         TenantMembershipRole = "TENANT_ROLE_ADMIN"
+	TenantMembershipRoleTENANTROLEMEMBER        TenantMembershipRole = "TENANT_ROLE_MEMBER"
+	TenantMembershipRoleTENANTROLEOWNER         TenantMembershipRole = "TENANT_ROLE_OWNER"
+	TenantMembershipRoleTENANTROLESCOPEDSERVICE TenantMembershipRole = "TENANT_ROLE_SCOPED_SERVICE"
+	TenantMembershipRoleTENANTROLEUNSPECIFIED   TenantMembershipRole = "TENANT_ROLE_UNSPECIFIED"
+	TenantMembershipRoleTENANTROLEVIEWER        TenantMembershipRole = "TENANT_ROLE_VIEWER"
+	TenantMembershipRoleTENANTROLEWORKER        TenantMembershipRole = "TENANT_ROLE_WORKER"
 )
 
 // Valid indicates whether the value is a known member of the TenantMembershipRole enum.
@@ -3003,6 +3034,8 @@ func (e TenantMembershipRole) Valid() bool {
 	case TenantMembershipRoleTENANTROLEMEMBER:
 		return true
 	case TenantMembershipRoleTENANTROLEOWNER:
+		return true
+	case TenantMembershipRoleTENANTROLESCOPEDSERVICE:
 		return true
 	case TenantMembershipRoleTENANTROLEUNSPECIFIED:
 		return true
@@ -3173,12 +3206,13 @@ func (e UpdateSourceRepositoryGrantRequestAccessMode) Valid() bool {
 
 // Defines values for UpdateTenantMembershipRequestRole.
 const (
-	UpdateTenantMembershipRequestRoleTENANTROLEADMIN       UpdateTenantMembershipRequestRole = "TENANT_ROLE_ADMIN"
-	UpdateTenantMembershipRequestRoleTENANTROLEMEMBER      UpdateTenantMembershipRequestRole = "TENANT_ROLE_MEMBER"
-	UpdateTenantMembershipRequestRoleTENANTROLEOWNER       UpdateTenantMembershipRequestRole = "TENANT_ROLE_OWNER"
-	UpdateTenantMembershipRequestRoleTENANTROLEUNSPECIFIED UpdateTenantMembershipRequestRole = "TENANT_ROLE_UNSPECIFIED"
-	UpdateTenantMembershipRequestRoleTENANTROLEVIEWER      UpdateTenantMembershipRequestRole = "TENANT_ROLE_VIEWER"
-	UpdateTenantMembershipRequestRoleTENANTROLEWORKER      UpdateTenantMembershipRequestRole = "TENANT_ROLE_WORKER"
+	UpdateTenantMembershipRequestRoleTENANTROLEADMIN         UpdateTenantMembershipRequestRole = "TENANT_ROLE_ADMIN"
+	UpdateTenantMembershipRequestRoleTENANTROLEMEMBER        UpdateTenantMembershipRequestRole = "TENANT_ROLE_MEMBER"
+	UpdateTenantMembershipRequestRoleTENANTROLEOWNER         UpdateTenantMembershipRequestRole = "TENANT_ROLE_OWNER"
+	UpdateTenantMembershipRequestRoleTENANTROLESCOPEDSERVICE UpdateTenantMembershipRequestRole = "TENANT_ROLE_SCOPED_SERVICE"
+	UpdateTenantMembershipRequestRoleTENANTROLEUNSPECIFIED   UpdateTenantMembershipRequestRole = "TENANT_ROLE_UNSPECIFIED"
+	UpdateTenantMembershipRequestRoleTENANTROLEVIEWER        UpdateTenantMembershipRequestRole = "TENANT_ROLE_VIEWER"
+	UpdateTenantMembershipRequestRoleTENANTROLEWORKER        UpdateTenantMembershipRequestRole = "TENANT_ROLE_WORKER"
 )
 
 // Valid indicates whether the value is a known member of the UpdateTenantMembershipRequestRole enum.
@@ -3189,6 +3223,8 @@ func (e UpdateTenantMembershipRequestRole) Valid() bool {
 	case UpdateTenantMembershipRequestRoleTENANTROLEMEMBER:
 		return true
 	case UpdateTenantMembershipRequestRoleTENANTROLEOWNER:
+		return true
+	case UpdateTenantMembershipRequestRoleTENANTROLESCOPEDSERVICE:
 		return true
 	case UpdateTenantMembershipRequestRoleTENANTROLEUNSPECIFIED:
 		return true
@@ -3224,12 +3260,13 @@ func (e UpdateTenantMembershipRequestStatus) Valid() bool {
 
 // Defines values for UpsertIdentityProviderGroupMappingRequestRole.
 const (
-	UpsertIdentityProviderGroupMappingRequestRoleTENANTROLEADMIN       UpsertIdentityProviderGroupMappingRequestRole = "TENANT_ROLE_ADMIN"
-	UpsertIdentityProviderGroupMappingRequestRoleTENANTROLEMEMBER      UpsertIdentityProviderGroupMappingRequestRole = "TENANT_ROLE_MEMBER"
-	UpsertIdentityProviderGroupMappingRequestRoleTENANTROLEOWNER       UpsertIdentityProviderGroupMappingRequestRole = "TENANT_ROLE_OWNER"
-	UpsertIdentityProviderGroupMappingRequestRoleTENANTROLEUNSPECIFIED UpsertIdentityProviderGroupMappingRequestRole = "TENANT_ROLE_UNSPECIFIED"
-	UpsertIdentityProviderGroupMappingRequestRoleTENANTROLEVIEWER      UpsertIdentityProviderGroupMappingRequestRole = "TENANT_ROLE_VIEWER"
-	UpsertIdentityProviderGroupMappingRequestRoleTENANTROLEWORKER      UpsertIdentityProviderGroupMappingRequestRole = "TENANT_ROLE_WORKER"
+	UpsertIdentityProviderGroupMappingRequestRoleTENANTROLEADMIN         UpsertIdentityProviderGroupMappingRequestRole = "TENANT_ROLE_ADMIN"
+	UpsertIdentityProviderGroupMappingRequestRoleTENANTROLEMEMBER        UpsertIdentityProviderGroupMappingRequestRole = "TENANT_ROLE_MEMBER"
+	UpsertIdentityProviderGroupMappingRequestRoleTENANTROLEOWNER         UpsertIdentityProviderGroupMappingRequestRole = "TENANT_ROLE_OWNER"
+	UpsertIdentityProviderGroupMappingRequestRoleTENANTROLESCOPEDSERVICE UpsertIdentityProviderGroupMappingRequestRole = "TENANT_ROLE_SCOPED_SERVICE"
+	UpsertIdentityProviderGroupMappingRequestRoleTENANTROLEUNSPECIFIED   UpsertIdentityProviderGroupMappingRequestRole = "TENANT_ROLE_UNSPECIFIED"
+	UpsertIdentityProviderGroupMappingRequestRoleTENANTROLEVIEWER        UpsertIdentityProviderGroupMappingRequestRole = "TENANT_ROLE_VIEWER"
+	UpsertIdentityProviderGroupMappingRequestRoleTENANTROLEWORKER        UpsertIdentityProviderGroupMappingRequestRole = "TENANT_ROLE_WORKER"
 )
 
 // Valid indicates whether the value is a known member of the UpsertIdentityProviderGroupMappingRequestRole enum.
@@ -3240,6 +3277,8 @@ func (e UpsertIdentityProviderGroupMappingRequestRole) Valid() bool {
 	case UpsertIdentityProviderGroupMappingRequestRoleTENANTROLEMEMBER:
 		return true
 	case UpsertIdentityProviderGroupMappingRequestRoleTENANTROLEOWNER:
+		return true
+	case UpsertIdentityProviderGroupMappingRequestRoleTENANTROLESCOPEDSERVICE:
 		return true
 	case UpsertIdentityProviderGroupMappingRequestRoleTENANTROLEUNSPECIFIED:
 		return true
@@ -4148,6 +4187,15 @@ type AcceptAutomationEventResponse struct {
 	Receipt   *AutomationEventReceipt `json:"receipt,omitempty"`
 }
 
+// AcceptRuntimeBillingPolicyRequest A tenant Owner session accepts one immutable quote for future Runs. Existing
+//
+//	Runs retain their price and consent evidence when approval is later revoked.
+type AcceptRuntimeBillingPolicyRequest struct {
+	Accepted        *bool   `json:"accepted,omitempty"`
+	ExpectedVersion *string `json:"expected_version,omitempty"`
+	ID              *string `json:"id,omitempty"`
+}
+
 // AcceptTeamInvitationRequest defines model for AcceptTeamInvitationRequest.
 type AcceptTeamInvitationRequest struct {
 	InvitationToken *string `json:"invitation_token,omitempty"`
@@ -4694,6 +4742,12 @@ type CancelMemoryIndexMigrationRequest struct {
 type CancelTaskRequest struct {
 	ExpectedStateVersion *string `json:"expected_state_version,omitempty"`
 	ID                   *string `json:"id,omitempty"`
+}
+
+// CancelTeamOrderRequest defines model for CancelTeamOrderRequest.
+type CancelTeamOrderRequest struct {
+	ExpectedVersion *string `json:"expected_version,omitempty"`
+	ID              *string `json:"id,omitempty"`
 }
 
 // CancelWorkflowExecutionRequest defines model for CancelWorkflowExecutionRequest.
@@ -5352,6 +5406,17 @@ type CreateTeamInvitationRequest struct {
 // CreateTeamInvitationRequestRole defines model for CreateTeamInvitationRequest.Role.
 type CreateTeamInvitationRequestRole string
 
+// CreateTeamOrderRequest defines model for CreateTeamOrderRequest.
+type CreateTeamOrderRequest struct {
+	// IdempotencyKey Reuse for transport retries; a changed request requires a new key.
+	IdempotencyKey *string `json:"idempotency_key,omitempty"`
+	ListingVersion *string `json:"listing_version,omitempty"`
+	PlanID         *string `json:"plan_id,omitempty"`
+
+	// Profile Immutable requested profile; identifiers are allocated only at fulfillment.
+	Profile *TeamOrderProfile `json:"profile,omitempty"`
+}
+
 // CreateTeamRequest defines model for CreateTeamRequest.
 type CreateTeamRequest struct {
 	Description *string `json:"description,omitempty"`
@@ -5406,9 +5471,14 @@ type CreateWorkspaceDelegationGrantRequest struct {
 
 // CreateWorkspaceRequest defines model for CreateWorkspaceRequest.
 type CreateWorkspaceRequest struct {
-	Description   *string `json:"description,omitempty"`
-	Name          *string `json:"name,omitempty"`
-	PolicyScopeID *string `json:"policy_scope_id,omitempty"`
+	Description *string `json:"description,omitempty"`
+
+	// IdempotencyKey Optional caller key, scoped to the authenticated tenant and creator.
+	//  Replaying the same content returns the original Workspace and Worktree.
+	//  Changing content under a used key returns a conflict.
+	IdempotencyKey *string `json:"idempotency_key,omitempty"`
+	Name           *string `json:"name,omitempty"`
+	PolicyScopeID  *string `json:"policy_scope_id,omitempty"`
 }
 
 // CreateWorktreeRequest defines model for CreateWorktreeRequest.
@@ -6301,14 +6371,15 @@ type InvoiceExport struct {
 	// ModelFinancials Frozen tenant charges, with signed adjustments and exact currency totals.
 	//  Absent on historical v1 exports. Legacy model-cost line items in new
 	//  exports are informational; they are not added to these tenant charges.
-	ModelFinancials   *InvoiceModelFinancials `json:"model_financials,omitempty"`
-	PeriodEnd         *time.Time              `json:"period_end,omitempty"`
-	PeriodStart       *time.Time              `json:"period_start,omitempty"`
-	Provider          *string                 `json:"provider,omitempty"`
-	ProviderInvoiceID *string                 `json:"provider_invoice_id,omitempty"`
-	State             *string                 `json:"state,omitempty"`
-	TenantID          *string                 `json:"tenant_id,omitempty"`
-	UpdatedAt         *time.Time              `json:"updated_at,omitempty"`
+	ModelFinancials   *InvoiceModelFinancials   `json:"model_financials,omitempty"`
+	PeriodEnd         *time.Time                `json:"period_end,omitempty"`
+	PeriodStart       *time.Time                `json:"period_start,omitempty"`
+	Provider          *string                   `json:"provider,omitempty"`
+	ProviderInvoiceID *string                   `json:"provider_invoice_id,omitempty"`
+	RuntimeFinancials *InvoiceRuntimeFinancials `json:"runtime_financials,omitempty"`
+	State             *string                   `json:"state,omitempty"`
+	TenantID          *string                   `json:"tenant_id,omitempty"`
+	UpdatedAt         *time.Time                `json:"updated_at,omitempty"`
 }
 
 // InvoiceExportEntry defines model for InvoiceExportEntry.
@@ -6329,12 +6400,23 @@ type InvoiceLineItem struct {
 
 // InvoiceModelFinancials defines model for InvoiceModelFinancials.
 type InvoiceModelFinancials struct {
-	Complete              *bool                          `json:"complete,omitempty"`
-	LedgerEntryCount      *string                        `json:"ledger_entry_count,omitempty"`
-	LedgerManifestDigest  *string                        `json:"ledger_manifest_digest,omitempty"`
-	LegacyUsageEntryCount *string                        `json:"legacy_usage_entry_count,omitempty"`
-	SchemaVersion         *string                        `json:"schema_version,omitempty"`
-	Totals                *[]ModelFinancialCurrencyTotal `json:"totals,omitempty"`
+	Complete                *bool                          `json:"complete,omitempty"`
+	ExternalUsageEntryCount *string                        `json:"external_usage_entry_count,omitempty"`
+	LedgerEntryCount        *string                        `json:"ledger_entry_count,omitempty"`
+	LedgerManifestDigest    *string                        `json:"ledger_manifest_digest,omitempty"`
+	LegacyUsageEntryCount   *string                        `json:"legacy_usage_entry_count,omitempty"`
+	SchemaVersion           *string                        `json:"schema_version,omitempty"`
+	Totals                  *[]ModelFinancialCurrencyTotal `json:"totals,omitempty"`
+}
+
+// InvoiceRuntimeFinancials defines model for InvoiceRuntimeFinancials.
+type InvoiceRuntimeFinancials struct {
+	Complete             *bool                    `json:"complete,omitempty"`
+	EntryIds             *[]string                `json:"entry_ids,omitempty"`
+	LedgerManifestDigest *string                  `json:"ledger_manifest_digest,omitempty"`
+	SchemaVersion        *string                  `json:"schema_version,omitempty"`
+	Totals               *[]RuntimeFinancialTotal `json:"totals,omitempty"`
+	UnsettledSegments    *string                  `json:"unsettled_segments,omitempty"`
 }
 
 // LeaveTeamRequest defines model for LeaveTeamRequest.
@@ -6631,6 +6713,20 @@ type ListRepositoryPublicationsResponse struct {
 	Publications  *[]RepositoryPublication `json:"publications,omitempty"`
 }
 
+// ListRuntimeBillingPoliciesResponse defines model for ListRuntimeBillingPoliciesResponse.
+type ListRuntimeBillingPoliciesResponse struct {
+	NextPageToken *string                 `json:"next_page_token,omitempty"`
+	Policies      *[]RuntimeBillingPolicy `json:"policies,omitempty"`
+}
+
+// ListRuntimeFinancialEntriesResponse defines model for ListRuntimeFinancialEntriesResponse.
+type ListRuntimeFinancialEntriesResponse struct {
+	EndTime       *time.Time               `json:"end_time,omitempty"`
+	Entries       *[]RuntimeFinancialEntry `json:"entries,omitempty"`
+	NextPageToken *string                  `json:"next_page_token,omitempty"`
+	StartTime     *time.Time               `json:"start_time,omitempty"`
+}
+
 // ListSessionsResponse defines model for ListSessionsResponse.
 type ListSessionsResponse struct {
 	Sessions *[]AuthSession `json:"sessions,omitempty"`
@@ -6692,6 +6788,16 @@ type ListTaskModelFinancialsResponse struct {
 	Tasks *[]TaskModelFinancials `json:"tasks,omitempty"`
 }
 
+// ListTaskRuntimeFinancialsRequest defines model for ListTaskRuntimeFinancialsRequest.
+type ListTaskRuntimeFinancialsRequest struct {
+	TaskIds *[]string `json:"task_ids,omitempty"`
+}
+
+// ListTaskRuntimeFinancialsResponse defines model for ListTaskRuntimeFinancialsResponse.
+type ListTaskRuntimeFinancialsResponse struct {
+	Tasks *[]RuntimeFinancials `json:"tasks,omitempty"`
+}
+
 // ListTasksResponse defines model for ListTasksResponse.
 type ListTasksResponse struct {
 	NextPageToken *string `json:"next_page_token,omitempty"`
@@ -6699,9 +6805,21 @@ type ListTasksResponse struct {
 	TotalCount    *string `json:"total_count,omitempty"`
 }
 
+// ListTeamCreationPlansResponse defines model for ListTeamCreationPlansResponse.
+type ListTeamCreationPlansResponse struct {
+	Dimensions *map[string]CommercialDimension `json:"dimensions,omitempty"`
+	Plans      *[]TeamCreationPlan             `json:"plans,omitempty"`
+}
+
 // ListTeamInvitationsResponse defines model for ListTeamInvitationsResponse.
 type ListTeamInvitationsResponse struct {
 	Invitations *[]TeamInvitation `json:"invitations,omitempty"`
+}
+
+// ListTeamOrdersResponse defines model for ListTeamOrdersResponse.
+type ListTeamOrdersResponse struct {
+	NextPageToken *string      `json:"next_page_token,omitempty"`
+	Orders        *[]TeamOrder `json:"orders,omitempty"`
 }
 
 // ListTenantMembersResponse defines model for ListTenantMembersResponse.
@@ -7313,6 +7431,18 @@ type ModelCompatibilityReport struct {
 	ProviderStoredStateTested       *bool                       `json:"provider_stored_state_tested,omitempty"`
 	RecommendedResponseDeliveryMode *string                     `json:"recommended_response_delivery_mode,omitempty"`
 	Transports                      *[]ModelTransportCapability `json:"transports,omitempty"`
+}
+
+// ModelConnectionTestResult defines model for ModelConnectionTestResult.
+type ModelConnectionTestResult struct {
+	AllocationID         *string    `json:"allocation_id,omitempty"`
+	CheckedAt            *time.Time `json:"checked_at,omitempty"`
+	CredentialGeneration *string    `json:"credential_generation,omitempty"`
+	ErrorCode            *string    `json:"error_code,omitempty"`
+	LatencyMs            *string    `json:"latency_ms,omitempty"`
+	Model                *string    `json:"model,omitempty"`
+	Successful           *bool      `json:"successful,omitempty"`
+	VersionID            *string    `json:"version_id,omitempty"`
 }
 
 // ModelContextCompactionAttempt Latest durable compaction attempt, including suppressed or failed attempts.
@@ -8595,6 +8725,108 @@ type RunInputRequest struct {
 	UpdatedAt           *time.Time              `json:"updated_at,omitempty"`
 }
 
+// RuntimeBillingConfiguration defines model for RuntimeBillingConfiguration.
+type RuntimeBillingConfiguration struct {
+	// Mode external, included, free, metered. Workers permit external/included only.
+	Mode *string `json:"mode,omitempty"`
+
+	// Rates Exact integer microunits per reserved resource-hour. Explicit zero is a free
+	//  component; omission is rejected when publishing a free or metered schedule.
+	Rates *RuntimeHourlyRates `json:"rates,omitempty"`
+
+	// Rounding Frozen settlement rule; metered/free prices use ceil_interval_microunits.
+	Rounding *string `json:"rounding,omitempty"`
+}
+
+// RuntimeBillingPolicy defines model for RuntimeBillingPolicy.
+type RuntimeBillingPolicy struct {
+	AcceptanceVersion *string                      `json:"acceptance_version,omitempty"`
+	Accepted          *bool                        `json:"accepted,omitempty"`
+	AcceptedBy        *string                      `json:"accepted_by,omitempty"`
+	Configuration     *RuntimeBillingConfiguration `json:"configuration,omitempty"`
+	ContentDigest     *string                      `json:"content_digest,omitempty"`
+	CreatedAt         *time.Time                   `json:"created_at,omitempty"`
+	ID                *string                      `json:"id,omitempty"`
+	Reason            *string                      `json:"reason,omitempty"`
+	ResourceID        *string                      `json:"resource_id,omitempty"`
+	ResourceKind      *string                      `json:"resource_kind,omitempty"`
+	ResourceName      *string                      `json:"resource_name,omitempty"`
+	TenantID          *string                      `json:"tenant_id,omitempty"`
+	Version           *string                      `json:"version,omitempty"`
+}
+
+// RuntimeChargeSegment defines model for RuntimeChargeSegment.
+type RuntimeChargeSegment struct {
+	AmountMicrounits *string    `json:"amount_microunits,omitempty"`
+	CPUMillis        *string    `json:"cpu_millis,omitempty"`
+	Currency         *string    `json:"currency,omitempty"`
+	DurationMs       *string    `json:"duration_ms,omitempty"`
+	EndedAt          *time.Time `json:"ended_at,omitempty"`
+	GpuMilliunits    *string    `json:"gpu_milliunits,omitempty"`
+	ID               *string    `json:"id,omitempty"`
+	LeaseExpiresAt   *time.Time `json:"lease_expires_at,omitempty"`
+	MemoryBytes      *string    `json:"memory_bytes,omitempty"`
+
+	// Posted Closed intervals are posted once. Open intervals are capped lease estimates.
+	Posted       *bool                 `json:"posted,omitempty"`
+	Quote        *RuntimeBillingPolicy `json:"quote,omitempty"`
+	ResourceID   *string               `json:"resource_id,omitempty"`
+	ResourceKind *string               `json:"resource_kind,omitempty"`
+	ResourceName *string               `json:"resource_name,omitempty"`
+	RunID        *string               `json:"run_id,omitempty"`
+	StartedAt    *time.Time            `json:"started_at,omitempty"`
+	Status       *string               `json:"status,omitempty"`
+	TaskID       *string               `json:"task_id,omitempty"`
+}
+
+// RuntimeFinancialEntry defines model for RuntimeFinancialEntry.
+type RuntimeFinancialEntry struct {
+	AmountMicrounits *string    `json:"amount_microunits,omitempty"`
+	CreatedAt        *time.Time `json:"created_at,omitempty"`
+	Currency         *string    `json:"currency,omitempty"`
+	DurationMs       *string    `json:"duration_ms,omitempty"`
+	ID               *string    `json:"id,omitempty"`
+	ObservedAt       *time.Time `json:"observed_at,omitempty"`
+	QuoteDigest      *string    `json:"quote_digest,omitempty"`
+	RunID            *string    `json:"run_id,omitempty"`
+	SegmentID        *string    `json:"segment_id,omitempty"`
+	Status           *string    `json:"status,omitempty"`
+	TaskID           *string    `json:"task_id,omitempty"`
+}
+
+// RuntimeFinancialTotal defines model for RuntimeFinancialTotal.
+type RuntimeFinancialTotal struct {
+	ActiveSegments      *string `json:"active_segments,omitempty"`
+	Currency            *string `json:"currency,omitempty"`
+	EstimatedMicrounits *string `json:"estimated_microunits,omitempty"`
+	FreeSegments        *string `json:"free_segments,omitempty"`
+	IncludedSegments    *string `json:"included_segments,omitempty"`
+	PostedMicrounits    *string `json:"posted_microunits,omitempty"`
+	PricedSegments      *string `json:"priced_segments,omitempty"`
+	SegmentCount        *string `json:"segment_count,omitempty"`
+	UnknownSegments     *string `json:"unknown_segments,omitempty"`
+}
+
+// RuntimeFinancials defines model for RuntimeFinancials.
+type RuntimeFinancials struct {
+	GoalID   *string                  `json:"goal_id,omitempty"`
+	RunID    *string                  `json:"run_id,omitempty"`
+	Segments *[]RuntimeChargeSegment  `json:"segments,omitempty"`
+	TaskID   *string                  `json:"task_id,omitempty"`
+	TenantID *string                  `json:"tenant_id,omitempty"`
+	Totals   *[]RuntimeFinancialTotal `json:"totals,omitempty"`
+}
+
+// RuntimeHourlyRates Exact integer microunits per reserved resource-hour. Explicit zero is a free
+//
+//	component; omission is rejected when publishing a free or metered schedule.
+type RuntimeHourlyRates struct {
+	CPUMicrounitsPerVcpuHour   *string `json:"cpu_microunits_per_vcpu_hour,omitempty"`
+	Currency                   *string `json:"currency,omitempty"`
+	GpuMicrounitsPerGpuHour    *string `json:"gpu_microunits_per_gpu_hour,omitempty"`
+	MemoryMicrounitsPerGibHour *string `json:"memory_microunits_per_gib_hour,omitempty"`
+}
+
 // SearchMemoriesRequest defines model for SearchMemoriesRequest.
 type SearchMemoriesRequest struct {
 	AgentID *string `json:"agent_id,omitempty"`
@@ -9159,6 +9391,27 @@ type Team struct {
 // TeamRole defines model for Team.Role.
 type TeamRole string
 
+// TeamCreationPlan An active user can inspect this projection before creating their first team.
+//
+//	Audit reasons, platform actors and hidden listings are never included.
+type TeamCreationPlan struct {
+	ActivationMode *string                     `json:"activation_mode,omitempty"`
+	DisplayOrder   *int32                      `json:"display_order,omitempty"`
+	Eligible       *bool                       `json:"eligible,omitempty"`
+	IsDefault      *bool                       `json:"is_default,omitempty"`
+	Limits         *map[string]CommercialLimit `json:"limits,omitempty"`
+	ListingVersion *string                     `json:"listing_version,omitempty"`
+	Orderable      *bool                       `json:"orderable,omitempty"`
+	Ownership      *[]TeamOwnershipAllowance   `json:"ownership,omitempty"`
+	PlanID         *string                     `json:"plan_id,omitempty"`
+	PlanKey        *string                     `json:"plan_key,omitempty"`
+	PlanName       *string                     `json:"plan_name,omitempty"`
+	PlanVersion    *string                     `json:"plan_version,omitempty"`
+
+	// UnavailableReason ordering_disabled or owner_limit_reached; empty when eligible.
+	UnavailableReason *string `json:"unavailable_reason,omitempty"`
+}
+
 // TeamInvitation defines model for TeamInvitation.
 type TeamInvitation struct {
 	AcceptedAt *time.Time          `json:"accepted_at,omitempty"`
@@ -9184,16 +9437,60 @@ type TeamInvitationDelivery struct {
 // TeamOperationResponse defines model for TeamOperationResponse.
 type TeamOperationResponse = map[string]interface{}
 
+// TeamOrder Pending requests grant no tenant access. Fulfilled requests include tenant_id.
+type TeamOrder struct {
+	ActivationMode *string    `json:"activation_mode,omitempty"`
+	ApplicantName  *string    `json:"applicant_name,omitempty"`
+	CreatedAt      *time.Time `json:"created_at,omitempty"`
+	DecisionReason *string    `json:"decision_reason,omitempty"`
+	ID             *string    `json:"id,omitempty"`
+	IdentityID     *string    `json:"identity_id,omitempty"`
+	ListingVersion *string    `json:"listing_version,omitempty"`
+	PlanID         *string    `json:"plan_id,omitempty"`
+	PlanKey        *string    `json:"plan_key,omitempty"`
+	PlanName       *string    `json:"plan_name,omitempty"`
+	PlanVersion    *string    `json:"plan_version,omitempty"`
+
+	// Profile Immutable requested profile; identifiers are allocated only at fulfillment.
+	Profile *TeamOrderProfile `json:"profile,omitempty"`
+
+	// Status pending, fulfilled, rejected or cancelled.
+	Status    *string    `json:"status,omitempty"`
+	TenantID  *string    `json:"tenant_id,omitempty"`
+	UpdatedAt *time.Time `json:"updated_at,omitempty"`
+	Version   *string    `json:"version,omitempty"`
+}
+
+// TeamOrderProfile Immutable requested profile; identifiers are allocated only at fulfillment.
+type TeamOrderProfile struct {
+	Description *string `json:"description,omitempty"`
+	Locale      *string `json:"locale,omitempty"`
+	Name        *string `json:"name,omitempty"`
+	Slug        *string `json:"slug,omitempty"`
+}
+
+// TeamOwnershipAllowance defines model for TeamOwnershipAllowance.
+type TeamOwnershipAllowance struct {
+	// Limit Explicit platform limit. limited + zero denies admission; unlimited has no numeric ceiling.
+	Limit     *CommercialLimit `json:"limit,omitempty"`
+	Owned     *string          `json:"owned,omitempty"`
+	PolicyKey *string          `json:"policy_key,omitempty"`
+}
+
 // TenantAccess defines model for TenantAccess.
 type TenantAccess struct {
 	ID *string `json:"id,omitempty"`
 
 	// Locale Empty inherits the browser locale, then English.
-	Locale       *string           `json:"locale,omitempty"`
-	MembershipID *string           `json:"membership_id,omitempty"`
-	Name         *string           `json:"name,omitempty"`
-	Permissions  *[]string         `json:"permissions,omitempty"`
-	Role         *TenantAccessRole `json:"role,omitempty"`
+	Locale       *string   `json:"locale,omitempty"`
+	MembershipID *string   `json:"membership_id,omitempty"`
+	Name         *string   `json:"name,omitempty"`
+	Permissions  *[]string `json:"permissions,omitempty"`
+
+	// Plan Current effective subscription summary, visible to active team members.
+	//  Omitted by older servers. Detailed limits and usage require usage:read.
+	Plan *TenantPlanSummary `json:"plan,omitempty"`
+	Role *TenantAccessRole  `json:"role,omitempty"`
 
 	// Slug Globally unique short identifier; name is a non-unique display name. API resource references continue to use id (UUID).
 	Slug *string `json:"slug,omitempty"`
@@ -9232,6 +9529,24 @@ type TenantMembershipSource string
 
 // TenantMembershipStatus defines model for TenantMembership.Status.
 type TenantMembershipStatus string
+
+// TenantPlanSummary Read-only team navigation metadata. This does not grant billing authority.
+type TenantPlanSummary struct {
+	ExpiresAt   *time.Time `json:"expires_at,omitempty"`
+	PlanID      *string    `json:"plan_id,omitempty"`
+	PlanKey     *string    `json:"plan_key,omitempty"`
+	PlanName    *string    `json:"plan_name,omitempty"`
+	PlanVersion *string    `json:"plan_version,omitempty"`
+
+	// State active, expired, or unassigned. Future-effective subscriptions are excluded.
+	State *string `json:"state,omitempty"`
+}
+
+// TestModelAllocationRequest defines model for TestModelAllocationRequest.
+type TestModelAllocationRequest struct {
+	ExpectedStateVersion *string `json:"expected_state_version,omitempty"`
+	ID                   *string `json:"id,omitempty"`
+}
 
 // TestWebhookSubscriptionRequest defines model for TestWebhookSubscriptionRequest.
 type TestWebhookSubscriptionRequest struct {
@@ -10076,6 +10391,13 @@ type A2AAdminServiceListRemoteA2AAgentsParams struct {
 	Skill           *string `form:"skill,omitempty" json:"skill,omitempty"`
 }
 
+// IdentityServiceListTeamOrdersParams defines parameters for IdentityServiceListTeamOrders.
+type IdentityServiceListTeamOrdersParams struct {
+	Status    *string `form:"status,omitempty" json:"status,omitempty"`
+	PageSize  *int32  `form:"page_size,omitempty" json:"page_size,omitempty"`
+	PageToken *string `form:"page_token,omitempty" json:"page_token,omitempty"`
+}
+
 // ApplicationServiceListAgentDeploymentsParams defines parameters for ApplicationServiceListAgentDeployments.
 type ApplicationServiceListAgentDeploymentsParams struct {
 	WorkspaceID     *string `form:"workspace_id,omitempty" json:"workspace_id,omitempty"`
@@ -10611,6 +10933,32 @@ type UsageServiceListUsageQuotaAlertsParams struct {
 	PageToken *string `form:"page_token,omitempty" json:"page_token,omitempty"`
 }
 
+// UsageServiceListRuntimeBillingPoliciesParams defines parameters for UsageServiceListRuntimeBillingPolicies.
+type UsageServiceListRuntimeBillingPoliciesParams struct {
+	PageSize  *int32  `form:"page_size,omitempty" json:"page_size,omitempty"`
+	PageToken *string `form:"page_token,omitempty" json:"page_token,omitempty"`
+}
+
+// UsageServiceListRuntimeFinancialEntriesParams defines parameters for UsageServiceListRuntimeFinancialEntries.
+type UsageServiceListRuntimeFinancialEntriesParams struct {
+	FilterStartTime *time.Time `form:"filter.start_time,omitempty" json:"filter.start_time,omitempty"`
+	FilterEndTime   *time.Time `form:"filter.end_time,omitempty" json:"filter.end_time,omitempty"`
+	FilterRunID     *string    `form:"filter.run_id,omitempty" json:"filter.run_id,omitempty"`
+	FilterTaskID    *string    `form:"filter.task_id,omitempty" json:"filter.task_id,omitempty"`
+	FilterCurrency  *string    `form:"filter.currency,omitempty" json:"filter.currency,omitempty"`
+	PageSize        *int32     `form:"page_size,omitempty" json:"page_size,omitempty"`
+	PageToken       *string    `form:"page_token,omitempty" json:"page_token,omitempty"`
+}
+
+// UsageServiceGetRuntimeFinancialSummaryParams defines parameters for UsageServiceGetRuntimeFinancialSummary.
+type UsageServiceGetRuntimeFinancialSummaryParams struct {
+	FilterStartTime *time.Time `form:"filter.start_time,omitempty" json:"filter.start_time,omitempty"`
+	FilterEndTime   *time.Time `form:"filter.end_time,omitempty" json:"filter.end_time,omitempty"`
+	FilterRunID     *string    `form:"filter.run_id,omitempty" json:"filter.run_id,omitempty"`
+	FilterTaskID    *string    `form:"filter.task_id,omitempty" json:"filter.task_id,omitempty"`
+	FilterCurrency  *string    `form:"filter.currency,omitempty" json:"filter.currency,omitempty"`
+}
+
 // UsageServiceGetUsageSummaryParams defines parameters for UsageServiceGetUsageSummary.
 type UsageServiceGetUsageSummaryParams struct {
 	FilterRunID                     *string    `form:"filter.run_id,omitempty" json:"filter.run_id,omitempty"`
@@ -10747,6 +11095,12 @@ type AuthServiceUpdateAccountJSONRequestBody = UpdateAccountRequest
 
 // IdentityServiceAcceptTeamInvitationJSONRequestBody defines body for IdentityServiceAcceptTeamInvitation for application/json ContentType.
 type IdentityServiceAcceptTeamInvitationJSONRequestBody = AcceptTeamInvitationRequest
+
+// IdentityServiceCreateTeamOrderJSONRequestBody defines body for IdentityServiceCreateTeamOrder for application/json ContentType.
+type IdentityServiceCreateTeamOrderJSONRequestBody = CreateTeamOrderRequest
+
+// IdentityServiceCancelTeamOrderJSONRequestBody defines body for IdentityServiceCancelTeamOrder for application/json ContentType.
+type IdentityServiceCancelTeamOrderJSONRequestBody = CancelTeamOrderRequest
 
 // AuthServiceChangePasswordJSONRequestBody defines body for AuthServiceChangePassword for application/json ContentType.
 type AuthServiceChangePasswordJSONRequestBody = ChangePasswordRequest
@@ -11021,6 +11375,9 @@ type MemoryServiceSetMemoryRuntimePolicyJSONRequestBody = SetMemoryRuntimePolicy
 // ModelAllocationServiceMutateModelAllocationJSONRequestBody defines body for ModelAllocationServiceMutateModelAllocation for application/json ContentType.
 type ModelAllocationServiceMutateModelAllocationJSONRequestBody = MutateModelAllocationRequest
 
+// ModelAllocationServiceTestModelAllocationJSONRequestBody defines body for ModelAllocationServiceTestModelAllocation for application/json ContentType.
+type ModelAllocationServiceTestModelAllocationJSONRequestBody = TestModelAllocationRequest
+
 // ModelAllocationServicePublishModelAllocationJSONRequestBody defines body for ModelAllocationServicePublishModelAllocation for application/json ContentType.
 type ModelAllocationServicePublishModelAllocationJSONRequestBody = PublishModelAllocationRequest
 
@@ -11180,8 +11537,14 @@ type UsageServiceRetryInvoiceExportDeliveryJSONRequestBody = RetryInvoiceExportD
 // UsageServiceUpdateUsageQuotaJSONRequestBody defines body for UsageServiceUpdateUsageQuota for application/json ContentType.
 type UsageServiceUpdateUsageQuotaJSONRequestBody = UpdateUsageQuotaRequest
 
+// UsageServiceAcceptRuntimeBillingPolicyJSONRequestBody defines body for UsageServiceAcceptRuntimeBillingPolicy for application/json ContentType.
+type UsageServiceAcceptRuntimeBillingPolicyJSONRequestBody = AcceptRuntimeBillingPolicyRequest
+
 // UsageServiceListTaskModelFinancialsJSONRequestBody defines body for UsageServiceListTaskModelFinancials for application/json ContentType.
 type UsageServiceListTaskModelFinancialsJSONRequestBody = ListTaskModelFinancialsRequest
+
+// UsageServiceListTaskRuntimeFinancialsJSONRequestBody defines body for UsageServiceListTaskRuntimeFinancials for application/json ContentType.
+type UsageServiceListTaskRuntimeFinancialsJSONRequestBody = ListTaskRuntimeFinancialsRequest
 
 // WebhookServiceRetryWebhookDeliveryJSONRequestBody defines body for WebhookServiceRetryWebhookDelivery for application/json ContentType.
 type WebhookServiceRetryWebhookDeliveryJSONRequestBody = RetryWebhookDeliveryRequest
@@ -11420,6 +11783,28 @@ type ClientInterface interface {
 	// IdentityServiceAcceptTeamInvitation performs a POST /api/v1/account/team-invitations:accept (the `IdentityServiceAcceptTeamInvitation` operationId) request.
 	// Takes a body of the `application/json` content type.
 	IdentityServiceAcceptTeamInvitation(ctx context.Context, body IdentityServiceAcceptTeamInvitationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// IdentityServiceListTeamOrders performs a GET /api/v1/account/team-orders (the `IdentityServiceListTeamOrders` operationId) request.
+	IdentityServiceListTeamOrders(ctx context.Context, params *IdentityServiceListTeamOrdersParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// IdentityServiceCreateTeamOrderWithBody performs a POST /api/v1/account/team-orders (the `IdentityServiceCreateTeamOrder` operationId) request,
+	// with any type of body and a specified content type.
+	IdentityServiceCreateTeamOrderWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// IdentityServiceCreateTeamOrder performs a POST /api/v1/account/team-orders (the `IdentityServiceCreateTeamOrder` operationId) request.
+	// Takes a body of the `application/json` content type.
+	IdentityServiceCreateTeamOrder(ctx context.Context, body IdentityServiceCreateTeamOrderJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// IdentityServiceCancelTeamOrderWithBody performs a POST /api/v1/account/team-orders/{id}:cancel (the `IdentityServiceCancelTeamOrder` operationId) request,
+	// with any type of body and a specified content type.
+	IdentityServiceCancelTeamOrderWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// IdentityServiceCancelTeamOrder performs a POST /api/v1/account/team-orders/{id}:cancel (the `IdentityServiceCancelTeamOrder` operationId) request.
+	// Takes a body of the `application/json` content type.
+	IdentityServiceCancelTeamOrder(ctx context.Context, id string, body IdentityServiceCancelTeamOrderJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// IdentityServiceListTeamCreationPlans performs a GET /api/v1/account/team-plans (the `IdentityServiceListTeamCreationPlans` operationId) request.
+	IdentityServiceListTeamCreationPlans(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// AuthServiceChangePasswordWithBody performs a POST /api/v1/account:change-password (the `AuthServiceChangePassword` operationId) request,
 	// with any type of body and a specified content type.
@@ -12417,6 +12802,20 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	ModelAllocationServiceMutateModelAllocation(ctx context.Context, id string, body ModelAllocationServiceMutateModelAllocationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ModelAllocationServiceTestModelAllocationWithBody performs a POST /api/v1/model-allocations/{id}:test (the `ModelAllocationServiceTestModelAllocation` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// One explicit, bounded inference request using the saved tenant credential.
+	//  Tests API connectivity, not Worker/Host readiness or engine compatibility.
+	ModelAllocationServiceTestModelAllocationWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ModelAllocationServiceTestModelAllocation performs a POST /api/v1/model-allocations/{id}:test (the `ModelAllocationServiceTestModelAllocation` operationId) request.
+	// Takes a body of the `application/json` content type.
+	//
+	// One explicit, bounded inference request using the saved tenant credential.
+	//  Tests API connectivity, not Worker/Host readiness or engine compatibility.
+	ModelAllocationServiceTestModelAllocation(ctx context.Context, id string, body ModelAllocationServiceTestModelAllocationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ModelAllocationServicePublishModelAllocationWithBody performs a POST /api/v1/model-allocations:publish (the `ModelAllocationServicePublishModelAllocation` operationId) request,
 	// with any type of body and a specified content type.
 	ModelAllocationServicePublishModelAllocationWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -12928,6 +13327,9 @@ type ClientInterface interface {
 	// UsageServiceGetGoalModelFinancials performs a GET /api/v1/usage/goals/{id}/model-financials (the `UsageServiceGetGoalModelFinancials` operationId) request.
 	UsageServiceGetGoalModelFinancials(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// UsageServiceGetGoalRuntimeFinancials performs a GET /api/v1/usage/goals/{id}/runtime-financials (the `UsageServiceGetGoalRuntimeFinancials` operationId) request.
+	UsageServiceGetGoalRuntimeFinancials(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// UsageServiceListInvoiceExports performs a GET /api/v1/usage/invoice-exports (the `UsageServiceListInvoiceExports` operationId) request.
 	UsageServiceListInvoiceExports(ctx context.Context, params *UsageServiceListInvoiceExportsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -12993,6 +13395,23 @@ type ClientInterface interface {
 	// UsageServiceGetUsageQuotaStatus performs a GET /api/v1/usage/quota/status (the `UsageServiceGetUsageQuotaStatus` operationId) request.
 	UsageServiceGetUsageQuotaStatus(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// UsageServiceListRuntimeBillingPolicies performs a GET /api/v1/usage/runtime-billing/policies (the `UsageServiceListRuntimeBillingPolicies` operationId) request.
+	UsageServiceListRuntimeBillingPolicies(ctx context.Context, params *UsageServiceListRuntimeBillingPoliciesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UsageServiceAcceptRuntimeBillingPolicyWithBody performs a POST /api/v1/usage/runtime-billing/policies/{id}:acceptance (the `UsageServiceAcceptRuntimeBillingPolicy` operationId) request,
+	// with any type of body and a specified content type.
+	UsageServiceAcceptRuntimeBillingPolicyWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UsageServiceAcceptRuntimeBillingPolicy performs a POST /api/v1/usage/runtime-billing/policies/{id}:acceptance (the `UsageServiceAcceptRuntimeBillingPolicy` operationId) request.
+	// Takes a body of the `application/json` content type.
+	UsageServiceAcceptRuntimeBillingPolicy(ctx context.Context, id string, body UsageServiceAcceptRuntimeBillingPolicyJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UsageServiceListRuntimeFinancialEntries performs a GET /api/v1/usage/runtime-financials/entries (the `UsageServiceListRuntimeFinancialEntries` operationId) request.
+	UsageServiceListRuntimeFinancialEntries(ctx context.Context, params *UsageServiceListRuntimeFinancialEntriesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UsageServiceGetRuntimeFinancialSummary performs a GET /api/v1/usage/runtime-financials/summary (the `UsageServiceGetRuntimeFinancialSummary` operationId) request.
+	UsageServiceGetRuntimeFinancialSummary(ctx context.Context, params *UsageServiceGetRuntimeFinancialSummaryParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// UsageServiceGetUsageSummary performs a GET /api/v1/usage/summary (the `UsageServiceGetUsageSummary` operationId) request.
 	UsageServiceGetUsageSummary(ctx context.Context, params *UsageServiceGetUsageSummaryParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -13003,6 +13422,17 @@ type ClientInterface interface {
 	// UsageServiceListTaskModelFinancials performs a POST /api/v1/usage/task-model-financials:query (the `UsageServiceListTaskModelFinancials` operationId) request.
 	// Takes a body of the `application/json` content type.
 	UsageServiceListTaskModelFinancials(ctx context.Context, body UsageServiceListTaskModelFinancialsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UsageServiceListTaskRuntimeFinancialsWithBody performs a POST /api/v1/usage/task-runtime-financials:query (the `UsageServiceListTaskRuntimeFinancials` operationId) request,
+	// with any type of body and a specified content type.
+	UsageServiceListTaskRuntimeFinancialsWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UsageServiceListTaskRuntimeFinancials performs a POST /api/v1/usage/task-runtime-financials:query (the `UsageServiceListTaskRuntimeFinancials` operationId) request.
+	// Takes a body of the `application/json` content type.
+	UsageServiceListTaskRuntimeFinancials(ctx context.Context, body UsageServiceListTaskRuntimeFinancialsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UsageServiceGetTaskRuntimeFinancials performs a GET /api/v1/usage/tasks/{id}/runtime-financials (the `UsageServiceGetTaskRuntimeFinancials` operationId) request.
+	UsageServiceGetTaskRuntimeFinancials(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// WebhookServiceListWebhookDeliveries performs a GET /api/v1/webhook-deliveries (the `WebhookServiceListWebhookDeliveries` operationId) request.
 	WebhookServiceListWebhookDeliveries(ctx context.Context, params *WebhookServiceListWebhookDeliveriesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -13583,6 +14013,88 @@ func (c *Client) IdentityServiceAcceptTeamInvitationWithBody(ctx context.Context
 // Takes a body of the `application/json` content type.
 func (c *Client) IdentityServiceAcceptTeamInvitation(ctx context.Context, body IdentityServiceAcceptTeamInvitationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewIdentityServiceAcceptTeamInvitationRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// IdentityServiceListTeamOrders performs a GET /api/v1/account/team-orders (the `IdentityServiceListTeamOrders` operationId) request.
+func (c *Client) IdentityServiceListTeamOrders(ctx context.Context, params *IdentityServiceListTeamOrdersParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewIdentityServiceListTeamOrdersRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// IdentityServiceCreateTeamOrderWithBody performs a POST /api/v1/account/team-orders (the `IdentityServiceCreateTeamOrder` operationId) request,
+// with any type of body and a specified content type.
+func (c *Client) IdentityServiceCreateTeamOrderWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewIdentityServiceCreateTeamOrderRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// IdentityServiceCreateTeamOrder performs a POST /api/v1/account/team-orders (the `IdentityServiceCreateTeamOrder` operationId) request.
+// Takes a body of the `application/json` content type.
+func (c *Client) IdentityServiceCreateTeamOrder(ctx context.Context, body IdentityServiceCreateTeamOrderJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewIdentityServiceCreateTeamOrderRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// IdentityServiceCancelTeamOrderWithBody performs a POST /api/v1/account/team-orders/{id}:cancel (the `IdentityServiceCancelTeamOrder` operationId) request,
+// with any type of body and a specified content type.
+func (c *Client) IdentityServiceCancelTeamOrderWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewIdentityServiceCancelTeamOrderRequestWithBody(c.Server, id, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// IdentityServiceCancelTeamOrder performs a POST /api/v1/account/team-orders/{id}:cancel (the `IdentityServiceCancelTeamOrder` operationId) request.
+// Takes a body of the `application/json` content type.
+func (c *Client) IdentityServiceCancelTeamOrder(ctx context.Context, id string, body IdentityServiceCancelTeamOrderJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewIdentityServiceCancelTeamOrderRequest(c.Server, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// IdentityServiceListTeamCreationPlans performs a GET /api/v1/account/team-plans (the `IdentityServiceListTeamCreationPlans` operationId) request.
+func (c *Client) IdentityServiceListTeamCreationPlans(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewIdentityServiceListTeamCreationPlansRequest(c.Server)
 	if err != nil {
 		return nil, err
 	}
@@ -17253,6 +17765,42 @@ func (c *Client) ModelAllocationServiceMutateModelAllocation(ctx context.Context
 	return c.Client.Do(req)
 }
 
+// ModelAllocationServiceTestModelAllocationWithBody performs a POST /api/v1/model-allocations/{id}:test (the `ModelAllocationServiceTestModelAllocation` operationId) request,
+// with any type of body and a specified content type.
+//
+// One explicit, bounded inference request using the saved tenant credential.
+//
+//	Tests API connectivity, not Worker/Host readiness or engine compatibility.
+func (c *Client) ModelAllocationServiceTestModelAllocationWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewModelAllocationServiceTestModelAllocationRequestWithBody(c.Server, id, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ModelAllocationServiceTestModelAllocation performs a POST /api/v1/model-allocations/{id}:test (the `ModelAllocationServiceTestModelAllocation` operationId) request.
+// Takes a body of the `application/json` content type.
+//
+// One explicit, bounded inference request using the saved tenant credential.
+//
+//	Tests API connectivity, not Worker/Host readiness or engine compatibility.
+func (c *Client) ModelAllocationServiceTestModelAllocation(ctx context.Context, id string, body ModelAllocationServiceTestModelAllocationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewModelAllocationServiceTestModelAllocationRequest(c.Server, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ModelAllocationServicePublishModelAllocationWithBody performs a POST /api/v1/model-allocations:publish (the `ModelAllocationServicePublishModelAllocation` operationId) request,
 // with any type of body and a specified content type.
 func (c *Client) ModelAllocationServicePublishModelAllocationWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -19098,6 +19646,19 @@ func (c *Client) UsageServiceGetGoalModelFinancials(ctx context.Context, id stri
 	return c.Client.Do(req)
 }
 
+// UsageServiceGetGoalRuntimeFinancials performs a GET /api/v1/usage/goals/{id}/runtime-financials (the `UsageServiceGetGoalRuntimeFinancials` operationId) request.
+func (c *Client) UsageServiceGetGoalRuntimeFinancials(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUsageServiceGetGoalRuntimeFinancialsRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // UsageServiceListInvoiceExports performs a GET /api/v1/usage/invoice-exports (the `UsageServiceListInvoiceExports` operationId) request.
 func (c *Client) UsageServiceListInvoiceExports(ctx context.Context, params *UsageServiceListInvoiceExportsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUsageServiceListInvoiceExportsRequest(c.Server, params)
@@ -19353,6 +19914,73 @@ func (c *Client) UsageServiceGetUsageQuotaStatus(ctx context.Context, reqEditors
 	return c.Client.Do(req)
 }
 
+// UsageServiceListRuntimeBillingPolicies performs a GET /api/v1/usage/runtime-billing/policies (the `UsageServiceListRuntimeBillingPolicies` operationId) request.
+func (c *Client) UsageServiceListRuntimeBillingPolicies(ctx context.Context, params *UsageServiceListRuntimeBillingPoliciesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUsageServiceListRuntimeBillingPoliciesRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UsageServiceAcceptRuntimeBillingPolicyWithBody performs a POST /api/v1/usage/runtime-billing/policies/{id}:acceptance (the `UsageServiceAcceptRuntimeBillingPolicy` operationId) request,
+// with any type of body and a specified content type.
+func (c *Client) UsageServiceAcceptRuntimeBillingPolicyWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUsageServiceAcceptRuntimeBillingPolicyRequestWithBody(c.Server, id, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UsageServiceAcceptRuntimeBillingPolicy performs a POST /api/v1/usage/runtime-billing/policies/{id}:acceptance (the `UsageServiceAcceptRuntimeBillingPolicy` operationId) request.
+// Takes a body of the `application/json` content type.
+func (c *Client) UsageServiceAcceptRuntimeBillingPolicy(ctx context.Context, id string, body UsageServiceAcceptRuntimeBillingPolicyJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUsageServiceAcceptRuntimeBillingPolicyRequest(c.Server, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UsageServiceListRuntimeFinancialEntries performs a GET /api/v1/usage/runtime-financials/entries (the `UsageServiceListRuntimeFinancialEntries` operationId) request.
+func (c *Client) UsageServiceListRuntimeFinancialEntries(ctx context.Context, params *UsageServiceListRuntimeFinancialEntriesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUsageServiceListRuntimeFinancialEntriesRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UsageServiceGetRuntimeFinancialSummary performs a GET /api/v1/usage/runtime-financials/summary (the `UsageServiceGetRuntimeFinancialSummary` operationId) request.
+func (c *Client) UsageServiceGetRuntimeFinancialSummary(ctx context.Context, params *UsageServiceGetRuntimeFinancialSummaryParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUsageServiceGetRuntimeFinancialSummaryRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // UsageServiceGetUsageSummary performs a GET /api/v1/usage/summary (the `UsageServiceGetUsageSummary` operationId) request.
 func (c *Client) UsageServiceGetUsageSummary(ctx context.Context, params *UsageServiceGetUsageSummaryParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUsageServiceGetUsageSummaryRequest(c.Server, params)
@@ -19384,6 +20012,47 @@ func (c *Client) UsageServiceListTaskModelFinancialsWithBody(ctx context.Context
 // Takes a body of the `application/json` content type.
 func (c *Client) UsageServiceListTaskModelFinancials(ctx context.Context, body UsageServiceListTaskModelFinancialsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUsageServiceListTaskModelFinancialsRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UsageServiceListTaskRuntimeFinancialsWithBody performs a POST /api/v1/usage/task-runtime-financials:query (the `UsageServiceListTaskRuntimeFinancials` operationId) request,
+// with any type of body and a specified content type.
+func (c *Client) UsageServiceListTaskRuntimeFinancialsWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUsageServiceListTaskRuntimeFinancialsRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UsageServiceListTaskRuntimeFinancials performs a POST /api/v1/usage/task-runtime-financials:query (the `UsageServiceListTaskRuntimeFinancials` operationId) request.
+// Takes a body of the `application/json` content type.
+func (c *Client) UsageServiceListTaskRuntimeFinancials(ctx context.Context, body UsageServiceListTaskRuntimeFinancialsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUsageServiceListTaskRuntimeFinancialsRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UsageServiceGetTaskRuntimeFinancials performs a GET /api/v1/usage/tasks/{id}/runtime-financials (the `UsageServiceGetTaskRuntimeFinancials` operationId) request.
+func (c *Client) UsageServiceGetTaskRuntimeFinancials(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUsageServiceGetTaskRuntimeFinancialsRequest(c.Server, id)
 	if err != nil {
 		return nil, err
 	}
@@ -20984,6 +21653,198 @@ func NewIdentityServiceAcceptTeamInvitationRequestWithBody(server string, conten
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewIdentityServiceListTeamOrdersRequest constructs an http.Request for the IdentityServiceListTeamOrders method
+func NewIdentityServiceListTeamOrdersRequest(server string, params *IdentityServiceListTeamOrdersParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/account/team-orders")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Status != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "status", *params.Status, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PageToken != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_token", *params.PageToken, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewIdentityServiceCreateTeamOrderRequest calls the generic IdentityServiceCreateTeamOrder builder with application/json body
+func NewIdentityServiceCreateTeamOrderRequest(server string, body IdentityServiceCreateTeamOrderJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewIdentityServiceCreateTeamOrderRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewIdentityServiceCreateTeamOrderRequestWithBody constructs an http.Request for the IdentityServiceCreateTeamOrder method, with any body, and a specified content type
+func NewIdentityServiceCreateTeamOrderRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/account/team-orders")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewIdentityServiceCancelTeamOrderRequest calls the generic IdentityServiceCancelTeamOrder builder with application/json body
+func NewIdentityServiceCancelTeamOrderRequest(server string, id string, body IdentityServiceCancelTeamOrderJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewIdentityServiceCancelTeamOrderRequestWithBody(server, id, "application/json", bodyReader)
+}
+
+// NewIdentityServiceCancelTeamOrderRequestWithBody constructs an http.Request for the IdentityServiceCancelTeamOrder method, with any body, and a specified content type
+func NewIdentityServiceCancelTeamOrderRequestWithBody(server string, id string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/account/team-orders/%s:cancel", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewIdentityServiceListTeamCreationPlansRequest constructs an http.Request for the IdentityServiceListTeamCreationPlans method
+func NewIdentityServiceListTeamCreationPlansRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/account/team-plans")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	return req, nil
 }
@@ -30141,6 +31002,53 @@ func NewModelAllocationServiceMutateModelAllocationRequestWithBody(server string
 	return req, nil
 }
 
+// NewModelAllocationServiceTestModelAllocationRequest calls the generic ModelAllocationServiceTestModelAllocation builder with application/json body
+func NewModelAllocationServiceTestModelAllocationRequest(server string, id string, body ModelAllocationServiceTestModelAllocationJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewModelAllocationServiceTestModelAllocationRequestWithBody(server, id, "application/json", bodyReader)
+}
+
+// NewModelAllocationServiceTestModelAllocationRequestWithBody constructs an http.Request for the ModelAllocationServiceTestModelAllocation method, with any body, and a specified content type
+func NewModelAllocationServiceTestModelAllocationRequestWithBody(server string, id string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/model-allocations/%s:test", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewModelAllocationServicePublishModelAllocationRequest calls the generic ModelAllocationServicePublishModelAllocation builder with application/json body
 func NewModelAllocationServicePublishModelAllocationRequest(server string, body ModelAllocationServicePublishModelAllocationJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -34100,6 +35008,40 @@ func NewUsageServiceGetGoalModelFinancialsRequest(server string, id string) (*ht
 	return req, nil
 }
 
+// NewUsageServiceGetGoalRuntimeFinancialsRequest constructs an http.Request for the UsageServiceGetGoalRuntimeFinancials method
+func NewUsageServiceGetGoalRuntimeFinancialsRequest(server string, id string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/usage/goals/%s/runtime-financials", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewUsageServiceListInvoiceExportsRequest constructs an http.Request for the UsageServiceListInvoiceExports method
 func NewUsageServiceListInvoiceExportsRequest(server string, params *UsageServiceListInvoiceExportsParams) (*http.Request, error) {
 	var err error
@@ -35124,6 +36066,347 @@ func NewUsageServiceGetUsageQuotaStatusRequest(server string) (*http.Request, er
 	return req, nil
 }
 
+// NewUsageServiceListRuntimeBillingPoliciesRequest constructs an http.Request for the UsageServiceListRuntimeBillingPolicies method
+func NewUsageServiceListRuntimeBillingPoliciesRequest(server string, params *UsageServiceListRuntimeBillingPoliciesParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/usage/runtime-billing/policies")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PageToken != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_token", *params.PageToken, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewUsageServiceAcceptRuntimeBillingPolicyRequest calls the generic UsageServiceAcceptRuntimeBillingPolicy builder with application/json body
+func NewUsageServiceAcceptRuntimeBillingPolicyRequest(server string, id string, body UsageServiceAcceptRuntimeBillingPolicyJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUsageServiceAcceptRuntimeBillingPolicyRequestWithBody(server, id, "application/json", bodyReader)
+}
+
+// NewUsageServiceAcceptRuntimeBillingPolicyRequestWithBody constructs an http.Request for the UsageServiceAcceptRuntimeBillingPolicy method, with any body, and a specified content type
+func NewUsageServiceAcceptRuntimeBillingPolicyRequestWithBody(server string, id string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/usage/runtime-billing/policies/%s:acceptance", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewUsageServiceListRuntimeFinancialEntriesRequest constructs an http.Request for the UsageServiceListRuntimeFinancialEntries method
+func NewUsageServiceListRuntimeFinancialEntriesRequest(server string, params *UsageServiceListRuntimeFinancialEntriesParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/usage/runtime-financials/entries")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.FilterStartTime != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filter.start_time", *params.FilterStartTime, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FilterEndTime != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filter.end_time", *params.FilterEndTime, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FilterRunID != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filter.run_id", *params.FilterRunID, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FilterTaskID != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filter.task_id", *params.FilterTaskID, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FilterCurrency != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filter.currency", *params.FilterCurrency, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PageToken != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_token", *params.PageToken, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewUsageServiceGetRuntimeFinancialSummaryRequest constructs an http.Request for the UsageServiceGetRuntimeFinancialSummary method
+func NewUsageServiceGetRuntimeFinancialSummaryRequest(server string, params *UsageServiceGetRuntimeFinancialSummaryParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/usage/runtime-financials/summary")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.FilterStartTime != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filter.start_time", *params.FilterStartTime, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FilterEndTime != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filter.end_time", *params.FilterEndTime, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FilterRunID != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filter.run_id", *params.FilterRunID, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FilterTaskID != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filter.task_id", *params.FilterTaskID, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FilterCurrency != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filter.currency", *params.FilterCurrency, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewUsageServiceGetUsageSummaryRequest constructs an http.Request for the UsageServiceGetUsageSummary method
 func NewUsageServiceGetUsageSummaryRequest(server string, params *UsageServiceGetUsageSummaryParams) (*http.Request, error) {
 	var err error
@@ -35334,6 +36617,80 @@ func NewUsageServiceListTaskModelFinancialsRequestWithBody(server string, conten
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewUsageServiceListTaskRuntimeFinancialsRequest calls the generic UsageServiceListTaskRuntimeFinancials builder with application/json body
+func NewUsageServiceListTaskRuntimeFinancialsRequest(server string, body UsageServiceListTaskRuntimeFinancialsJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUsageServiceListTaskRuntimeFinancialsRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewUsageServiceListTaskRuntimeFinancialsRequestWithBody constructs an http.Request for the UsageServiceListTaskRuntimeFinancials method, with any body, and a specified content type
+func NewUsageServiceListTaskRuntimeFinancialsRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/usage/task-runtime-financials:query")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewUsageServiceGetTaskRuntimeFinancialsRequest constructs an http.Request for the UsageServiceGetTaskRuntimeFinancials method
+func NewUsageServiceGetTaskRuntimeFinancialsRequest(server string, id string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/usage/tasks/%s/runtime-financials", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	return req, nil
 }
@@ -37667,6 +39024,36 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	IdentityServiceAcceptTeamInvitationWithResponse(ctx context.Context, body IdentityServiceAcceptTeamInvitationJSONRequestBody, reqEditors ...RequestEditorFn) (*IdentityServiceAcceptTeamInvitationResponse, error)
 
+	// IdentityServiceListTeamOrdersWithResponse performs a GET /api/v1/account/team-orders (the `IdentityServiceListTeamOrders` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	IdentityServiceListTeamOrdersWithResponse(ctx context.Context, params *IdentityServiceListTeamOrdersParams, reqEditors ...RequestEditorFn) (*IdentityServiceListTeamOrdersResponse, error)
+
+	// IdentityServiceCreateTeamOrderWithBodyWithResponse performs a POST /api/v1/account/team-orders (the `IdentityServiceCreateTeamOrder` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	IdentityServiceCreateTeamOrderWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*IdentityServiceCreateTeamOrderResponse, error)
+
+	// IdentityServiceCreateTeamOrderWithResponse performs a POST /api/v1/account/team-orders (the `IdentityServiceCreateTeamOrder` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	IdentityServiceCreateTeamOrderWithResponse(ctx context.Context, body IdentityServiceCreateTeamOrderJSONRequestBody, reqEditors ...RequestEditorFn) (*IdentityServiceCreateTeamOrderResponse, error)
+
+	// IdentityServiceCancelTeamOrderWithBodyWithResponse performs a POST /api/v1/account/team-orders/{id}:cancel (the `IdentityServiceCancelTeamOrder` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	IdentityServiceCancelTeamOrderWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*IdentityServiceCancelTeamOrderResponse, error)
+
+	// IdentityServiceCancelTeamOrderWithResponse performs a POST /api/v1/account/team-orders/{id}:cancel (the `IdentityServiceCancelTeamOrder` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	IdentityServiceCancelTeamOrderWithResponse(ctx context.Context, id string, body IdentityServiceCancelTeamOrderJSONRequestBody, reqEditors ...RequestEditorFn) (*IdentityServiceCancelTeamOrderResponse, error)
+
+	// IdentityServiceListTeamCreationPlansWithResponse performs a GET /api/v1/account/team-plans (the `IdentityServiceListTeamCreationPlans` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	IdentityServiceListTeamCreationPlansWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*IdentityServiceListTeamCreationPlansResponse, error)
+
 	// AuthServiceChangePasswordWithBodyWithResponse performs a POST /api/v1/account:change-password (the `AuthServiceChangePassword` operationId) request,
 	// with any type of body and a specified content type.
 	//
@@ -39013,6 +40400,22 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	ModelAllocationServiceMutateModelAllocationWithResponse(ctx context.Context, id string, body ModelAllocationServiceMutateModelAllocationJSONRequestBody, reqEditors ...RequestEditorFn) (*ModelAllocationServiceMutateModelAllocationResponse, error)
 
+	// ModelAllocationServiceTestModelAllocationWithBodyWithResponse performs a POST /api/v1/model-allocations/{id}:test (the `ModelAllocationServiceTestModelAllocation` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// One explicit, bounded inference request using the saved tenant credential.
+	//  Tests API connectivity, not Worker/Host readiness or engine compatibility.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ModelAllocationServiceTestModelAllocationWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ModelAllocationServiceTestModelAllocationResponse, error)
+
+	// ModelAllocationServiceTestModelAllocationWithResponse performs a POST /api/v1/model-allocations/{id}:test (the `ModelAllocationServiceTestModelAllocation` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// One explicit, bounded inference request using the saved tenant credential.
+	//  Tests API connectivity, not Worker/Host readiness or engine compatibility.
+	ModelAllocationServiceTestModelAllocationWithResponse(ctx context.Context, id string, body ModelAllocationServiceTestModelAllocationJSONRequestBody, reqEditors ...RequestEditorFn) (*ModelAllocationServiceTestModelAllocationResponse, error)
+
 	// ModelAllocationServicePublishModelAllocationWithBodyWithResponse performs a POST /api/v1/model-allocations:publish (the `ModelAllocationServicePublishModelAllocation` operationId) request,
 	// with any type of body and a specified content type.
 	//
@@ -39692,6 +41095,11 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	UsageServiceGetGoalModelFinancialsWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*UsageServiceGetGoalModelFinancialsResponse, error)
 
+	// UsageServiceGetGoalRuntimeFinancialsWithResponse performs a GET /api/v1/usage/goals/{id}/runtime-financials (the `UsageServiceGetGoalRuntimeFinancials` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	UsageServiceGetGoalRuntimeFinancialsWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*UsageServiceGetGoalRuntimeFinancialsResponse, error)
+
 	// UsageServiceListInvoiceExportsWithResponse performs a GET /api/v1/usage/invoice-exports (the `UsageServiceListInvoiceExports` operationId) request.
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -39787,6 +41195,31 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	UsageServiceGetUsageQuotaStatusWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*UsageServiceGetUsageQuotaStatusResponse, error)
 
+	// UsageServiceListRuntimeBillingPoliciesWithResponse performs a GET /api/v1/usage/runtime-billing/policies (the `UsageServiceListRuntimeBillingPolicies` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	UsageServiceListRuntimeBillingPoliciesWithResponse(ctx context.Context, params *UsageServiceListRuntimeBillingPoliciesParams, reqEditors ...RequestEditorFn) (*UsageServiceListRuntimeBillingPoliciesResponse, error)
+
+	// UsageServiceAcceptRuntimeBillingPolicyWithBodyWithResponse performs a POST /api/v1/usage/runtime-billing/policies/{id}:acceptance (the `UsageServiceAcceptRuntimeBillingPolicy` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	UsageServiceAcceptRuntimeBillingPolicyWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UsageServiceAcceptRuntimeBillingPolicyResponse, error)
+
+	// UsageServiceAcceptRuntimeBillingPolicyWithResponse performs a POST /api/v1/usage/runtime-billing/policies/{id}:acceptance (the `UsageServiceAcceptRuntimeBillingPolicy` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	UsageServiceAcceptRuntimeBillingPolicyWithResponse(ctx context.Context, id string, body UsageServiceAcceptRuntimeBillingPolicyJSONRequestBody, reqEditors ...RequestEditorFn) (*UsageServiceAcceptRuntimeBillingPolicyResponse, error)
+
+	// UsageServiceListRuntimeFinancialEntriesWithResponse performs a GET /api/v1/usage/runtime-financials/entries (the `UsageServiceListRuntimeFinancialEntries` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	UsageServiceListRuntimeFinancialEntriesWithResponse(ctx context.Context, params *UsageServiceListRuntimeFinancialEntriesParams, reqEditors ...RequestEditorFn) (*UsageServiceListRuntimeFinancialEntriesResponse, error)
+
+	// UsageServiceGetRuntimeFinancialSummaryWithResponse performs a GET /api/v1/usage/runtime-financials/summary (the `UsageServiceGetRuntimeFinancialSummary` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	UsageServiceGetRuntimeFinancialSummaryWithResponse(ctx context.Context, params *UsageServiceGetRuntimeFinancialSummaryParams, reqEditors ...RequestEditorFn) (*UsageServiceGetRuntimeFinancialSummaryResponse, error)
+
 	// UsageServiceGetUsageSummaryWithResponse performs a GET /api/v1/usage/summary (the `UsageServiceGetUsageSummary` operationId) request.
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -39801,6 +41234,21 @@ type ClientWithResponsesInterface interface {
 	// UsageServiceListTaskModelFinancialsWithResponse performs a POST /api/v1/usage/task-model-financials:query (the `UsageServiceListTaskModelFinancials` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	UsageServiceListTaskModelFinancialsWithResponse(ctx context.Context, body UsageServiceListTaskModelFinancialsJSONRequestBody, reqEditors ...RequestEditorFn) (*UsageServiceListTaskModelFinancialsResponse, error)
+
+	// UsageServiceListTaskRuntimeFinancialsWithBodyWithResponse performs a POST /api/v1/usage/task-runtime-financials:query (the `UsageServiceListTaskRuntimeFinancials` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	UsageServiceListTaskRuntimeFinancialsWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UsageServiceListTaskRuntimeFinancialsResponse, error)
+
+	// UsageServiceListTaskRuntimeFinancialsWithResponse performs a POST /api/v1/usage/task-runtime-financials:query (the `UsageServiceListTaskRuntimeFinancials` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	UsageServiceListTaskRuntimeFinancialsWithResponse(ctx context.Context, body UsageServiceListTaskRuntimeFinancialsJSONRequestBody, reqEditors ...RequestEditorFn) (*UsageServiceListTaskRuntimeFinancialsResponse, error)
+
+	// UsageServiceGetTaskRuntimeFinancialsWithResponse performs a GET /api/v1/usage/tasks/{id}/runtime-financials (the `UsageServiceGetTaskRuntimeFinancials` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	UsageServiceGetTaskRuntimeFinancialsWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*UsageServiceGetTaskRuntimeFinancialsResponse, error)
 
 	// WebhookServiceListWebhookDeliveriesWithResponse performs a GET /api/v1/webhook-deliveries (the `WebhookServiceListWebhookDeliveries` operationId) request.
 	//
@@ -40875,6 +42323,198 @@ func (r IdentityServiceAcceptTeamInvitationResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r IdentityServiceAcceptTeamInvitationResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type IdentityServiceListTeamOrdersResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ListTeamOrdersResponse
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDetails
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r IdentityServiceListTeamOrdersResponse) GetJSON200() *ListTeamOrdersResponse {
+	return r.JSON200
+}
+
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r IdentityServiceListTeamOrdersResponse) GetApplicationProblemJSONDefault() *ProblemDetails {
+	return r.ApplicationProblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r IdentityServiceListTeamOrdersResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r IdentityServiceListTeamOrdersResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r IdentityServiceListTeamOrdersResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r IdentityServiceListTeamOrdersResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type IdentityServiceCreateTeamOrderResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *TeamOrder
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDetails
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r IdentityServiceCreateTeamOrderResponse) GetJSON200() *TeamOrder {
+	return r.JSON200
+}
+
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r IdentityServiceCreateTeamOrderResponse) GetApplicationProblemJSONDefault() *ProblemDetails {
+	return r.ApplicationProblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r IdentityServiceCreateTeamOrderResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r IdentityServiceCreateTeamOrderResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r IdentityServiceCreateTeamOrderResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r IdentityServiceCreateTeamOrderResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type IdentityServiceCancelTeamOrderResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *TeamOrder
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDetails
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r IdentityServiceCancelTeamOrderResponse) GetJSON200() *TeamOrder {
+	return r.JSON200
+}
+
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r IdentityServiceCancelTeamOrderResponse) GetApplicationProblemJSONDefault() *ProblemDetails {
+	return r.ApplicationProblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r IdentityServiceCancelTeamOrderResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r IdentityServiceCancelTeamOrderResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r IdentityServiceCancelTeamOrderResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r IdentityServiceCancelTeamOrderResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type IdentityServiceListTeamCreationPlansResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ListTeamCreationPlansResponse
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDetails
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r IdentityServiceListTeamCreationPlansResponse) GetJSON200() *ListTeamCreationPlansResponse {
+	return r.JSON200
+}
+
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r IdentityServiceListTeamCreationPlansResponse) GetApplicationProblemJSONDefault() *ProblemDetails {
+	return r.ApplicationProblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r IdentityServiceListTeamCreationPlansResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r IdentityServiceListTeamCreationPlansResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r IdentityServiceListTeamCreationPlansResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r IdentityServiceListTeamCreationPlansResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -49274,6 +50914,54 @@ func (r ModelAllocationServiceMutateModelAllocationResponse) ContentType() strin
 	return ""
 }
 
+type ModelAllocationServiceTestModelAllocationResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ModelConnectionTestResult
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDetails
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ModelAllocationServiceTestModelAllocationResponse) GetJSON200() *ModelConnectionTestResult {
+	return r.JSON200
+}
+
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r ModelAllocationServiceTestModelAllocationResponse) GetApplicationProblemJSONDefault() *ProblemDetails {
+	return r.ApplicationProblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r ModelAllocationServiceTestModelAllocationResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ModelAllocationServiceTestModelAllocationResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ModelAllocationServiceTestModelAllocationResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ModelAllocationServiceTestModelAllocationResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ModelAllocationServicePublishModelAllocationResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -53292,6 +54980,54 @@ func (r UsageServiceGetGoalModelFinancialsResponse) ContentType() string {
 	return ""
 }
 
+type UsageServiceGetGoalRuntimeFinancialsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *RuntimeFinancials
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDetails
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UsageServiceGetGoalRuntimeFinancialsResponse) GetJSON200() *RuntimeFinancials {
+	return r.JSON200
+}
+
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r UsageServiceGetGoalRuntimeFinancialsResponse) GetApplicationProblemJSONDefault() *ProblemDetails {
+	return r.ApplicationProblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r UsageServiceGetGoalRuntimeFinancialsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UsageServiceGetGoalRuntimeFinancialsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UsageServiceGetGoalRuntimeFinancialsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UsageServiceGetGoalRuntimeFinancialsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type UsageServiceListInvoiceExportsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -54012,6 +55748,198 @@ func (r UsageServiceGetUsageQuotaStatusResponse) ContentType() string {
 	return ""
 }
 
+type UsageServiceListRuntimeBillingPoliciesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ListRuntimeBillingPoliciesResponse
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDetails
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UsageServiceListRuntimeBillingPoliciesResponse) GetJSON200() *ListRuntimeBillingPoliciesResponse {
+	return r.JSON200
+}
+
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r UsageServiceListRuntimeBillingPoliciesResponse) GetApplicationProblemJSONDefault() *ProblemDetails {
+	return r.ApplicationProblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r UsageServiceListRuntimeBillingPoliciesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UsageServiceListRuntimeBillingPoliciesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UsageServiceListRuntimeBillingPoliciesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UsageServiceListRuntimeBillingPoliciesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UsageServiceAcceptRuntimeBillingPolicyResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *RuntimeBillingPolicy
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDetails
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UsageServiceAcceptRuntimeBillingPolicyResponse) GetJSON200() *RuntimeBillingPolicy {
+	return r.JSON200
+}
+
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r UsageServiceAcceptRuntimeBillingPolicyResponse) GetApplicationProblemJSONDefault() *ProblemDetails {
+	return r.ApplicationProblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r UsageServiceAcceptRuntimeBillingPolicyResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UsageServiceAcceptRuntimeBillingPolicyResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UsageServiceAcceptRuntimeBillingPolicyResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UsageServiceAcceptRuntimeBillingPolicyResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UsageServiceListRuntimeFinancialEntriesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ListRuntimeFinancialEntriesResponse
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDetails
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UsageServiceListRuntimeFinancialEntriesResponse) GetJSON200() *ListRuntimeFinancialEntriesResponse {
+	return r.JSON200
+}
+
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r UsageServiceListRuntimeFinancialEntriesResponse) GetApplicationProblemJSONDefault() *ProblemDetails {
+	return r.ApplicationProblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r UsageServiceListRuntimeFinancialEntriesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UsageServiceListRuntimeFinancialEntriesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UsageServiceListRuntimeFinancialEntriesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UsageServiceListRuntimeFinancialEntriesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UsageServiceGetRuntimeFinancialSummaryResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *RuntimeFinancials
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDetails
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UsageServiceGetRuntimeFinancialSummaryResponse) GetJSON200() *RuntimeFinancials {
+	return r.JSON200
+}
+
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r UsageServiceGetRuntimeFinancialSummaryResponse) GetApplicationProblemJSONDefault() *ProblemDetails {
+	return r.ApplicationProblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r UsageServiceGetRuntimeFinancialSummaryResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UsageServiceGetRuntimeFinancialSummaryResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UsageServiceGetRuntimeFinancialSummaryResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UsageServiceGetRuntimeFinancialSummaryResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type UsageServiceGetUsageSummaryResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -54102,6 +56030,102 @@ func (r UsageServiceListTaskModelFinancialsResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r UsageServiceListTaskModelFinancialsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UsageServiceListTaskRuntimeFinancialsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ListTaskRuntimeFinancialsResponse
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDetails
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UsageServiceListTaskRuntimeFinancialsResponse) GetJSON200() *ListTaskRuntimeFinancialsResponse {
+	return r.JSON200
+}
+
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r UsageServiceListTaskRuntimeFinancialsResponse) GetApplicationProblemJSONDefault() *ProblemDetails {
+	return r.ApplicationProblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r UsageServiceListTaskRuntimeFinancialsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UsageServiceListTaskRuntimeFinancialsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UsageServiceListTaskRuntimeFinancialsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UsageServiceListTaskRuntimeFinancialsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UsageServiceGetTaskRuntimeFinancialsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *RuntimeFinancials
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDetails
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UsageServiceGetTaskRuntimeFinancialsResponse) GetJSON200() *RuntimeFinancials {
+	return r.JSON200
+}
+
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r UsageServiceGetTaskRuntimeFinancialsResponse) GetApplicationProblemJSONDefault() *ProblemDetails {
+	return r.ApplicationProblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r UsageServiceGetTaskRuntimeFinancialsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UsageServiceGetTaskRuntimeFinancialsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UsageServiceGetTaskRuntimeFinancialsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UsageServiceGetTaskRuntimeFinancialsResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -56312,6 +58336,72 @@ func (c *ClientWithResponses) IdentityServiceAcceptTeamInvitationWithResponse(ct
 		return nil, err
 	}
 	return ParseIdentityServiceAcceptTeamInvitationResponse(rsp)
+}
+
+// IdentityServiceListTeamOrdersWithResponse performs a GET /api/v1/account/team-orders (the `IdentityServiceListTeamOrders` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) IdentityServiceListTeamOrdersWithResponse(ctx context.Context, params *IdentityServiceListTeamOrdersParams, reqEditors ...RequestEditorFn) (*IdentityServiceListTeamOrdersResponse, error) {
+	rsp, err := c.IdentityServiceListTeamOrders(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseIdentityServiceListTeamOrdersResponse(rsp)
+}
+
+// IdentityServiceCreateTeamOrderWithBodyWithResponse performs a POST /api/v1/account/team-orders (the `IdentityServiceCreateTeamOrder` operationId) request,
+// with any type of body and a specified content type.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) IdentityServiceCreateTeamOrderWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*IdentityServiceCreateTeamOrderResponse, error) {
+	rsp, err := c.IdentityServiceCreateTeamOrderWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseIdentityServiceCreateTeamOrderResponse(rsp)
+}
+
+// IdentityServiceCreateTeamOrderWithResponse performs a POST /api/v1/account/team-orders (the `IdentityServiceCreateTeamOrder` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) IdentityServiceCreateTeamOrderWithResponse(ctx context.Context, body IdentityServiceCreateTeamOrderJSONRequestBody, reqEditors ...RequestEditorFn) (*IdentityServiceCreateTeamOrderResponse, error) {
+	rsp, err := c.IdentityServiceCreateTeamOrder(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseIdentityServiceCreateTeamOrderResponse(rsp)
+}
+
+// IdentityServiceCancelTeamOrderWithBodyWithResponse performs a POST /api/v1/account/team-orders/{id}:cancel (the `IdentityServiceCancelTeamOrder` operationId) request,
+// with any type of body and a specified content type.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) IdentityServiceCancelTeamOrderWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*IdentityServiceCancelTeamOrderResponse, error) {
+	rsp, err := c.IdentityServiceCancelTeamOrderWithBody(ctx, id, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseIdentityServiceCancelTeamOrderResponse(rsp)
+}
+
+// IdentityServiceCancelTeamOrderWithResponse performs a POST /api/v1/account/team-orders/{id}:cancel (the `IdentityServiceCancelTeamOrder` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) IdentityServiceCancelTeamOrderWithResponse(ctx context.Context, id string, body IdentityServiceCancelTeamOrderJSONRequestBody, reqEditors ...RequestEditorFn) (*IdentityServiceCancelTeamOrderResponse, error) {
+	rsp, err := c.IdentityServiceCancelTeamOrder(ctx, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseIdentityServiceCancelTeamOrderResponse(rsp)
+}
+
+// IdentityServiceListTeamCreationPlansWithResponse performs a GET /api/v1/account/team-plans (the `IdentityServiceListTeamCreationPlans` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) IdentityServiceListTeamCreationPlansWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*IdentityServiceListTeamCreationPlansResponse, error) {
+	rsp, err := c.IdentityServiceListTeamCreationPlans(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseIdentityServiceListTeamCreationPlansResponse(rsp)
 }
 
 // AuthServiceChangePasswordWithBodyWithResponse performs a POST /api/v1/account:change-password (the `AuthServiceChangePassword` operationId) request,
@@ -59260,6 +61350,36 @@ func (c *ClientWithResponses) ModelAllocationServiceMutateModelAllocationWithRes
 	return ParseModelAllocationServiceMutateModelAllocationResponse(rsp)
 }
 
+// ModelAllocationServiceTestModelAllocationWithBodyWithResponse performs a POST /api/v1/model-allocations/{id}:test (the `ModelAllocationServiceTestModelAllocation` operationId) request,
+// with any type of body and a specified content type.
+//
+// One explicit, bounded inference request using the saved tenant credential.
+//
+//	Tests API connectivity, not Worker/Host readiness or engine compatibility.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ModelAllocationServiceTestModelAllocationWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ModelAllocationServiceTestModelAllocationResponse, error) {
+	rsp, err := c.ModelAllocationServiceTestModelAllocationWithBody(ctx, id, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseModelAllocationServiceTestModelAllocationResponse(rsp)
+}
+
+// ModelAllocationServiceTestModelAllocationWithResponse performs a POST /api/v1/model-allocations/{id}:test (the `ModelAllocationServiceTestModelAllocation` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// One explicit, bounded inference request using the saved tenant credential.
+//
+//	Tests API connectivity, not Worker/Host readiness or engine compatibility.
+func (c *ClientWithResponses) ModelAllocationServiceTestModelAllocationWithResponse(ctx context.Context, id string, body ModelAllocationServiceTestModelAllocationJSONRequestBody, reqEditors ...RequestEditorFn) (*ModelAllocationServiceTestModelAllocationResponse, error) {
+	rsp, err := c.ModelAllocationServiceTestModelAllocation(ctx, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseModelAllocationServiceTestModelAllocationResponse(rsp)
+}
+
 // ModelAllocationServicePublishModelAllocationWithBodyWithResponse performs a POST /api/v1/model-allocations:publish (the `ModelAllocationServicePublishModelAllocation` operationId) request,
 // with any type of body and a specified content type.
 //
@@ -60741,6 +62861,17 @@ func (c *ClientWithResponses) UsageServiceGetGoalModelFinancialsWithResponse(ctx
 	return ParseUsageServiceGetGoalModelFinancialsResponse(rsp)
 }
 
+// UsageServiceGetGoalRuntimeFinancialsWithResponse performs a GET /api/v1/usage/goals/{id}/runtime-financials (the `UsageServiceGetGoalRuntimeFinancials` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) UsageServiceGetGoalRuntimeFinancialsWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*UsageServiceGetGoalRuntimeFinancialsResponse, error) {
+	rsp, err := c.UsageServiceGetGoalRuntimeFinancials(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUsageServiceGetGoalRuntimeFinancialsResponse(rsp)
+}
+
 // UsageServiceListInvoiceExportsWithResponse performs a GET /api/v1/usage/invoice-exports (the `UsageServiceListInvoiceExports` operationId) request.
 //
 // Returns a wrapper object for the known response body format(s).
@@ -60950,6 +63081,61 @@ func (c *ClientWithResponses) UsageServiceGetUsageQuotaStatusWithResponse(ctx co
 	return ParseUsageServiceGetUsageQuotaStatusResponse(rsp)
 }
 
+// UsageServiceListRuntimeBillingPoliciesWithResponse performs a GET /api/v1/usage/runtime-billing/policies (the `UsageServiceListRuntimeBillingPolicies` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) UsageServiceListRuntimeBillingPoliciesWithResponse(ctx context.Context, params *UsageServiceListRuntimeBillingPoliciesParams, reqEditors ...RequestEditorFn) (*UsageServiceListRuntimeBillingPoliciesResponse, error) {
+	rsp, err := c.UsageServiceListRuntimeBillingPolicies(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUsageServiceListRuntimeBillingPoliciesResponse(rsp)
+}
+
+// UsageServiceAcceptRuntimeBillingPolicyWithBodyWithResponse performs a POST /api/v1/usage/runtime-billing/policies/{id}:acceptance (the `UsageServiceAcceptRuntimeBillingPolicy` operationId) request,
+// with any type of body and a specified content type.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) UsageServiceAcceptRuntimeBillingPolicyWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UsageServiceAcceptRuntimeBillingPolicyResponse, error) {
+	rsp, err := c.UsageServiceAcceptRuntimeBillingPolicyWithBody(ctx, id, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUsageServiceAcceptRuntimeBillingPolicyResponse(rsp)
+}
+
+// UsageServiceAcceptRuntimeBillingPolicyWithResponse performs a POST /api/v1/usage/runtime-billing/policies/{id}:acceptance (the `UsageServiceAcceptRuntimeBillingPolicy` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) UsageServiceAcceptRuntimeBillingPolicyWithResponse(ctx context.Context, id string, body UsageServiceAcceptRuntimeBillingPolicyJSONRequestBody, reqEditors ...RequestEditorFn) (*UsageServiceAcceptRuntimeBillingPolicyResponse, error) {
+	rsp, err := c.UsageServiceAcceptRuntimeBillingPolicy(ctx, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUsageServiceAcceptRuntimeBillingPolicyResponse(rsp)
+}
+
+// UsageServiceListRuntimeFinancialEntriesWithResponse performs a GET /api/v1/usage/runtime-financials/entries (the `UsageServiceListRuntimeFinancialEntries` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) UsageServiceListRuntimeFinancialEntriesWithResponse(ctx context.Context, params *UsageServiceListRuntimeFinancialEntriesParams, reqEditors ...RequestEditorFn) (*UsageServiceListRuntimeFinancialEntriesResponse, error) {
+	rsp, err := c.UsageServiceListRuntimeFinancialEntries(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUsageServiceListRuntimeFinancialEntriesResponse(rsp)
+}
+
+// UsageServiceGetRuntimeFinancialSummaryWithResponse performs a GET /api/v1/usage/runtime-financials/summary (the `UsageServiceGetRuntimeFinancialSummary` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) UsageServiceGetRuntimeFinancialSummaryWithResponse(ctx context.Context, params *UsageServiceGetRuntimeFinancialSummaryParams, reqEditors ...RequestEditorFn) (*UsageServiceGetRuntimeFinancialSummaryResponse, error) {
+	rsp, err := c.UsageServiceGetRuntimeFinancialSummary(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUsageServiceGetRuntimeFinancialSummaryResponse(rsp)
+}
+
 // UsageServiceGetUsageSummaryWithResponse performs a GET /api/v1/usage/summary (the `UsageServiceGetUsageSummary` operationId) request.
 //
 // Returns a wrapper object for the known response body format(s).
@@ -60981,6 +63167,39 @@ func (c *ClientWithResponses) UsageServiceListTaskModelFinancialsWithResponse(ct
 		return nil, err
 	}
 	return ParseUsageServiceListTaskModelFinancialsResponse(rsp)
+}
+
+// UsageServiceListTaskRuntimeFinancialsWithBodyWithResponse performs a POST /api/v1/usage/task-runtime-financials:query (the `UsageServiceListTaskRuntimeFinancials` operationId) request,
+// with any type of body and a specified content type.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) UsageServiceListTaskRuntimeFinancialsWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UsageServiceListTaskRuntimeFinancialsResponse, error) {
+	rsp, err := c.UsageServiceListTaskRuntimeFinancialsWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUsageServiceListTaskRuntimeFinancialsResponse(rsp)
+}
+
+// UsageServiceListTaskRuntimeFinancialsWithResponse performs a POST /api/v1/usage/task-runtime-financials:query (the `UsageServiceListTaskRuntimeFinancials` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) UsageServiceListTaskRuntimeFinancialsWithResponse(ctx context.Context, body UsageServiceListTaskRuntimeFinancialsJSONRequestBody, reqEditors ...RequestEditorFn) (*UsageServiceListTaskRuntimeFinancialsResponse, error) {
+	rsp, err := c.UsageServiceListTaskRuntimeFinancials(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUsageServiceListTaskRuntimeFinancialsResponse(rsp)
+}
+
+// UsageServiceGetTaskRuntimeFinancialsWithResponse performs a GET /api/v1/usage/tasks/{id}/runtime-financials (the `UsageServiceGetTaskRuntimeFinancials` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) UsageServiceGetTaskRuntimeFinancialsWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*UsageServiceGetTaskRuntimeFinancialsResponse, error) {
+	rsp, err := c.UsageServiceGetTaskRuntimeFinancials(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUsageServiceGetTaskRuntimeFinancialsResponse(rsp)
 }
 
 // WebhookServiceListWebhookDeliveriesWithResponse performs a GET /api/v1/webhook-deliveries (the `WebhookServiceListWebhookDeliveries` operationId) request.
@@ -62176,6 +64395,138 @@ func ParseIdentityServiceAcceptTeamInvitationResponse(rsp *http.Response) (*Iden
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest TenantAccess
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ProblemDetails
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseIdentityServiceListTeamOrdersResponse parses an HTTP response from a IdentityServiceListTeamOrdersWithResponse call
+func ParseIdentityServiceListTeamOrdersResponse(rsp *http.Response) (*IdentityServiceListTeamOrdersResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &IdentityServiceListTeamOrdersResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ListTeamOrdersResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ProblemDetails
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseIdentityServiceCreateTeamOrderResponse parses an HTTP response from a IdentityServiceCreateTeamOrderWithResponse call
+func ParseIdentityServiceCreateTeamOrderResponse(rsp *http.Response) (*IdentityServiceCreateTeamOrderResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &IdentityServiceCreateTeamOrderResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest TeamOrder
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ProblemDetails
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseIdentityServiceCancelTeamOrderResponse parses an HTTP response from a IdentityServiceCancelTeamOrderWithResponse call
+func ParseIdentityServiceCancelTeamOrderResponse(rsp *http.Response) (*IdentityServiceCancelTeamOrderResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &IdentityServiceCancelTeamOrderResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest TeamOrder
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ProblemDetails
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseIdentityServiceListTeamCreationPlansResponse parses an HTTP response from a IdentityServiceListTeamCreationPlansWithResponse call
+func ParseIdentityServiceListTeamCreationPlansResponse(rsp *http.Response) (*IdentityServiceListTeamCreationPlansResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &IdentityServiceListTeamCreationPlansResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ListTeamCreationPlansResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -67964,6 +70315,39 @@ func ParseModelAllocationServiceMutateModelAllocationResponse(rsp *http.Response
 	return response, nil
 }
 
+// ParseModelAllocationServiceTestModelAllocationResponse parses an HTTP response from a ModelAllocationServiceTestModelAllocationWithResponse call
+func ParseModelAllocationServiceTestModelAllocationResponse(rsp *http.Response) (*ModelAllocationServiceTestModelAllocationResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ModelAllocationServiceTestModelAllocationResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ModelConnectionTestResult
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ProblemDetails
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseModelAllocationServicePublishModelAllocationResponse parses an HTTP response from a ModelAllocationServicePublishModelAllocationWithResponse call
 func ParseModelAllocationServicePublishModelAllocationResponse(rsp *http.Response) (*ModelAllocationServicePublishModelAllocationResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -70728,6 +73112,39 @@ func ParseUsageServiceGetGoalModelFinancialsResponse(rsp *http.Response) (*Usage
 	return response, nil
 }
 
+// ParseUsageServiceGetGoalRuntimeFinancialsResponse parses an HTTP response from a UsageServiceGetGoalRuntimeFinancialsWithResponse call
+func ParseUsageServiceGetGoalRuntimeFinancialsResponse(rsp *http.Response) (*UsageServiceGetGoalRuntimeFinancialsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UsageServiceGetGoalRuntimeFinancialsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest RuntimeFinancials
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ProblemDetails
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseUsageServiceListInvoiceExportsResponse parses an HTTP response from a UsageServiceListInvoiceExportsWithResponse call
 func ParseUsageServiceListInvoiceExportsResponse(rsp *http.Response) (*UsageServiceListInvoiceExportsResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -71223,6 +73640,138 @@ func ParseUsageServiceGetUsageQuotaStatusResponse(rsp *http.Response) (*UsageSer
 	return response, nil
 }
 
+// ParseUsageServiceListRuntimeBillingPoliciesResponse parses an HTTP response from a UsageServiceListRuntimeBillingPoliciesWithResponse call
+func ParseUsageServiceListRuntimeBillingPoliciesResponse(rsp *http.Response) (*UsageServiceListRuntimeBillingPoliciesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UsageServiceListRuntimeBillingPoliciesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ListRuntimeBillingPoliciesResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ProblemDetails
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUsageServiceAcceptRuntimeBillingPolicyResponse parses an HTTP response from a UsageServiceAcceptRuntimeBillingPolicyWithResponse call
+func ParseUsageServiceAcceptRuntimeBillingPolicyResponse(rsp *http.Response) (*UsageServiceAcceptRuntimeBillingPolicyResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UsageServiceAcceptRuntimeBillingPolicyResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest RuntimeBillingPolicy
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ProblemDetails
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUsageServiceListRuntimeFinancialEntriesResponse parses an HTTP response from a UsageServiceListRuntimeFinancialEntriesWithResponse call
+func ParseUsageServiceListRuntimeFinancialEntriesResponse(rsp *http.Response) (*UsageServiceListRuntimeFinancialEntriesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UsageServiceListRuntimeFinancialEntriesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ListRuntimeFinancialEntriesResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ProblemDetails
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUsageServiceGetRuntimeFinancialSummaryResponse parses an HTTP response from a UsageServiceGetRuntimeFinancialSummaryWithResponse call
+func ParseUsageServiceGetRuntimeFinancialSummaryResponse(rsp *http.Response) (*UsageServiceGetRuntimeFinancialSummaryResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UsageServiceGetRuntimeFinancialSummaryResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest RuntimeFinancials
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ProblemDetails
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseUsageServiceGetUsageSummaryResponse parses an HTTP response from a UsageServiceGetUsageSummaryWithResponse call
 func ParseUsageServiceGetUsageSummaryResponse(rsp *http.Response) (*UsageServiceGetUsageSummaryResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -71272,6 +73821,72 @@ func ParseUsageServiceListTaskModelFinancialsResponse(rsp *http.Response) (*Usag
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest ListTaskModelFinancialsResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ProblemDetails
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUsageServiceListTaskRuntimeFinancialsResponse parses an HTTP response from a UsageServiceListTaskRuntimeFinancialsWithResponse call
+func ParseUsageServiceListTaskRuntimeFinancialsResponse(rsp *http.Response) (*UsageServiceListTaskRuntimeFinancialsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UsageServiceListTaskRuntimeFinancialsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ListTaskRuntimeFinancialsResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ProblemDetails
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUsageServiceGetTaskRuntimeFinancialsResponse parses an HTTP response from a UsageServiceGetTaskRuntimeFinancialsWithResponse call
+func ParseUsageServiceGetTaskRuntimeFinancialsResponse(rsp *http.Response) (*UsageServiceGetTaskRuntimeFinancialsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UsageServiceGetTaskRuntimeFinancialsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest RuntimeFinancials
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}

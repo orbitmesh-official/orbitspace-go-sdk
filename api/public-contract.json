@@ -843,6 +843,12 @@
       "operationId": "IdentityService_ArchiveTeam"
     },
     {
+      "name": "identityServiceCancelTeamOrder",
+      "method": "POST",
+      "path": "/api/v1/account/team-orders/{id}:cancel",
+      "operationId": "IdentityService_CancelTeamOrder"
+    },
+    {
       "name": "identityServiceCreateApiToken",
       "method": "POST",
       "path": "/api/v1/api-tokens",
@@ -871,6 +877,12 @@
       "method": "POST",
       "path": "/api/v1/team/invitations",
       "operationId": "IdentityService_CreateTeamInvitation"
+    },
+    {
+      "name": "identityServiceCreateTeamOrder",
+      "method": "POST",
+      "path": "/api/v1/account/team-orders",
+      "operationId": "IdentityService_CreateTeamOrder"
     },
     {
       "name": "identityServiceGetApiTokenPolicy",
@@ -915,10 +927,22 @@
       "operationId": "IdentityService_ListServiceAccountAPITokens"
     },
     {
+      "name": "identityServiceListTeamCreationPlans",
+      "method": "GET",
+      "path": "/api/v1/account/team-plans",
+      "operationId": "IdentityService_ListTeamCreationPlans"
+    },
+    {
       "name": "identityServiceListTeamInvitations",
       "method": "GET",
       "path": "/api/v1/team/invitations",
       "operationId": "IdentityService_ListTeamInvitations"
+    },
+    {
+      "name": "identityServiceListTeamOrders",
+      "method": "GET",
+      "path": "/api/v1/account/team-orders",
+      "operationId": "IdentityService_ListTeamOrders"
     },
     {
       "name": "identityServiceListTenantMembers",
@@ -1311,6 +1335,12 @@
       "operationId": "ModelAllocationService_PublishModelAllocation"
     },
     {
+      "name": "modelAllocationServiceTestModelAllocation",
+      "method": "POST",
+      "path": "/api/v1/model-allocations/{id}:test",
+      "operationId": "ModelAllocationService_TestModelAllocation"
+    },
+    {
       "name": "registryServiceArchiveRegistryResource",
       "method": "POST",
       "path": "/api/v1/registry/resources/{id}:archive",
@@ -1665,6 +1695,12 @@
       "operationId": "TaskService_UpdateConversationSettings"
     },
     {
+      "name": "usageServiceAcceptRuntimeBillingPolicy",
+      "method": "POST",
+      "path": "/api/v1/usage/runtime-billing/policies/{id}:acceptance",
+      "operationId": "UsageService_AcceptRuntimeBillingPolicy"
+    },
+    {
       "name": "usageServiceCreateInvoiceExport",
       "method": "POST",
       "path": "/api/v1/usage/invoice-exports",
@@ -1689,6 +1725,12 @@
       "operationId": "UsageService_GetGoalModelFinancials"
     },
     {
+      "name": "usageServiceGetGoalRuntimeFinancials",
+      "method": "GET",
+      "path": "/api/v1/usage/goals/{id}/runtime-financials",
+      "operationId": "UsageService_GetGoalRuntimeFinancials"
+    },
+    {
       "name": "usageServiceGetInvoiceExport",
       "method": "GET",
       "path": "/api/v1/usage/invoice-exports/{invoice_export_id}",
@@ -1705,6 +1747,18 @@
       "method": "GET",
       "path": "/api/v1/usage/model-financials/summary",
       "operationId": "UsageService_GetModelFinancialSummary"
+    },
+    {
+      "name": "usageServiceGetRuntimeFinancialSummary",
+      "method": "GET",
+      "path": "/api/v1/usage/runtime-financials/summary",
+      "operationId": "UsageService_GetRuntimeFinancialSummary"
+    },
+    {
+      "name": "usageServiceGetTaskRuntimeFinancials",
+      "method": "GET",
+      "path": "/api/v1/usage/tasks/{id}/runtime-financials",
+      "operationId": "UsageService_GetTaskRuntimeFinancials"
     },
     {
       "name": "usageServiceGetUsageQuota",
@@ -1755,10 +1809,28 @@
       "operationId": "UsageService_ListModelFinancialEntries"
     },
     {
+      "name": "usageServiceListRuntimeBillingPolicies",
+      "method": "GET",
+      "path": "/api/v1/usage/runtime-billing/policies",
+      "operationId": "UsageService_ListRuntimeBillingPolicies"
+    },
+    {
+      "name": "usageServiceListRuntimeFinancialEntries",
+      "method": "GET",
+      "path": "/api/v1/usage/runtime-financials/entries",
+      "operationId": "UsageService_ListRuntimeFinancialEntries"
+    },
+    {
       "name": "usageServiceListTaskModelFinancials",
       "method": "POST",
       "path": "/api/v1/usage/task-model-financials:query",
       "operationId": "UsageService_ListTaskModelFinancials"
+    },
+    {
+      "name": "usageServiceListTaskRuntimeFinancials",
+      "method": "POST",
+      "path": "/api/v1/usage/task-runtime-financials:query",
+      "operationId": "UsageService_ListTaskRuntimeFinancials"
     },
     {
       "name": "usageServiceListUsageLedgerEntries",
@@ -1995,5 +2067,5 @@
       "operationId": "WorkspaceService_UpdateWorkspace"
     }
   ],
-  "sourceSha256": "d0ef056d880abb6b2a3e91988f5165936f4e925385c6272ba7f99a9508a1cb0e"
+  "sourceSha256": "290a3fd3692302698d65190c163c3cda37b398422777bc9ec45cb7bfde4702e6"
 }
