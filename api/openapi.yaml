@@ -1031,6 +1031,36 @@ paths:
                         application/problem+json:
                             schema:
                                 $ref: '#/components/schemas/ProblemDetails'
+        patch:
+            tags:
+                - AgentService
+            description: Updates only the display name, with optimistic concurrency.
+            operationId: AgentService_UpdateAgent
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/UpdateAgentRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Agent'
+                default:
+                    description: RFC 9457 Problem Details
+                    content:
+                        application/problem+json:
+                            schema:
+                                $ref: '#/components/schemas/ProblemDetails'
     /api/v1/agents/{id}:archive:
         post:
             tags:
@@ -2940,6 +2970,36 @@ paths:
                   required: true
                   schema:
                     type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/AgentEnvironment'
+                default:
+                    description: RFC 9457 Problem Details
+                    content:
+                        application/problem+json:
+                            schema:
+                                $ref: '#/components/schemas/ProblemDetails'
+        patch:
+            tags:
+                - EnvironmentService
+            description: Updates only the display name, with optimistic concurrency.
+            operationId: EnvironmentService_UpdateEnvironment
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/UpdateEnvironmentRequest'
+                required: true
             responses:
                 "200":
                     description: OK
@@ -10245,6 +10305,9 @@ components:
                     format: date-time
                 policy_scope_id:
                     type: string
+                display_name:
+                    type: string
+                    description: Editable display name; the resource ID and original name remain stable.
         AgentDeployment:
             type: object
             properties:
@@ -10396,6 +10459,9 @@ components:
                     format: date-time
                 policy_scope_id:
                     type: string
+                display_name:
+                    type: string
+                    description: Editable display name; the resource ID and original name remain stable.
         AgentVersion:
             type: object
             properties:
@@ -11378,6 +11444,8 @@ components:
                     type: string
                 policy_scope_id:
                     type: string
+                display_name:
+                    type: string
         CreateAgentVersionRequest:
             type: object
             properties:
@@ -11485,6 +11553,8 @@ components:
                 description:
                     type: string
                 policy_scope_id:
+                    type: string
+                display_name:
                     type: string
         CreateEnvironmentVersionRequest:
             type: object
@@ -18997,6 +19067,16 @@ components:
                     type: string
                 time_zone:
                     type: string
+        UpdateAgentRequest:
+            type: object
+            properties:
+                id:
+                    type: string
+                display_name:
+                    type: string
+                expected_display_name:
+                    type: string
+                    description: Exact stored display_name from the last read; empty for legacy resources.
         UpdateConversationSettingsRequest:
             type: object
             properties:
@@ -19029,6 +19109,16 @@ components:
                         - CUSTOM_ROLE_STATUS_DISABLED
                     type: string
                     format: enum
+        UpdateEnvironmentRequest:
+            type: object
+            properties:
+                id:
+                    type: string
+                display_name:
+                    type: string
+                expected_display_name:
+                    type: string
+                    description: Exact stored display_name from the last read; empty for legacy resources.
         UpdateIdentityProviderRequest:
             type: object
             properties:

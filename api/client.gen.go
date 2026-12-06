@@ -4249,8 +4249,11 @@ type AddWorkspaceAgentRequest struct {
 
 // Agent defines model for Agent.
 type Agent struct {
-	ArchivedAt    *time.Time `json:"archived_at,omitempty"`
-	CreatedAt     *time.Time `json:"created_at,omitempty"`
+	ArchivedAt *time.Time `json:"archived_at,omitempty"`
+	CreatedAt  *time.Time `json:"created_at,omitempty"`
+
+	// DisplayName Editable display name; the resource ID and original name remain stable.
+	DisplayName   *string    `json:"display_name,omitempty"`
 	ID            *string    `json:"id,omitempty"`
 	Name          *string    `json:"name,omitempty"`
 	PolicyScopeID *string    `json:"policy_scope_id,omitempty"`
@@ -4325,9 +4328,12 @@ type AgentDeploymentRevisionSpecApprovalMode string
 
 // AgentEnvironment defines model for AgentEnvironment.
 type AgentEnvironment struct {
-	ArchivedAt    *time.Time `json:"archived_at,omitempty"`
-	CreatedAt     *time.Time `json:"created_at,omitempty"`
-	Description   *string    `json:"description,omitempty"`
+	ArchivedAt  *time.Time `json:"archived_at,omitempty"`
+	CreatedAt   *time.Time `json:"created_at,omitempty"`
+	Description *string    `json:"description,omitempty"`
+
+	// DisplayName Editable display name; the resource ID and original name remain stable.
+	DisplayName   *string    `json:"display_name,omitempty"`
 	ID            *string    `json:"id,omitempty"`
 	Name          *string    `json:"name,omitempty"`
 	PolicyScopeID *string    `json:"policy_scope_id,omitempty"`
@@ -4940,6 +4946,7 @@ type CreateAgentDeploymentRequest struct {
 
 // CreateAgentRequest defines model for CreateAgentRequest.
 type CreateAgentRequest struct {
+	DisplayName   *string `json:"display_name,omitempty"`
 	Name          *string `json:"name,omitempty"`
 	PolicyScopeID *string `json:"policy_scope_id,omitempty"`
 }
@@ -5012,6 +5019,7 @@ type CreateEdgeResourceHandleRequest struct {
 // CreateEnvironmentRequest defines model for CreateEnvironmentRequest.
 type CreateEnvironmentRequest struct {
 	Description   *string `json:"description,omitempty"`
+	DisplayName   *string `json:"display_name,omitempty"`
 	Name          *string `json:"name,omitempty"`
 	PolicyScopeID *string `json:"policy_scope_id,omitempty"`
 }
@@ -9567,6 +9575,15 @@ type UpdateAccountRequest struct {
 	TimeZone    *string `json:"time_zone,omitempty"`
 }
 
+// UpdateAgentRequest defines model for UpdateAgentRequest.
+type UpdateAgentRequest struct {
+	DisplayName *string `json:"display_name,omitempty"`
+
+	// ExpectedDisplayName Exact stored display_name from the last read; empty for legacy resources.
+	ExpectedDisplayName *string `json:"expected_display_name,omitempty"`
+	ID                  *string `json:"id,omitempty"`
+}
+
 // UpdateConversationSettingsRequest defines model for UpdateConversationSettingsRequest.
 type UpdateConversationSettingsRequest struct {
 	ApprovalMode   *UpdateConversationSettingsRequestApprovalMode `json:"approval_mode,omitempty"`
@@ -9587,6 +9604,15 @@ type UpdateCustomRoleRequest struct {
 
 // UpdateCustomRoleRequestStatus defines model for UpdateCustomRoleRequest.Status.
 type UpdateCustomRoleRequestStatus string
+
+// UpdateEnvironmentRequest defines model for UpdateEnvironmentRequest.
+type UpdateEnvironmentRequest struct {
+	DisplayName *string `json:"display_name,omitempty"`
+
+	// ExpectedDisplayName Exact stored display_name from the last read; empty for legacy resources.
+	ExpectedDisplayName *string `json:"expected_display_name,omitempty"`
+	ID                  *string `json:"id,omitempty"`
+}
 
 // UpdateIdentityProviderRequest defines model for UpdateIdentityProviderRequest.
 type UpdateIdentityProviderRequest struct {
@@ -11129,6 +11155,9 @@ type AgentServiceCreateAgentJSONRequestBody = CreateAgentRequest
 // AgentServiceCreateAgentVersionJSONRequestBody defines body for AgentServiceCreateAgentVersion for application/json ContentType.
 type AgentServiceCreateAgentVersionJSONRequestBody = CreateAgentVersionRequest
 
+// AgentServiceUpdateAgentJSONRequestBody defines body for AgentServiceUpdateAgent for application/json ContentType.
+type AgentServiceUpdateAgentJSONRequestBody = UpdateAgentRequest
+
 // AgentServiceArchiveAgentJSONRequestBody defines body for AgentServiceArchiveAgent for application/json ContentType.
 type AgentServiceArchiveAgentJSONRequestBody = ArchiveAgentRequest
 
@@ -11230,6 +11259,9 @@ type EnvironmentServiceCreateEnvironmentJSONRequestBody = CreateEnvironmentReque
 
 // EnvironmentServiceCreateEnvironmentVersionJSONRequestBody defines body for EnvironmentServiceCreateEnvironmentVersion for application/json ContentType.
 type EnvironmentServiceCreateEnvironmentVersionJSONRequestBody = CreateEnvironmentVersionRequest
+
+// EnvironmentServiceUpdateEnvironmentJSONRequestBody defines body for EnvironmentServiceUpdateEnvironment for application/json ContentType.
+type EnvironmentServiceUpdateEnvironmentJSONRequestBody = UpdateEnvironmentRequest
 
 // EnvironmentServiceArchiveEnvironmentJSONRequestBody defines body for EnvironmentServiceArchiveEnvironment for application/json ContentType.
 type EnvironmentServiceArchiveEnvironmentJSONRequestBody = ArchiveEnvironmentRequest
@@ -11915,6 +11947,18 @@ type ClientInterface interface {
 	// AgentServiceGetAgent performs a GET /api/v1/agents/{id} (the `AgentServiceGetAgent` operationId) request.
 	AgentServiceGetAgent(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// AgentServiceUpdateAgentWithBody performs a PATCH /api/v1/agents/{id} (the `AgentServiceUpdateAgent` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Updates only the display name, with optimistic concurrency.
+	AgentServiceUpdateAgentWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AgentServiceUpdateAgent performs a PATCH /api/v1/agents/{id} (the `AgentServiceUpdateAgent` operationId) request.
+	// Takes a body of the `application/json` content type.
+	//
+	// Updates only the display name, with optimistic concurrency.
+	AgentServiceUpdateAgent(ctx context.Context, id string, body AgentServiceUpdateAgentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// AgentServiceArchiveAgentWithBody performs a POST /api/v1/agents/{id}:archive (the `AgentServiceArchiveAgent` operationId) request,
 	// with any type of body and a specified content type.
 	AgentServiceArchiveAgentWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -12282,6 +12326,18 @@ type ClientInterface interface {
 
 	// EnvironmentServiceGetEnvironment performs a GET /api/v1/environments/{id} (the `EnvironmentServiceGetEnvironment` operationId) request.
 	EnvironmentServiceGetEnvironment(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EnvironmentServiceUpdateEnvironmentWithBody performs a PATCH /api/v1/environments/{id} (the `EnvironmentServiceUpdateEnvironment` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Updates only the display name, with optimistic concurrency.
+	EnvironmentServiceUpdateEnvironmentWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EnvironmentServiceUpdateEnvironment performs a PATCH /api/v1/environments/{id} (the `EnvironmentServiceUpdateEnvironment` operationId) request.
+	// Takes a body of the `application/json` content type.
+	//
+	// Updates only the display name, with optimistic concurrency.
+	EnvironmentServiceUpdateEnvironment(ctx context.Context, id string, body EnvironmentServiceUpdateEnvironmentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EnvironmentServiceArchiveEnvironmentWithBody performs a POST /api/v1/environments/{id}:archive (the `EnvironmentServiceArchiveEnvironment` operationId) request,
 	// with any type of body and a specified content type.
@@ -14477,6 +14533,38 @@ func (c *Client) AgentServiceGetAgent(ctx context.Context, id string, reqEditors
 	return c.Client.Do(req)
 }
 
+// AgentServiceUpdateAgentWithBody performs a PATCH /api/v1/agents/{id} (the `AgentServiceUpdateAgent` operationId) request,
+// with any type of body and a specified content type.
+//
+// Updates only the display name, with optimistic concurrency.
+func (c *Client) AgentServiceUpdateAgentWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAgentServiceUpdateAgentRequestWithBody(c.Server, id, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AgentServiceUpdateAgent performs a PATCH /api/v1/agents/{id} (the `AgentServiceUpdateAgent` operationId) request.
+// Takes a body of the `application/json` content type.
+//
+// Updates only the display name, with optimistic concurrency.
+func (c *Client) AgentServiceUpdateAgent(ctx context.Context, id string, body AgentServiceUpdateAgentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAgentServiceUpdateAgentRequest(c.Server, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // AgentServiceArchiveAgentWithBody performs a POST /api/v1/agents/{id}:archive (the `AgentServiceArchiveAgent` operationId) request,
 // with any type of body and a specified content type.
 func (c *Client) AgentServiceArchiveAgentWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -15835,6 +15923,38 @@ func (c *Client) EnvironmentServiceCreateEnvironmentVersion(ctx context.Context,
 // EnvironmentServiceGetEnvironment performs a GET /api/v1/environments/{id} (the `EnvironmentServiceGetEnvironment` operationId) request.
 func (c *Client) EnvironmentServiceGetEnvironment(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEnvironmentServiceGetEnvironmentRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EnvironmentServiceUpdateEnvironmentWithBody performs a PATCH /api/v1/environments/{id} (the `EnvironmentServiceUpdateEnvironment` operationId) request,
+// with any type of body and a specified content type.
+//
+// Updates only the display name, with optimistic concurrency.
+func (c *Client) EnvironmentServiceUpdateEnvironmentWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEnvironmentServiceUpdateEnvironmentRequestWithBody(c.Server, id, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EnvironmentServiceUpdateEnvironment performs a PATCH /api/v1/environments/{id} (the `EnvironmentServiceUpdateEnvironment` operationId) request.
+// Takes a body of the `application/json` content type.
+//
+// Updates only the display name, with optimistic concurrency.
+func (c *Client) EnvironmentServiceUpdateEnvironment(ctx context.Context, id string, body EnvironmentServiceUpdateEnvironmentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEnvironmentServiceUpdateEnvironmentRequest(c.Server, id, body)
 	if err != nil {
 		return nil, err
 	}
@@ -22728,6 +22848,53 @@ func NewAgentServiceGetAgentRequest(server string, id string) (*http.Request, er
 	return req, nil
 }
 
+// NewAgentServiceUpdateAgentRequest calls the generic AgentServiceUpdateAgent builder with application/json body
+func NewAgentServiceUpdateAgentRequest(server string, id string, body AgentServiceUpdateAgentJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewAgentServiceUpdateAgentRequestWithBody(server, id, "application/json", bodyReader)
+}
+
+// NewAgentServiceUpdateAgentRequestWithBody constructs an http.Request for the AgentServiceUpdateAgent method, with any body, and a specified content type
+func NewAgentServiceUpdateAgentRequestWithBody(server string, id string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/agents/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewAgentServiceArchiveAgentRequest calls the generic AgentServiceArchiveAgent builder with application/json body
 func NewAgentServiceArchiveAgentRequest(server string, id string, body AgentServiceArchiveAgentJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -26211,6 +26378,53 @@ func NewEnvironmentServiceGetEnvironmentRequest(server string, id string) (*http
 	if err != nil {
 		return nil, err
 	}
+
+	return req, nil
+}
+
+// NewEnvironmentServiceUpdateEnvironmentRequest calls the generic EnvironmentServiceUpdateEnvironment builder with application/json body
+func NewEnvironmentServiceUpdateEnvironmentRequest(server string, id string, body EnvironmentServiceUpdateEnvironmentJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewEnvironmentServiceUpdateEnvironmentRequestWithBody(server, id, "application/json", bodyReader)
+}
+
+// NewEnvironmentServiceUpdateEnvironmentRequestWithBody constructs an http.Request for the EnvironmentServiceUpdateEnvironment method, with any body, and a specified content type
+func NewEnvironmentServiceUpdateEnvironmentRequestWithBody(server string, id string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/environments/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -39197,6 +39411,20 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	AgentServiceGetAgentWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*AgentServiceGetAgentResponse, error)
 
+	// AgentServiceUpdateAgentWithBodyWithResponse performs a PATCH /api/v1/agents/{id} (the `AgentServiceUpdateAgent` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Updates only the display name, with optimistic concurrency.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	AgentServiceUpdateAgentWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AgentServiceUpdateAgentResponse, error)
+
+	// AgentServiceUpdateAgentWithResponse performs a PATCH /api/v1/agents/{id} (the `AgentServiceUpdateAgent` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Updates only the display name, with optimistic concurrency.
+	AgentServiceUpdateAgentWithResponse(ctx context.Context, id string, body AgentServiceUpdateAgentJSONRequestBody, reqEditors ...RequestEditorFn) (*AgentServiceUpdateAgentResponse, error)
+
 	// AgentServiceArchiveAgentWithBodyWithResponse performs a POST /api/v1/agents/{id}:archive (the `AgentServiceArchiveAgent` operationId) request,
 	// with any type of body and a specified content type.
 	//
@@ -39696,6 +39924,20 @@ type ClientWithResponsesInterface interface {
 	//
 	// Returns a wrapper object for the known response body format(s).
 	EnvironmentServiceGetEnvironmentWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*EnvironmentServiceGetEnvironmentResponse, error)
+
+	// EnvironmentServiceUpdateEnvironmentWithBodyWithResponse performs a PATCH /api/v1/environments/{id} (the `EnvironmentServiceUpdateEnvironment` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Updates only the display name, with optimistic concurrency.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	EnvironmentServiceUpdateEnvironmentWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EnvironmentServiceUpdateEnvironmentResponse, error)
+
+	// EnvironmentServiceUpdateEnvironmentWithResponse performs a PATCH /api/v1/environments/{id} (the `EnvironmentServiceUpdateEnvironment` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Updates only the display name, with optimistic concurrency.
+	EnvironmentServiceUpdateEnvironmentWithResponse(ctx context.Context, id string, body EnvironmentServiceUpdateEnvironmentJSONRequestBody, reqEditors ...RequestEditorFn) (*EnvironmentServiceUpdateEnvironmentResponse, error)
 
 	// EnvironmentServiceArchiveEnvironmentWithBodyWithResponse performs a POST /api/v1/environments/{id}:archive (the `EnvironmentServiceArchiveEnvironment` operationId) request,
 	// with any type of body and a specified content type.
@@ -43337,6 +43579,54 @@ func (r AgentServiceGetAgentResponse) ContentType() string {
 	return ""
 }
 
+type AgentServiceUpdateAgentResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Agent
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDetails
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AgentServiceUpdateAgentResponse) GetJSON200() *Agent {
+	return r.JSON200
+}
+
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r AgentServiceUpdateAgentResponse) GetApplicationProblemJSONDefault() *ProblemDetails {
+	return r.ApplicationProblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r AgentServiceUpdateAgentResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AgentServiceUpdateAgentResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AgentServiceUpdateAgentResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AgentServiceUpdateAgentResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type AgentServiceArchiveAgentResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -46499,6 +46789,54 @@ func (r EnvironmentServiceGetEnvironmentResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r EnvironmentServiceGetEnvironmentResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type EnvironmentServiceUpdateEnvironmentResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AgentEnvironment
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDetails
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r EnvironmentServiceUpdateEnvironmentResponse) GetJSON200() *AgentEnvironment {
+	return r.JSON200
+}
+
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r EnvironmentServiceUpdateEnvironmentResponse) GetApplicationProblemJSONDefault() *ProblemDetails {
+	return r.ApplicationProblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r EnvironmentServiceUpdateEnvironmentResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r EnvironmentServiceUpdateEnvironmentResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EnvironmentServiceUpdateEnvironmentResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r EnvironmentServiceUpdateEnvironmentResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -58706,6 +59044,32 @@ func (c *ClientWithResponses) AgentServiceGetAgentWithResponse(ctx context.Conte
 	return ParseAgentServiceGetAgentResponse(rsp)
 }
 
+// AgentServiceUpdateAgentWithBodyWithResponse performs a PATCH /api/v1/agents/{id} (the `AgentServiceUpdateAgent` operationId) request,
+// with any type of body and a specified content type.
+//
+// Updates only the display name, with optimistic concurrency.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) AgentServiceUpdateAgentWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AgentServiceUpdateAgentResponse, error) {
+	rsp, err := c.AgentServiceUpdateAgentWithBody(ctx, id, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAgentServiceUpdateAgentResponse(rsp)
+}
+
+// AgentServiceUpdateAgentWithResponse performs a PATCH /api/v1/agents/{id} (the `AgentServiceUpdateAgent` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Updates only the display name, with optimistic concurrency.
+func (c *ClientWithResponses) AgentServiceUpdateAgentWithResponse(ctx context.Context, id string, body AgentServiceUpdateAgentJSONRequestBody, reqEditors ...RequestEditorFn) (*AgentServiceUpdateAgentResponse, error) {
+	rsp, err := c.AgentServiceUpdateAgent(ctx, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAgentServiceUpdateAgentResponse(rsp)
+}
+
 // AgentServiceArchiveAgentWithBodyWithResponse performs a POST /api/v1/agents/{id}:archive (the `AgentServiceArchiveAgent` operationId) request,
 // with any type of body and a specified content type.
 //
@@ -59804,6 +60168,32 @@ func (c *ClientWithResponses) EnvironmentServiceGetEnvironmentWithResponse(ctx c
 		return nil, err
 	}
 	return ParseEnvironmentServiceGetEnvironmentResponse(rsp)
+}
+
+// EnvironmentServiceUpdateEnvironmentWithBodyWithResponse performs a PATCH /api/v1/environments/{id} (the `EnvironmentServiceUpdateEnvironment` operationId) request,
+// with any type of body and a specified content type.
+//
+// Updates only the display name, with optimistic concurrency.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) EnvironmentServiceUpdateEnvironmentWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EnvironmentServiceUpdateEnvironmentResponse, error) {
+	rsp, err := c.EnvironmentServiceUpdateEnvironmentWithBody(ctx, id, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEnvironmentServiceUpdateEnvironmentResponse(rsp)
+}
+
+// EnvironmentServiceUpdateEnvironmentWithResponse performs a PATCH /api/v1/environments/{id} (the `EnvironmentServiceUpdateEnvironment` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Updates only the display name, with optimistic concurrency.
+func (c *ClientWithResponses) EnvironmentServiceUpdateEnvironmentWithResponse(ctx context.Context, id string, body EnvironmentServiceUpdateEnvironmentJSONRequestBody, reqEditors ...RequestEditorFn) (*EnvironmentServiceUpdateEnvironmentResponse, error) {
+	rsp, err := c.EnvironmentServiceUpdateEnvironment(ctx, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEnvironmentServiceUpdateEnvironmentResponse(rsp)
 }
 
 // EnvironmentServiceArchiveEnvironmentWithBodyWithResponse performs a POST /api/v1/environments/{id}:archive (the `EnvironmentServiceArchiveEnvironment` operationId) request,
@@ -65105,6 +65495,39 @@ func ParseAgentServiceGetAgentResponse(rsp *http.Response) (*AgentServiceGetAgen
 	return response, nil
 }
 
+// ParseAgentServiceUpdateAgentResponse parses an HTTP response from a AgentServiceUpdateAgentWithResponse call
+func ParseAgentServiceUpdateAgentResponse(rsp *http.Response) (*AgentServiceUpdateAgentResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AgentServiceUpdateAgentResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Agent
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ProblemDetails
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseAgentServiceArchiveAgentResponse parses an HTTP response from a AgentServiceArchiveAgentWithResponse call
 func ParseAgentServiceArchiveAgentResponse(rsp *http.Response) (*AgentServiceArchiveAgentResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -67259,6 +67682,39 @@ func ParseEnvironmentServiceGetEnvironmentResponse(rsp *http.Response) (*Environ
 	}
 
 	response := &EnvironmentServiceGetEnvironmentResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AgentEnvironment
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ProblemDetails
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseEnvironmentServiceUpdateEnvironmentResponse parses an HTTP response from a EnvironmentServiceUpdateEnvironmentWithResponse call
+func ParseEnvironmentServiceUpdateEnvironmentResponse(rsp *http.Response) (*EnvironmentServiceUpdateEnvironmentResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EnvironmentServiceUpdateEnvironmentResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}

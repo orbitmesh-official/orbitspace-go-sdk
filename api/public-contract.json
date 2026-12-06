@@ -237,6 +237,12 @@
       "operationId": "AgentService_RestoreAgent"
     },
     {
+      "name": "agentServiceUpdateAgent",
+      "method": "PATCH",
+      "path": "/api/v1/agents/{id}",
+      "operationId": "AgentService_UpdateAgent"
+    },
+    {
       "name": "applicationServiceCancelInvocation",
       "method": "POST",
       "path": "/api/v1/invocations/{id}:cancel",
@@ -781,6 +787,12 @@
       "method": "POST",
       "path": "/api/v1/environments/{id}:restore",
       "operationId": "EnvironmentService_RestoreEnvironment"
+    },
+    {
+      "name": "environmentServiceUpdateEnvironment",
+      "method": "PATCH",
+      "path": "/api/v1/environments/{id}",
+      "operationId": "EnvironmentService_UpdateEnvironment"
     },
     {
       "name": "identityProviderServiceCreateIdentityProvider",
@@ -2067,5 +2079,5 @@
       "operationId": "WorkspaceService_UpdateWorkspace"
     }
   ],
-  "sourceSha256": "290a3fd3692302698d65190c163c3cda37b398422777bc9ec45cb7bfde4702e6"
+  "sourceSha256": "8b33eb441b82f94b179486d3aaca7223877da661b427ac628c951c1fd154ca04"
 }
