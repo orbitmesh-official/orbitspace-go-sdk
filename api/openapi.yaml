@@ -12157,6 +12157,15 @@ components:
                 cost_budget_currency:
                     type: string
                     description: Optional assertion against the accepted charge price currency; never FX.
+                conversation_mode:
+                    type: string
+                    description: 'Console conversation category: chat, work or build. Empty for legacy records.'
+                source_conversation_id:
+                    type: string
+                    description: Optional provenance only. Does not import history, permissions or files.
+                build_project_id:
+                    type: string
+                    description: Root Build conversation shared by the project's independent threads.
         CreateTeamInvitationRequest:
             type: object
             properties:
@@ -18466,6 +18475,15 @@ components:
                          Currency is fixed at admission from the accepted tenant-charge price.
                 cost_budget_currency:
                     type: string
+                conversation_mode:
+                    type: string
+                    description: 'Console conversation category: chat, work or build. Empty for legacy records.'
+                source_conversation_id:
+                    type: string
+                    description: Optional provenance only. Does not import history, permissions or files.
+                build_project_id:
+                    type: string
+                    description: Root Build conversation shared by the project's independent threads.
         TaskContextSource:
             type: object
             properties:

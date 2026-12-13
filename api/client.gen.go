@@ -5357,10 +5357,16 @@ type CreateSourceRepositoryRequest struct {
 
 // CreateTaskRequest defines model for CreateTaskRequest.
 type CreateTaskRequest struct {
-	AgentVersionID  *string                        `json:"agent_version_id,omitempty"`
-	ApprovalMode    *CreateTaskRequestApprovalMode `json:"approval_mode,omitempty"`
-	ComputeBudgetMs *string                        `json:"compute_budget_ms,omitempty"`
-	ConversationID  *string                        `json:"conversation_id,omitempty"`
+	AgentVersionID *string                        `json:"agent_version_id,omitempty"`
+	ApprovalMode   *CreateTaskRequestApprovalMode `json:"approval_mode,omitempty"`
+
+	// BuildProjectID Root Build conversation shared by the project's independent threads.
+	BuildProjectID  *string `json:"build_project_id,omitempty"`
+	ComputeBudgetMs *string `json:"compute_budget_ms,omitempty"`
+	ConversationID  *string `json:"conversation_id,omitempty"`
+
+	// ConversationMode Console conversation category: chat, work or build. Empty for legacy records.
+	ConversationMode *string `json:"conversation_mode,omitempty"`
 
 	// CostBudgetCurrency Optional assertion against the accepted charge price currency; never FX.
 	CostBudgetCurrency *string `json:"cost_budget_currency,omitempty"`
@@ -5386,6 +5392,9 @@ type CreateTaskRequest struct {
 	// SkillInvocations Explicit caller invocation of Skills already pinned in the Environment.
 	//  Workers cannot supply this field; no implicit delegation inheritance.
 	SkillInvocations *[]string `json:"skill_invocations,omitempty"`
+
+	// SourceConversationID Optional provenance only. Does not import history, permissions or files.
+	SourceConversationID *string `json:"source_conversation_id,omitempty"`
 
 	// TokenBudget Optional aggregate limits for this Task's complete Run, across every
 	//  model/tool round. Zero keeps the corresponding dimension unlimited.
@@ -9102,9 +9111,15 @@ type Task struct {
 	AgentVersionID *string           `json:"agent_version_id,omitempty"`
 	ApprovalMode   *TaskApprovalMode `json:"approval_mode,omitempty"`
 
+	// BuildProjectID Root Build conversation shared by the project's independent threads.
+	BuildProjectID *string `json:"build_project_id,omitempty"`
+
 	// ConversationID Top-level Chat conversation. A conversation may contain Tasks that use
 	//  different Workspaces.
-	ConversationID     *string `json:"conversation_id,omitempty"`
+	ConversationID *string `json:"conversation_id,omitempty"`
+
+	// ConversationMode Console conversation category: chat, work or build. Empty for legacy records.
+	ConversationMode   *string `json:"conversation_mode,omitempty"`
 	CostBudgetCurrency *string `json:"cost_budget_currency,omitempty"`
 
 	// CostBudgetMicrounits Explicit Task ceiling covers all attempts and delegated descendants.
@@ -9171,7 +9186,10 @@ type Task struct {
 	//  satisfies the schema.
 	ResultContract   *map[string]interface{} `json:"result_contract,omitempty"`
 	SkillInvocations *[]SkillInvocation      `json:"skill_invocations,omitempty"`
-	StateVersion     *string                 `json:"state_version,omitempty"`
+
+	// SourceConversationID Optional provenance only. Does not import history, permissions or files.
+	SourceConversationID *string `json:"source_conversation_id,omitempty"`
+	StateVersion         *string `json:"state_version,omitempty"`
 
 	// Statistics Cumulative execution statistics across every Run attempt. This summary is
 	//  returned by both GetTask and ListTasks so Chat and operational lists use
