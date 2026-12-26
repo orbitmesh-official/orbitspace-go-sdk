@@ -1611,10 +1611,22 @@
       "operationId": "TaskService_CancelTask"
     },
     {
+      "name": "taskServiceCreateConversation",
+      "method": "POST",
+      "path": "/api/v1/conversations",
+      "operationId": "TaskService_CreateConversation"
+    },
+    {
       "name": "taskServiceCreateTask",
       "method": "POST",
       "path": "/api/v1/tasks",
       "operationId": "TaskService_CreateTask"
+    },
+    {
+      "name": "taskServiceGetConversation",
+      "method": "GET",
+      "path": "/api/v1/conversations/{id}",
+      "operationId": "TaskService_GetConversation"
     },
     {
       "name": "taskServiceGetConversationSettings",
@@ -1645,6 +1657,12 @@
       "method": "GET",
       "path": "/api/v1/input-requests/{id}",
       "operationId": "TaskService_GetTaskInputRequest"
+    },
+    {
+      "name": "taskServiceListConversations",
+      "method": "GET",
+      "path": "/api/v1/conversations",
+      "operationId": "TaskService_ListConversations"
     },
     {
       "name": "taskServiceListTaskDelegations",
@@ -1699,6 +1717,18 @@
       "method": "POST",
       "path": "/api/v1/tasks/{id}/retry",
       "operationId": "TaskService_RetryTask"
+    },
+    {
+      "name": "taskServiceSetConversationPreference",
+      "method": "PUT",
+      "path": "/api/v1/conversations/{id}/preference",
+      "operationId": "TaskService_SetConversationPreference"
+    },
+    {
+      "name": "taskServiceUpdateConversation",
+      "method": "PATCH",
+      "path": "/api/v1/conversations/{id}",
+      "operationId": "TaskService_UpdateConversation"
     },
     {
       "name": "taskServiceUpdateConversationSettings",
@@ -2079,5 +2109,5 @@
       "operationId": "WorkspaceService_UpdateWorkspace"
     }
   ],
-  "sourceSha256": "8e7ac93be6257e15f6413fcab5218c5e4b8da84acb48ebd4254e21d60c74fe37"
+  "sourceSha256": "d7348f697b1bfc75e7c3fda662936ad9b8b00f4e3dfc20662297ac7c1e28d145"
 }

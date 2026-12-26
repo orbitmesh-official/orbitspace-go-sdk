@@ -2509,6 +2509,68 @@ paths:
                         application/problem+json:
                             schema:
                                 $ref: '#/components/schemas/ProblemDetails'
+    /api/v1/conversations:
+        get:
+            tags:
+                - TaskService
+            description: Durable list metadata. Execution records and billing evidence are retained.
+            operationId: TaskService_ListConversations
+            parameters:
+                - name: mode
+                  in: query
+                  schema:
+                    type: string
+                - name: status
+                  in: query
+                  description: Defaults to active. all includes archive and trash.
+                  schema:
+                    type: string
+                - name: page_size
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: page_token
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ListConversationsResponse'
+                default:
+                    description: RFC 9457 Problem Details
+                    content:
+                        application/problem+json:
+                            schema:
+                                $ref: '#/components/schemas/ProblemDetails'
+        post:
+            tags:
+                - TaskService
+            description: Used when saving a draft before its first message. No execution is started.
+            operationId: TaskService_CreateConversation
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/CreateConversationRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Conversation'
+                default:
+                    description: RFC 9457 Problem Details
+                    content:
+                        application/problem+json:
+                            schema:
+                                $ref: '#/components/schemas/ProblemDetails'
     /api/v1/conversations/{conversation_id}/settings:
         get:
             tags:
@@ -2556,6 +2618,89 @@ paths:
                         application/json:
                             schema:
                                 $ref: '#/components/schemas/ConversationSettings'
+                default:
+                    description: RFC 9457 Problem Details
+                    content:
+                        application/problem+json:
+                            schema:
+                                $ref: '#/components/schemas/ProblemDetails'
+    /api/v1/conversations/{id}:
+        get:
+            tags:
+                - TaskService
+            operationId: TaskService_GetConversation
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Conversation'
+                default:
+                    description: RFC 9457 Problem Details
+                    content:
+                        application/problem+json:
+                            schema:
+                                $ref: '#/components/schemas/ProblemDetails'
+        patch:
+            tags:
+                - TaskService
+            operationId: TaskService_UpdateConversation
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/UpdateConversationRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Conversation'
+                default:
+                    description: RFC 9457 Problem Details
+                    content:
+                        application/problem+json:
+                            schema:
+                                $ref: '#/components/schemas/ProblemDetails'
+    /api/v1/conversations/{id}/preference:
+        put:
+            tags:
+                - TaskService
+            operationId: TaskService_SetConversationPreference
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/SetConversationPreferenceRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Conversation'
                 default:
                     description: RFC 9457 Problem Details
                     content:
@@ -11339,6 +11484,57 @@ components:
                         Explicitly extend the iteration limit on resume. Required to resume an
                          iteration_limit_exhausted Goal; usage and prior iteration history remain.
                     format: int32
+        Conversation:
+            type: object
+            properties:
+                id:
+                    type: string
+                tenant_id:
+                    type: string
+                workspace_id:
+                    type: string
+                policy_scope_id:
+                    type: string
+                owner_id:
+                    type: string
+                mode:
+                    type: string
+                build_project_id:
+                    type: string
+                title:
+                    type: string
+                summary:
+                    type: string
+                status:
+                    type: string
+                    description: 'Effective status: active, archived or trashed, including project state.'
+                metadata_version:
+                    type: string
+                pinned:
+                    type: boolean
+                template:
+                    type: string
+                preference_version:
+                    type: string
+                archived_at:
+                    type: string
+                    format: date-time
+                deleted_at:
+                    type: string
+                    format: date-time
+                created_at:
+                    type: string
+                    format: date-time
+                updated_at:
+                    type: string
+                    format: date-time
+                can_manage:
+                    type: boolean
+            description: |-
+                Chat and Work conversations, and Build projects/threads. A Build project's
+                 lifecycle applies to its threads without overwriting their individual state.
+                 Trash is reversible; these operations never cancel work, purge evidence or
+                 stop an existing deployment. There is currently no automatic trash purge.
         ConversationSettings:
             type: object
             properties:
@@ -11509,6 +11705,17 @@ components:
                     type: string
                     description: api (default), schedule, webhook (Standard Webhooks), github. Non-API Sources start paused.
                 channel_adapter_id:
+                    type: string
+        CreateConversationRequest:
+            type: object
+            properties:
+                id:
+                    type: string
+                workspace_id:
+                    type: string
+                mode:
+                    type: string
+                title:
                     type: string
         CreateCustomRoleRequest:
             type: object
@@ -14148,6 +14355,15 @@ components:
                     type: array
                     items:
                         $ref: '#/components/schemas/CommercialExecutionRecord'
+                next_page_token:
+                    type: string
+        ListConversationsResponse:
+            type: object
+            properties:
+                conversations:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/Conversation'
                 next_page_token:
                     type: string
         ListCustomRolesResponse:
@@ -17996,6 +18212,18 @@ components:
                     type: string
                 private_chat:
                     type: boolean
+        SetConversationPreferenceRequest:
+            type: object
+            properties:
+                id:
+                    type: string
+                expected_preference_version:
+                    type: string
+                    description: 0 creates a preference; subsequent writes require its current version.
+                pinned:
+                    type: boolean
+                template:
+                    type: string
         SetMemoryRuntimePolicyRequest:
             type: object
             properties:
@@ -19095,6 +19323,24 @@ components:
                 expected_display_name:
                     type: string
                     description: Exact stored display_name from the last read; empty for legacy resources.
+        UpdateConversationRequest:
+            type: object
+            properties:
+                id:
+                    type: string
+                expected_metadata_version:
+                    type: string
+                title:
+                    type: string
+                status:
+                    type: string
+                    description: |-
+                        active restores; archived preserves content; trashed requires no live work.
+                         Restoring trash returns an archived resource to archived, then active can
+                         unarchive it. A thread cannot be restored through an inactive project.
+                only_if_untitled:
+                    type: boolean
+                    description: 'Safe one-time migration: a browser title cannot replace a server title.'
         UpdateConversationSettingsRequest:
             type: object
             properties:

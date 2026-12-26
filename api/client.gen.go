@@ -4886,6 +4886,35 @@ type ControlGoalExperienceRequest struct {
 // ControlGoalExperienceRequestAction defines model for ControlGoalExperienceRequest.Action.
 type ControlGoalExperienceRequestAction string
 
+// Conversation Chat and Work conversations, and Build projects/threads. A Build project's
+//
+//	lifecycle applies to its threads without overwriting their individual state.
+//	Trash is reversible; these operations never cancel work, purge evidence or
+//	stop an existing deployment. There is currently no automatic trash purge.
+type Conversation struct {
+	ArchivedAt        *time.Time `json:"archived_at,omitempty"`
+	BuildProjectID    *string    `json:"build_project_id,omitempty"`
+	CanManage         *bool      `json:"can_manage,omitempty"`
+	CreatedAt         *time.Time `json:"created_at,omitempty"`
+	DeletedAt         *time.Time `json:"deleted_at,omitempty"`
+	ID                *string    `json:"id,omitempty"`
+	MetadataVersion   *string    `json:"metadata_version,omitempty"`
+	Mode              *string    `json:"mode,omitempty"`
+	OwnerID           *string    `json:"owner_id,omitempty"`
+	Pinned            *bool      `json:"pinned,omitempty"`
+	PolicyScopeID     *string    `json:"policy_scope_id,omitempty"`
+	PreferenceVersion *string    `json:"preference_version,omitempty"`
+
+	// Status Effective status: active, archived or trashed, including project state.
+	Status      *string    `json:"status,omitempty"`
+	Summary     *string    `json:"summary,omitempty"`
+	Template    *string    `json:"template,omitempty"`
+	TenantID    *string    `json:"tenant_id,omitempty"`
+	Title       *string    `json:"title,omitempty"`
+	UpdatedAt   *time.Time `json:"updated_at,omitempty"`
+	WorkspaceID *string    `json:"workspace_id,omitempty"`
+}
+
 // ConversationSettings defines model for ConversationSettings.
 type ConversationSettings struct {
 	ApprovalMode   *ConversationSettingsApprovalMode `json:"approval_mode,omitempty"`
@@ -4994,6 +5023,14 @@ type CreateAutomationSourceRequest struct {
 	Name           *string `json:"name,omitempty"`
 	PolicyScopeID  *string `json:"policy_scope_id,omitempty"`
 	RetentionHours *int32  `json:"retention_hours,omitempty"`
+}
+
+// CreateConversationRequest defines model for CreateConversationRequest.
+type CreateConversationRequest struct {
+	ID          *string `json:"id,omitempty"`
+	Mode        *string `json:"mode,omitempty"`
+	Title       *string `json:"title,omitempty"`
+	WorkspaceID *string `json:"workspace_id,omitempty"`
 }
 
 // CreateCustomRoleRequest defines model for CreateCustomRoleRequest.
@@ -6536,6 +6573,12 @@ type ListChannelAccessResponse struct {
 type ListCommercialExecutionsResponse struct {
 	Executions    *[]CommercialExecutionRecord `json:"executions,omitempty"`
 	NextPageToken *string                      `json:"next_page_token,omitempty"`
+}
+
+// ListConversationsResponse defines model for ListConversationsResponse.
+type ListConversationsResponse struct {
+	Conversations *[]Conversation `json:"conversations,omitempty"`
+	NextPageToken *string         `json:"next_page_token,omitempty"`
 }
 
 // ListCustomRolesResponse defines model for ListCustomRolesResponse.
@@ -8934,6 +8977,15 @@ type SetChannelAccessRequest struct {
 	Status *string `json:"status,omitempty"`
 }
 
+// SetConversationPreferenceRequest defines model for SetConversationPreferenceRequest.
+type SetConversationPreferenceRequest struct {
+	// ExpectedPreferenceVersion 0 creates a preference; subsequent writes require its current version.
+	ExpectedPreferenceVersion *string `json:"expected_preference_version,omitempty"`
+	ID                        *string `json:"id,omitempty"`
+	Pinned                    *bool   `json:"pinned,omitempty"`
+	Template                  *string `json:"template,omitempty"`
+}
+
 // SetMemoryRuntimePolicyRequest defines model for SetMemoryRuntimePolicyRequest.
 type SetMemoryRuntimePolicyRequest struct {
 	CompletionExtractionEnabled *bool                                            `json:"completion_extraction_enabled,omitempty"`
@@ -9600,6 +9652,21 @@ type UpdateAgentRequest struct {
 	// ExpectedDisplayName Exact stored display_name from the last read; empty for legacy resources.
 	ExpectedDisplayName *string `json:"expected_display_name,omitempty"`
 	ID                  *string `json:"id,omitempty"`
+}
+
+// UpdateConversationRequest defines model for UpdateConversationRequest.
+type UpdateConversationRequest struct {
+	ExpectedMetadataVersion *string `json:"expected_metadata_version,omitempty"`
+	ID                      *string `json:"id,omitempty"`
+
+	// OnlyIfUntitled Safe one-time migration: a browser title cannot replace a server title.
+	OnlyIfUntitled *bool `json:"only_if_untitled,omitempty"`
+
+	// Status active restores; archived preserves content; trashed requires no live work.
+	//  Restoring trash returns an archived resource to archived, then active can
+	//  unarchive it. A thread cannot be restored through an inactive project.
+	Status *string `json:"status,omitempty"`
+	Title  *string `json:"title,omitempty"`
 }
 
 // UpdateConversationSettingsRequest defines model for UpdateConversationSettingsRequest.
@@ -10584,6 +10651,16 @@ type AutomationServiceListAutomationOccurrencesParams struct {
 	PageToken      *string `form:"page_token,omitempty" json:"page_token,omitempty"`
 }
 
+// TaskServiceListConversationsParams defines parameters for TaskServiceListConversations.
+type TaskServiceListConversationsParams struct {
+	Mode *string `form:"mode,omitempty" json:"mode,omitempty"`
+
+	// Status Defaults to active. all includes archive and trash.
+	Status    *string `form:"status,omitempty" json:"status,omitempty"`
+	PageSize  *int32  `form:"page_size,omitempty" json:"page_size,omitempty"`
+	PageToken *string `form:"page_token,omitempty" json:"page_token,omitempty"`
+}
+
 // EdgeResourceServiceListEdgeResourceHandlesParams defines parameters for EdgeResourceServiceListEdgeResourceHandles.
 type EdgeResourceServiceListEdgeResourceHandlesParams struct {
 	PolicyScopeID   *string `form:"policy_scope_id,omitempty" json:"policy_scope_id,omitempty"`
@@ -11254,8 +11331,17 @@ type AutomationServicePreviewAutomationRuleJSONRequestBody = PreviewAutomationRu
 // AutomationServiceSetAutomationStatusJSONRequestBody defines body for AutomationServiceSetAutomationStatus for application/json ContentType.
 type AutomationServiceSetAutomationStatusJSONRequestBody = SetAutomationStatusRequest
 
+// TaskServiceCreateConversationJSONRequestBody defines body for TaskServiceCreateConversation for application/json ContentType.
+type TaskServiceCreateConversationJSONRequestBody = CreateConversationRequest
+
 // TaskServiceUpdateConversationSettingsJSONRequestBody defines body for TaskServiceUpdateConversationSettings for application/json ContentType.
 type TaskServiceUpdateConversationSettingsJSONRequestBody = UpdateConversationSettingsRequest
+
+// TaskServiceUpdateConversationJSONRequestBody defines body for TaskServiceUpdateConversation for application/json ContentType.
+type TaskServiceUpdateConversationJSONRequestBody = UpdateConversationRequest
+
+// TaskServiceSetConversationPreferenceJSONRequestBody defines body for TaskServiceSetConversationPreference for application/json ContentType.
+type TaskServiceSetConversationPreferenceJSONRequestBody = SetConversationPreferenceRequest
 
 // AccessPolicyServiceCreateCustomRoleJSONRequestBody defines body for AccessPolicyServiceCreateCustomRole for application/json ContentType.
 type AccessPolicyServiceCreateCustomRoleJSONRequestBody = CreateCustomRoleRequest
@@ -12251,6 +12337,23 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	AutomationServiceSetAutomationStatus(ctx context.Context, id string, body AutomationServiceSetAutomationStatusJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// TaskServiceListConversations performs a GET /api/v1/conversations (the `TaskServiceListConversations` operationId) request.
+	//
+	// Durable list metadata. Execution records and billing evidence are retained.
+	TaskServiceListConversations(ctx context.Context, params *TaskServiceListConversationsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// TaskServiceCreateConversationWithBody performs a POST /api/v1/conversations (the `TaskServiceCreateConversation` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Used when saving a draft before its first message. No execution is started.
+	TaskServiceCreateConversationWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// TaskServiceCreateConversation performs a POST /api/v1/conversations (the `TaskServiceCreateConversation` operationId) request.
+	// Takes a body of the `application/json` content type.
+	//
+	// Used when saving a draft before its first message. No execution is started.
+	TaskServiceCreateConversation(ctx context.Context, body TaskServiceCreateConversationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// TaskServiceGetConversationSettings performs a GET /api/v1/conversations/{conversation_id}/settings (the `TaskServiceGetConversationSettings` operationId) request.
 	TaskServiceGetConversationSettings(ctx context.Context, conversationID string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -12261,6 +12364,25 @@ type ClientInterface interface {
 	// TaskServiceUpdateConversationSettings performs a PUT /api/v1/conversations/{conversation_id}/settings (the `TaskServiceUpdateConversationSettings` operationId) request.
 	// Takes a body of the `application/json` content type.
 	TaskServiceUpdateConversationSettings(ctx context.Context, conversationID string, body TaskServiceUpdateConversationSettingsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// TaskServiceGetConversation performs a GET /api/v1/conversations/{id} (the `TaskServiceGetConversation` operationId) request.
+	TaskServiceGetConversation(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// TaskServiceUpdateConversationWithBody performs a PATCH /api/v1/conversations/{id} (the `TaskServiceUpdateConversation` operationId) request,
+	// with any type of body and a specified content type.
+	TaskServiceUpdateConversationWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// TaskServiceUpdateConversation performs a PATCH /api/v1/conversations/{id} (the `TaskServiceUpdateConversation` operationId) request.
+	// Takes a body of the `application/json` content type.
+	TaskServiceUpdateConversation(ctx context.Context, id string, body TaskServiceUpdateConversationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// TaskServiceSetConversationPreferenceWithBody performs a PUT /api/v1/conversations/{id}/preference (the `TaskServiceSetConversationPreference` operationId) request,
+	// with any type of body and a specified content type.
+	TaskServiceSetConversationPreferenceWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// TaskServiceSetConversationPreference performs a PUT /api/v1/conversations/{id}/preference (the `TaskServiceSetConversationPreference` operationId) request.
+	// Takes a body of the `application/json` content type.
+	TaskServiceSetConversationPreference(ctx context.Context, id string, body TaskServiceSetConversationPreferenceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// AccessPolicyServiceListCustomRoles performs a GET /api/v1/custom-roles (the `AccessPolicyServiceListCustomRoles` operationId) request.
 	AccessPolicyServiceListCustomRoles(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -15597,6 +15719,53 @@ func (c *Client) AutomationServiceSetAutomationStatus(ctx context.Context, id st
 	return c.Client.Do(req)
 }
 
+// TaskServiceListConversations performs a GET /api/v1/conversations (the `TaskServiceListConversations` operationId) request.
+//
+// Durable list metadata. Execution records and billing evidence are retained.
+func (c *Client) TaskServiceListConversations(ctx context.Context, params *TaskServiceListConversationsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewTaskServiceListConversationsRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// TaskServiceCreateConversationWithBody performs a POST /api/v1/conversations (the `TaskServiceCreateConversation` operationId) request,
+// with any type of body and a specified content type.
+//
+// Used when saving a draft before its first message. No execution is started.
+func (c *Client) TaskServiceCreateConversationWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewTaskServiceCreateConversationRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// TaskServiceCreateConversation performs a POST /api/v1/conversations (the `TaskServiceCreateConversation` operationId) request.
+// Takes a body of the `application/json` content type.
+//
+// Used when saving a draft before its first message. No execution is started.
+func (c *Client) TaskServiceCreateConversation(ctx context.Context, body TaskServiceCreateConversationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewTaskServiceCreateConversationRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // TaskServiceGetConversationSettings performs a GET /api/v1/conversations/{conversation_id}/settings (the `TaskServiceGetConversationSettings` operationId) request.
 func (c *Client) TaskServiceGetConversationSettings(ctx context.Context, conversationID string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewTaskServiceGetConversationSettingsRequest(c.Server, conversationID)
@@ -15628,6 +15797,75 @@ func (c *Client) TaskServiceUpdateConversationSettingsWithBody(ctx context.Conte
 // Takes a body of the `application/json` content type.
 func (c *Client) TaskServiceUpdateConversationSettings(ctx context.Context, conversationID string, body TaskServiceUpdateConversationSettingsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewTaskServiceUpdateConversationSettingsRequest(c.Server, conversationID, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// TaskServiceGetConversation performs a GET /api/v1/conversations/{id} (the `TaskServiceGetConversation` operationId) request.
+func (c *Client) TaskServiceGetConversation(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewTaskServiceGetConversationRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// TaskServiceUpdateConversationWithBody performs a PATCH /api/v1/conversations/{id} (the `TaskServiceUpdateConversation` operationId) request,
+// with any type of body and a specified content type.
+func (c *Client) TaskServiceUpdateConversationWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewTaskServiceUpdateConversationRequestWithBody(c.Server, id, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// TaskServiceUpdateConversation performs a PATCH /api/v1/conversations/{id} (the `TaskServiceUpdateConversation` operationId) request.
+// Takes a body of the `application/json` content type.
+func (c *Client) TaskServiceUpdateConversation(ctx context.Context, id string, body TaskServiceUpdateConversationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewTaskServiceUpdateConversationRequest(c.Server, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// TaskServiceSetConversationPreferenceWithBody performs a PUT /api/v1/conversations/{id}/preference (the `TaskServiceSetConversationPreference` operationId) request,
+// with any type of body and a specified content type.
+func (c *Client) TaskServiceSetConversationPreferenceWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewTaskServiceSetConversationPreferenceRequestWithBody(c.Server, id, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// TaskServiceSetConversationPreference performs a PUT /api/v1/conversations/{id}/preference (the `TaskServiceSetConversationPreference` operationId) request.
+// Takes a body of the `application/json` content type.
+func (c *Client) TaskServiceSetConversationPreference(ctx context.Context, id string, body TaskServiceSetConversationPreferenceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewTaskServiceSetConversationPreferenceRequest(c.Server, id, body)
 	if err != nil {
 		return nil, err
 	}
@@ -25585,6 +25823,136 @@ func NewAutomationServiceSetAutomationStatusRequestWithBody(server string, id st
 	return req, nil
 }
 
+// NewTaskServiceListConversationsRequest constructs an http.Request for the TaskServiceListConversations method
+func NewTaskServiceListConversationsRequest(server string, params *TaskServiceListConversationsParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/conversations")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Mode != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "mode", *params.Mode, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Status != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "status", *params.Status, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PageToken != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_token", *params.PageToken, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewTaskServiceCreateConversationRequest calls the generic TaskServiceCreateConversation builder with application/json body
+func NewTaskServiceCreateConversationRequest(server string, body TaskServiceCreateConversationJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewTaskServiceCreateConversationRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewTaskServiceCreateConversationRequestWithBody constructs an http.Request for the TaskServiceCreateConversation method, with any body, and a specified content type
+func NewTaskServiceCreateConversationRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/conversations")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewTaskServiceGetConversationSettingsRequest constructs an http.Request for the TaskServiceGetConversationSettings method
 func NewTaskServiceGetConversationSettingsRequest(server string, conversationID string) (*http.Request, error) {
 	var err error
@@ -25647,6 +26015,134 @@ func NewTaskServiceUpdateConversationSettingsRequestWithBody(server string, conv
 	}
 
 	operationPath := fmt.Sprintf("/api/v1/conversations/%s/settings", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewTaskServiceGetConversationRequest constructs an http.Request for the TaskServiceGetConversation method
+func NewTaskServiceGetConversationRequest(server string, id string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/conversations/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewTaskServiceUpdateConversationRequest calls the generic TaskServiceUpdateConversation builder with application/json body
+func NewTaskServiceUpdateConversationRequest(server string, id string, body TaskServiceUpdateConversationJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewTaskServiceUpdateConversationRequestWithBody(server, id, "application/json", bodyReader)
+}
+
+// NewTaskServiceUpdateConversationRequestWithBody constructs an http.Request for the TaskServiceUpdateConversation method, with any body, and a specified content type
+func NewTaskServiceUpdateConversationRequestWithBody(server string, id string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/conversations/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewTaskServiceSetConversationPreferenceRequest calls the generic TaskServiceSetConversationPreference builder with application/json body
+func NewTaskServiceSetConversationPreferenceRequest(server string, id string, body TaskServiceSetConversationPreferenceJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewTaskServiceSetConversationPreferenceRequestWithBody(server, id, "application/json", bodyReader)
+}
+
+// NewTaskServiceSetConversationPreferenceRequestWithBody constructs an http.Request for the TaskServiceSetConversationPreference method, with any body, and a specified content type
+func NewTaskServiceSetConversationPreferenceRequestWithBody(server string, id string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/conversations/%s/preference", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -39813,6 +40309,27 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	AutomationServiceSetAutomationStatusWithResponse(ctx context.Context, id string, body AutomationServiceSetAutomationStatusJSONRequestBody, reqEditors ...RequestEditorFn) (*AutomationServiceSetAutomationStatusResponse, error)
 
+	// TaskServiceListConversationsWithResponse performs a GET /api/v1/conversations (the `TaskServiceListConversations` operationId) request.
+	//
+	// Durable list metadata. Execution records and billing evidence are retained.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	TaskServiceListConversationsWithResponse(ctx context.Context, params *TaskServiceListConversationsParams, reqEditors ...RequestEditorFn) (*TaskServiceListConversationsResponse, error)
+
+	// TaskServiceCreateConversationWithBodyWithResponse performs a POST /api/v1/conversations (the `TaskServiceCreateConversation` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Used when saving a draft before its first message. No execution is started.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	TaskServiceCreateConversationWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*TaskServiceCreateConversationResponse, error)
+
+	// TaskServiceCreateConversationWithResponse performs a POST /api/v1/conversations (the `TaskServiceCreateConversation` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Used when saving a draft before its first message. No execution is started.
+	TaskServiceCreateConversationWithResponse(ctx context.Context, body TaskServiceCreateConversationJSONRequestBody, reqEditors ...RequestEditorFn) (*TaskServiceCreateConversationResponse, error)
+
 	// TaskServiceGetConversationSettingsWithResponse performs a GET /api/v1/conversations/{conversation_id}/settings (the `TaskServiceGetConversationSettings` operationId) request.
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -39827,6 +40344,31 @@ type ClientWithResponsesInterface interface {
 	// TaskServiceUpdateConversationSettingsWithResponse performs a PUT /api/v1/conversations/{conversation_id}/settings (the `TaskServiceUpdateConversationSettings` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	TaskServiceUpdateConversationSettingsWithResponse(ctx context.Context, conversationID string, body TaskServiceUpdateConversationSettingsJSONRequestBody, reqEditors ...RequestEditorFn) (*TaskServiceUpdateConversationSettingsResponse, error)
+
+	// TaskServiceGetConversationWithResponse performs a GET /api/v1/conversations/{id} (the `TaskServiceGetConversation` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	TaskServiceGetConversationWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*TaskServiceGetConversationResponse, error)
+
+	// TaskServiceUpdateConversationWithBodyWithResponse performs a PATCH /api/v1/conversations/{id} (the `TaskServiceUpdateConversation` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	TaskServiceUpdateConversationWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*TaskServiceUpdateConversationResponse, error)
+
+	// TaskServiceUpdateConversationWithResponse performs a PATCH /api/v1/conversations/{id} (the `TaskServiceUpdateConversation` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	TaskServiceUpdateConversationWithResponse(ctx context.Context, id string, body TaskServiceUpdateConversationJSONRequestBody, reqEditors ...RequestEditorFn) (*TaskServiceUpdateConversationResponse, error)
+
+	// TaskServiceSetConversationPreferenceWithBodyWithResponse performs a PUT /api/v1/conversations/{id}/preference (the `TaskServiceSetConversationPreference` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	TaskServiceSetConversationPreferenceWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*TaskServiceSetConversationPreferenceResponse, error)
+
+	// TaskServiceSetConversationPreferenceWithResponse performs a PUT /api/v1/conversations/{id}/preference (the `TaskServiceSetConversationPreference` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	TaskServiceSetConversationPreferenceWithResponse(ctx context.Context, id string, body TaskServiceSetConversationPreferenceJSONRequestBody, reqEditors ...RequestEditorFn) (*TaskServiceSetConversationPreferenceResponse, error)
 
 	// AccessPolicyServiceListCustomRolesWithResponse performs a GET /api/v1/custom-roles (the `AccessPolicyServiceListCustomRoles` operationId) request.
 	//
@@ -45949,6 +46491,102 @@ func (r AutomationServiceSetAutomationStatusResponse) ContentType() string {
 	return ""
 }
 
+type TaskServiceListConversationsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ListConversationsResponse
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDetails
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r TaskServiceListConversationsResponse) GetJSON200() *ListConversationsResponse {
+	return r.JSON200
+}
+
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r TaskServiceListConversationsResponse) GetApplicationProblemJSONDefault() *ProblemDetails {
+	return r.ApplicationProblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r TaskServiceListConversationsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r TaskServiceListConversationsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r TaskServiceListConversationsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r TaskServiceListConversationsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type TaskServiceCreateConversationResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Conversation
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDetails
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r TaskServiceCreateConversationResponse) GetJSON200() *Conversation {
+	return r.JSON200
+}
+
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r TaskServiceCreateConversationResponse) GetApplicationProblemJSONDefault() *ProblemDetails {
+	return r.ApplicationProblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r TaskServiceCreateConversationResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r TaskServiceCreateConversationResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r TaskServiceCreateConversationResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r TaskServiceCreateConversationResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type TaskServiceGetConversationSettingsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -46039,6 +46677,150 @@ func (r TaskServiceUpdateConversationSettingsResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r TaskServiceUpdateConversationSettingsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type TaskServiceGetConversationResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Conversation
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDetails
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r TaskServiceGetConversationResponse) GetJSON200() *Conversation {
+	return r.JSON200
+}
+
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r TaskServiceGetConversationResponse) GetApplicationProblemJSONDefault() *ProblemDetails {
+	return r.ApplicationProblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r TaskServiceGetConversationResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r TaskServiceGetConversationResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r TaskServiceGetConversationResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r TaskServiceGetConversationResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type TaskServiceUpdateConversationResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Conversation
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDetails
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r TaskServiceUpdateConversationResponse) GetJSON200() *Conversation {
+	return r.JSON200
+}
+
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r TaskServiceUpdateConversationResponse) GetApplicationProblemJSONDefault() *ProblemDetails {
+	return r.ApplicationProblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r TaskServiceUpdateConversationResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r TaskServiceUpdateConversationResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r TaskServiceUpdateConversationResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r TaskServiceUpdateConversationResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type TaskServiceSetConversationPreferenceResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Conversation
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDetails
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r TaskServiceSetConversationPreferenceResponse) GetJSON200() *Conversation {
+	return r.JSON200
+}
+
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r TaskServiceSetConversationPreferenceResponse) GetApplicationProblemJSONDefault() *ProblemDetails {
+	return r.ApplicationProblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r TaskServiceSetConversationPreferenceResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r TaskServiceSetConversationPreferenceResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r TaskServiceSetConversationPreferenceResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r TaskServiceSetConversationPreferenceResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -59902,6 +60684,45 @@ func (c *ClientWithResponses) AutomationServiceSetAutomationStatusWithResponse(c
 	return ParseAutomationServiceSetAutomationStatusResponse(rsp)
 }
 
+// TaskServiceListConversationsWithResponse performs a GET /api/v1/conversations (the `TaskServiceListConversations` operationId) request.
+//
+// Durable list metadata. Execution records and billing evidence are retained.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) TaskServiceListConversationsWithResponse(ctx context.Context, params *TaskServiceListConversationsParams, reqEditors ...RequestEditorFn) (*TaskServiceListConversationsResponse, error) {
+	rsp, err := c.TaskServiceListConversations(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseTaskServiceListConversationsResponse(rsp)
+}
+
+// TaskServiceCreateConversationWithBodyWithResponse performs a POST /api/v1/conversations (the `TaskServiceCreateConversation` operationId) request,
+// with any type of body and a specified content type.
+//
+// Used when saving a draft before its first message. No execution is started.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) TaskServiceCreateConversationWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*TaskServiceCreateConversationResponse, error) {
+	rsp, err := c.TaskServiceCreateConversationWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseTaskServiceCreateConversationResponse(rsp)
+}
+
+// TaskServiceCreateConversationWithResponse performs a POST /api/v1/conversations (the `TaskServiceCreateConversation` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Used when saving a draft before its first message. No execution is started.
+func (c *ClientWithResponses) TaskServiceCreateConversationWithResponse(ctx context.Context, body TaskServiceCreateConversationJSONRequestBody, reqEditors ...RequestEditorFn) (*TaskServiceCreateConversationResponse, error) {
+	rsp, err := c.TaskServiceCreateConversation(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseTaskServiceCreateConversationResponse(rsp)
+}
+
 // TaskServiceGetConversationSettingsWithResponse performs a GET /api/v1/conversations/{conversation_id}/settings (the `TaskServiceGetConversationSettings` operationId) request.
 //
 // Returns a wrapper object for the known response body format(s).
@@ -59933,6 +60754,61 @@ func (c *ClientWithResponses) TaskServiceUpdateConversationSettingsWithResponse(
 		return nil, err
 	}
 	return ParseTaskServiceUpdateConversationSettingsResponse(rsp)
+}
+
+// TaskServiceGetConversationWithResponse performs a GET /api/v1/conversations/{id} (the `TaskServiceGetConversation` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) TaskServiceGetConversationWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*TaskServiceGetConversationResponse, error) {
+	rsp, err := c.TaskServiceGetConversation(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseTaskServiceGetConversationResponse(rsp)
+}
+
+// TaskServiceUpdateConversationWithBodyWithResponse performs a PATCH /api/v1/conversations/{id} (the `TaskServiceUpdateConversation` operationId) request,
+// with any type of body and a specified content type.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) TaskServiceUpdateConversationWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*TaskServiceUpdateConversationResponse, error) {
+	rsp, err := c.TaskServiceUpdateConversationWithBody(ctx, id, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseTaskServiceUpdateConversationResponse(rsp)
+}
+
+// TaskServiceUpdateConversationWithResponse performs a PATCH /api/v1/conversations/{id} (the `TaskServiceUpdateConversation` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) TaskServiceUpdateConversationWithResponse(ctx context.Context, id string, body TaskServiceUpdateConversationJSONRequestBody, reqEditors ...RequestEditorFn) (*TaskServiceUpdateConversationResponse, error) {
+	rsp, err := c.TaskServiceUpdateConversation(ctx, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseTaskServiceUpdateConversationResponse(rsp)
+}
+
+// TaskServiceSetConversationPreferenceWithBodyWithResponse performs a PUT /api/v1/conversations/{id}/preference (the `TaskServiceSetConversationPreference` operationId) request,
+// with any type of body and a specified content type.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) TaskServiceSetConversationPreferenceWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*TaskServiceSetConversationPreferenceResponse, error) {
+	rsp, err := c.TaskServiceSetConversationPreferenceWithBody(ctx, id, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseTaskServiceSetConversationPreferenceResponse(rsp)
+}
+
+// TaskServiceSetConversationPreferenceWithResponse performs a PUT /api/v1/conversations/{id}/preference (the `TaskServiceSetConversationPreference` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) TaskServiceSetConversationPreferenceWithResponse(ctx context.Context, id string, body TaskServiceSetConversationPreferenceJSONRequestBody, reqEditors ...RequestEditorFn) (*TaskServiceSetConversationPreferenceResponse, error) {
+	rsp, err := c.TaskServiceSetConversationPreference(ctx, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseTaskServiceSetConversationPreferenceResponse(rsp)
 }
 
 // AccessPolicyServiceListCustomRolesWithResponse performs a GET /api/v1/custom-roles (the `AccessPolicyServiceListCustomRoles` operationId) request.
@@ -67130,6 +68006,72 @@ func ParseAutomationServiceSetAutomationStatusResponse(rsp *http.Response) (*Aut
 	return response, nil
 }
 
+// ParseTaskServiceListConversationsResponse parses an HTTP response from a TaskServiceListConversationsWithResponse call
+func ParseTaskServiceListConversationsResponse(rsp *http.Response) (*TaskServiceListConversationsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &TaskServiceListConversationsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ListConversationsResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ProblemDetails
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseTaskServiceCreateConversationResponse parses an HTTP response from a TaskServiceCreateConversationWithResponse call
+func ParseTaskServiceCreateConversationResponse(rsp *http.Response) (*TaskServiceCreateConversationResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &TaskServiceCreateConversationResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Conversation
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ProblemDetails
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseTaskServiceGetConversationSettingsResponse parses an HTTP response from a TaskServiceGetConversationSettingsWithResponse call
 func ParseTaskServiceGetConversationSettingsResponse(rsp *http.Response) (*TaskServiceGetConversationSettingsResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -67179,6 +68121,105 @@ func ParseTaskServiceUpdateConversationSettingsResponse(rsp *http.Response) (*Ta
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest ConversationSettings
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ProblemDetails
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseTaskServiceGetConversationResponse parses an HTTP response from a TaskServiceGetConversationWithResponse call
+func ParseTaskServiceGetConversationResponse(rsp *http.Response) (*TaskServiceGetConversationResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &TaskServiceGetConversationResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Conversation
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ProblemDetails
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseTaskServiceUpdateConversationResponse parses an HTTP response from a TaskServiceUpdateConversationWithResponse call
+func ParseTaskServiceUpdateConversationResponse(rsp *http.Response) (*TaskServiceUpdateConversationResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &TaskServiceUpdateConversationResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Conversation
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ProblemDetails
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseTaskServiceSetConversationPreferenceResponse parses an HTTP response from a TaskServiceSetConversationPreferenceWithResponse call
+func ParseTaskServiceSetConversationPreferenceResponse(rsp *http.Response) (*TaskServiceSetConversationPreferenceResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &TaskServiceSetConversationPreferenceResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Conversation
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
